@@ -1,0 +1,19 @@
+# Agent instructions
+
+## Scope
+- MoveMatic (.mvm) only; local-first Python 3.10+ and standard library by default.
+- Target: editable 7-scene vertical TikTok projects, exported by MoveMatic.
+- No alternate renderers, hosting, mandatory API keys, or unrelated features without explicit approval.
+
+## Workflow
+- Read PROJECT_MEMORY.md and docs/MVM_FORMAT.md before changing code.
+- Inspect existing code and tests; keep changes small and evidence-driven.
+- Preserve original files, unknown fields, embedded assets, IDs, layout and animation unless explicitly editing them.
+- Never overwrite source projects. Reject ambiguous edits and unsupported formats.
+- Use synthetic fixtures; never commit real .mvm files, personal assets, credentials or API keys.
+- Run python3 -m unittest discover -s tests before committing; report failures and unrun tests.
+- Distinguish structural validation from native MoveMatic visual validation. Never claim a native test passed without actual confirmation.
+- Change one unverified capability at a time; request native verification when necessary.
+- Update PROJECT_MEMORY.md after meaningful changes, experiments, decisions or user feedback. Record evidence, unresolved issues and next step. Keep it concise and factual.
+- Update docs/MVM_FORMAT.md when format observations are verified; label hypotheses.
+- Avoid unrelated refactors and scope expansion.

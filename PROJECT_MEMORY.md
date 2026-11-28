@@ -35,3 +35,6 @@ Added knowledge index, official source registry, app concepts, research protocol
 
 ## Official skill acquisition (2026-11-28)
 User supplied movematic.zip. Inspected archive, upstream SKILL.md, reference conventions/recipes and CLI source portions. Bundled schema and font metrics enable provider-independent file generation. Official CLI new and validate --lint passed on empty 1080x1920 scene. Native preview not tested. Tutorial web index reviewed, individual videos not watched. Added official engine guide, tutorial index, no-vision rules and skill. Primary authoring now upstream CLI; legacy editor retained for regression. No upstream license file found; keep package local. Next: inspect full reference/schema, test real text and multi-scene patch, build deterministic numeric QA, obtain native acceptance.
+
+## Social layout knowledge (2026-11-28)
+Added machine-readable platform presets, social layout skill and rules. Official sources checked for TikTok ads, Meta Reels ads, YouTube Shorts/ads, LinkedIn ads, Pinterest, Snapchat Stories and X. Only Meta Reels ad margin percentages are directly sourced in numeric profiles; other margins are provisional project heuristics. Cover crops and actual platform overlays require verification. No runtime QA or native rendering tests added in this change.

@@ -23,3 +23,6 @@ Only targeted text editing has been confirmed in the native app in the prior man
 
 ## Agent onboarding
 Read AGENTS.md, PROJECT_MEMORY.md and knowledge/README.md. Rules live in rules/ and portable task workflows in skills/. Clients that do not discover skills automatically should read the relevant SKILL.md explicitly. Official references and acquisition status are in knowledge/SOURCES.md.
+
+## Official engine (preferred)
+Install the user-supplied official MoveMatic skill locally as .local/movematic/; see knowledge/OFFICIAL_ENGINE.md. The old mom.py CLI is retained for regression. Follow rules/NO_VISION.md and skills/movematic-no-vision/SKILL.md for text-only agents. Numeric QA automation and native visual verification remain pending.

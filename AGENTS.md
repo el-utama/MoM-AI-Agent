@@ -17,3 +17,6 @@
 - Update PROJECT_MEMORY.md after meaningful changes, experiments, decisions or user feedback. Record evidence, unresolved issues and next step. Keep it concise and factual.
 - Update docs/MVM_FORMAT.md when format observations are verified; label hypotheses.
 - Avoid unrelated refactors and scope expansion.
+
+## Knowledge and skill routing
+Read knowledge/README.md and rules/ENGINEERING.md at startup. For visual tasks read rules/VISUAL_QA.md. Select the relevant skills/*/SKILL.md explicitly if your client does not auto-discover skills. Treat official UI documentation separately from verified serialized mappings. Follow knowledge/RESEARCH_PROTOCOL.md for new capabilities.

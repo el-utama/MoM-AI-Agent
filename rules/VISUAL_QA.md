@@ -6,3 +6,6 @@ Project defaults, not MoveMatic specifications:
 - Preview each scene at entry, midpoint and exit; review transitions and full runtime.
 - Do not equate valid JSON or Finder thumbnail with correct native playback.
 - Report unverified aspects explicitly; do not declare a video ready until native preview passes.
+
+## Continuity requirement
+Follow RETENTION_DESIGN.md; scene numbers and roles are internal metadata. No visible progress bars or slide counters by default. Plan and check outgoing/incoming visual states at every scene boundary.

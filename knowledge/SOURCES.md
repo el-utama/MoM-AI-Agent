@@ -8,3 +8,5 @@ Reviewed 2026-11-28.
 - Official sample documents: Help > Sample Documents > Showcase.mvm and AllFeatures.mvm. Not yet acquired. Keep originals local.
 - User sample and successful visible text test: see PROJECT_MEMORY.md.
 Record source URL, app version where known, date, and evidence level for each new observation. Do not mirror copyrighted manuals or third-party packages without permission.
+
+Update: official ZIP supplied by user and inspected 2026-11-28; earlier download blocker is resolved. See OFFICIAL_ENGINE.md and TUTORIAL_INDEX.md for evidence and remaining gaps.

@@ -26,3 +26,6 @@ Read AGENTS.md, PROJECT_MEMORY.md and knowledge/README.md. Rules live in rules/ 
 
 ## Official engine (preferred)
 Install the user-supplied official MoveMatic skill locally as .local/movematic/; see knowledge/OFFICIAL_ENGINE.md. The old mom.py CLI is retained for regression. Follow rules/NO_VISION.md and skills/movematic-no-vision/SKILL.md for text-only agents. Numeric QA automation and native visual verification remain pending.
+
+## Social layouts
+Use skills/social-layout/SKILL.md and knowledge/social/platforms.json for platform-specific production sizes and safe-zone guidance. Presets are not universal guarantees; automated geometry checking is not yet implemented.

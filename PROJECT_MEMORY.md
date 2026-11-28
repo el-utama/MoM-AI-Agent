@@ -29,3 +29,6 @@ Build MoM AI Agent for MoveMatic only: AI-assisted creation of editable 7-scene 
 
 ## Open issues
 Coordinate semantics, auto-layout behavior, asset references, scene/layer ID requirements, timing, keyframes, transitions and preview poster refresh remain unverified.
+
+## Knowledge expansion (2026-11-28)
+Added knowledge index, official source registry, app concepts, research protocol, engineering and visual QA rules, and four portable skills. Discovered official MoveMatic skill ZIP and native sample documents (Showcase.mvm, AllFeatures.mvm); official documentation inspected, ZIP retrieval failed, sample files not inspected. Next: acquire official skill and samples locally, inspect license and format reference, reconcile with observed schema before implementing new edits. No runtime changes or new native validation in this documentation update.

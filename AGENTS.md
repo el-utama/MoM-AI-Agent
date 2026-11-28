@@ -29,3 +29,6 @@ For social videos read skills/social-layout/SKILL.md, rules/SOCIAL_LAYOUT.md and
 
 ## Creative direction
 For authoring, follow rules/CREATIVE_DIRECTION.md and skills/movematic-creative-direction/SKILL.md. MVP limits technical scope, not visual polish. Use semantic highlights and purposeful motion; preserve legibility and no-vision compatibility.
+
+## Retention-driven motion
+Follow rules/RETENTION_DESIGN.md for all video authoring. It overrides earlier progress-bar examples and slide-like defaults. Scene numbering is internal only; never add visible counters or progress indicators unless requested. Aim for narrative and visual continuity across scene boundaries.

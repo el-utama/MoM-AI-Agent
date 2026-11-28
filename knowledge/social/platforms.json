@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-28",
+  "margin_order": [
+    "left",
+    "top",
+    "right",
+    "bottom"
+  ],
+  "coordinate_system": "top-left canvas pixels",
+  "profiles": {
+    "tiktok_vertical": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        270,
+        200,
+        480
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+      "note": "Official ad masks vary by caption and interactive elements; use current official mask for paid placement."
+    },
+    "instagram_reels": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        65,
+        269,
+        65,
+        672
+      ],
+      "margin_evidence": "official_ad_guidance_rounded_inward",
+      "source": "https://business-auth.facebook.com/business/ads-guide/update/video/instagram-reels/outcome-engagement/whatsapp",
+      "note": "14% top, 35% bottom, 6% each side; organic UI not guaranteed. Use crosspost profile for extra right margin."
+    },
+    "facebook_reels": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        65,
+        269,
+        65,
+        672
+      ],
+      "margin_evidence": "official_ad_guidance_rounded_inward",
+      "source": "https://business-auth.facebook.com/business/ads-guide/update/video/facebook-facebook-reels/outcome-sales",
+      "note": "14% top, 35% bottom, 6% each side; organic UI not guaranteed. Use crosspost profile for extra right margin."
+    },
+    "youtube_shorts": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        270,
+        200,
+        480
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://support.google.com/youtube/answer/15424877",
+      "note": "Organic Shorts supports square/vertical up to three minutes; ad masks separately at https://support.google.com/google-ads/answer/13547298"
+    },
+    "instagram_stories": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        270,
+        90,
+        384
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://business.facebook.com/business/resources/video-advertising",
+      "note": ""
+    },
+    "facebook_stories": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        270,
+        90,
+        384
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://business.facebook.com/business/resources/video-advertising",
+      "note": ""
+    },
+    "instagram_feed_portrait": {
+      "width": 1080,
+      "height": 1350,
+      "margins_px": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": null,
+      "note": ""
+    },
+    "instagram_carousel": {
+      "width": 1080,
+      "height": 1350,
+      "margins_px": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": null,
+      "note": ""
+    },
+    "facebook_feed_portrait": {
+      "width": 1080,
+      "height": 1350,
+      "margins_px": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": null,
+      "note": ""
+    },
+    "linkedin_feed_portrait": {
+      "width": 1080,
+      "height": 1350,
+      "margins_px": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/specs",
+      "note": ""
+    },
+    "square_feed": {
+      "width": 1080,
+      "height": 1080,
+      "margins_px": [
+        65,
+        65,
+        65,
+        65
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": null,
+      "note": ""
+    },
+    "youtube_landscape": {
+      "width": 1920,
+      "height": 1080,
+      "margins_px": [
+        96,
+        54,
+        96,
+        54
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": null,
+      "note": ""
+    },
+    "pinterest_video": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        160,
+        90,
+        300
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://help.pinterest.com/en/article/review-pin-specs",
+      "note": ""
+    },
+    "pinterest_pin": {
+      "width": 1000,
+      "height": 1500,
+      "margins_px": [
+        60,
+        90,
+        60,
+        90
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://help.pinterest.com/en/article/review-pin-specs",
+      "note": ""
+    },
+    "snapchat_vertical": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        270,
+        200,
+        480
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://help.snapchat.com/hc/en-us/articles/7012310003348-How-to-Post-a-Snap-to-My-Story-from-the-Web",
+      "note": ""
+    },
+    "x_vertical": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        270,
+        200,
+        480
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://help.x.com/en/using-x/x-videos",
+      "note": ""
+    },
+    "x_landscape": {
+      "width": 1920,
+      "height": 1080,
+      "margins_px": [
+        96,
+        54,
+        96,
+        54
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": "https://help.x.com/en/using-x/x-videos",
+      "note": ""
+    },
+    "threads_feed": {
+      "width": 1080,
+      "height": 1350,
+      "margins_px": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": null,
+      "note": ""
+    },
+    "crosspost_vertical": {
+      "width": 1080,
+      "height": 1920,
+      "margins_px": [
+        90,
+        270,
+        200,
+        672
+      ],
+      "margin_evidence": "project_heuristic",
+      "source": null,
+      "note": "Intersection of listed TikTok, Shorts and Reels rectangles; not a universal guarantee."
+    }
+  }
+}

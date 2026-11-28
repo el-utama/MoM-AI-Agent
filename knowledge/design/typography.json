@@ -1,0 +1,10 @@
+{
+  "intimate": {"display":"Georgia","body":"AvenirNext-Regular","use":"relationship, nostalgia, reflection"},
+  "urgent": {"display":"Futura-Bold","body":"HelveticaNeue","use":"news, commentary, short strong hooks"},
+  "informative": {"display":"HelveticaNeue-Bold","body":"HelveticaNeue","use":"education, business, explainers"},
+  "technical": {"display":"Futura-Medium","body":"Menlo-Regular","use":"technology, precision, data"},
+  "playful": {"display":"GillSans-SemiBold","body":"GillSans","use":"humor, light lifestyle"},
+  "elegant": {"display":"Palatino-Roman","body":"AvenirNext-Regular","use":"luxury, art, history"},
+  "energetic": {"display":"AvenirNext-Bold","body":"AvenirNext-Medium","use":"sport, motivation"},
+  "suspense": {"display":"Georgia-Bold","body":"HelveticaNeue-Light","use":"mystery, suspense, documentary"}
+}

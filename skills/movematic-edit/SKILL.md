@@ -1,5 +1,5 @@
 ---
 name: movematic-edit
-description: Safely inspect and edit existing MoveMatic MVM documents using the local MoM CLI.
+description: Safely inspect and edit existing MoveMatic MVM documents with the pinned official CLI.
 ---
-Read ../../AGENTS.md, ../../PROJECT_MEMORY.md and ../../knowledge/README.md. Inspect the source with python3 mom.py inspect FILE. For unique text edits use python3 mom.py text SOURCE OUTPUT --scene N --layer N --value TEXT (one-based). Keep original unchanged. Run unit tests and compare parsed output; ensure only intended field changed. Ask for native preview when unavailable. Other properties require verified mappings before implementation. Return output location and validation status.
+Read AGENTS.md, PROJECT_MEMORY.md, knowledge/OFFICIAL_ENGINE.md and the full local official reference. Run python3 director.py preflight. Use official CLI info/read to obtain actual IDs, patch a fresh output path (zero-based scene indices), validate --lint and compare intended changes. Never use --force, overwrite, or modify the source. Check shared-layer mirroring, unknown fields and font/layout changes. Legacy mom.py is regression-only. Native playback validation remains separate. The director compiler is for new projects, not arbitrary existing files.

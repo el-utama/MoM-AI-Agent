@@ -1,11 +1,9 @@
-# Documented MoveMatic capabilities
-Source: official manual and product page (see SOURCES.md). UI concepts only; mapping to serialized fields is a separate research task.
-- Document / scene / nested layer hierarchy; individual scene stage and timeline.
-- Layer categories: text, shapes, media, containers, camera and procedural elements.
-- Text: font identity, sizing modes, wrapping, spacing and appearance. Compare Fit, Auto and Fixed in native app before mapping.
-- Animation: visibility spans, entrance/exit effects, pulses, keyframes, easing and procedural behaviors. Prefer simple span effects for slide-like videos.
-- Timeline: inspect snapping, ripple and retiming interactions; test keyframes and layer spans together.
-- Scenes: transitions, alternate layouts, shared settings and soundtrack. Do not assume total runtime equals sum of durations.
-- Export: native MP4 workflow, frame rate selection, scene or full-document output, transparency options.
-- Official sample projects can provide representative fixtures for each capability.
-For precise UI instructions consult the linked official manual. For exact serialization use only inspected fixtures or verified format references.
+# MoveMatic app concepts
+Official manual and product page (SOURCES.md); exact schema from pinned upstream reference.
+- Documents contain scenes and nested layers, each with a local timeline.
+- Text and shapes support typography, styling, spans, keyframes and effects.
+- Trim measures single-line text; wrapped text requires explicit box sizing.
+- Shared layers can persist across transitions but their animations use scene-local clocks. Do not assume continuous keyframes across scenes.
+- Transitions may overlap scene time or freeze boundary frames; keep opening and closing frames intentional.
+- Native MP4 export remains in MoveMatic. No alternate renderer.
+See official reference and PROJECT_MEMORY.md for documented vs native-verified behavior.

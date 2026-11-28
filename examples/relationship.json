@@ -1,0 +1,238 @@
+{
+  "platform": "tiktok_vertical",
+  "style": "intimate",
+  "palette": {
+    "background": "#191719",
+    "text": "#F5EEE3",
+    "accent": "#E4AD85"
+  },
+  "beats": [
+    {
+      "seconds": 5,
+      "align": "left",
+      "vertical": 0.36,
+      "handoff": "fade",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Dia"
+            },
+            {
+              "text": "masih",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "bersamamu."
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Tapi"
+            },
+            {
+              "text": "hatinya?",
+              "color": "accent"
+            }
+          ],
+          "reveal": 1.7,
+          "effect": "word",
+          "underline": true
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "align": "left",
+      "vertical": 0.36,
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Masih"
+            },
+            {
+              "text": "ada.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Tapi rasanya berbeda."
+            }
+          ],
+          "reveal": 0.8,
+          "effect": "word"
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "align": "left",
+      "vertical": 0.42,
+      "handoff": "fade",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Pesan singkat."
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Jeda panjang.",
+              "color": "accent"
+            }
+          ],
+          "reveal": 0.9
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "align": "center",
+      "vertical": 0.5,
+      "lines": [
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Kamu mulai rindu"
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "orang yang"
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "masih di sini.",
+              "color": "accent"
+            }
+          ],
+          "reveal": 1.2
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "align": "left",
+      "vertical": 0.33,
+      "handoff": "fade",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Bukan jarak."
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Tapi rasa.",
+              "color": "accent"
+            }
+          ],
+          "reveal": 1.1,
+          "underline": true
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "align": "left",
+      "vertical": 0.39,
+      "lines": [
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Kadang yang hilang"
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "bukan orangnya."
+            }
+          ],
+          "reveal": 0.5
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Melainkan rasa.",
+              "color": "accent"
+            }
+          ],
+          "reveal": 1.5
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "align": "center",
+      "vertical": 0.43,
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Kapan terakhir"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "kamu merasa"
+            }
+          ],
+          "reveal": 0.5
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "dicintai?",
+              "color": "accent"
+            }
+          ],
+          "reveal": 1.4
+        }
+      ]
+    }
+  ]
+}

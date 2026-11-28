@@ -1,0 +1,39 @@
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+import director as d
+
+class DesignTests(unittest.TestCase):
+    def test_contrast(self):
+        self.assertAlmostEqual(d.contrast(d.color('#000000'), d.color('#FFFFFF')), 21)
+    def test_profiles(self):
+        self.assertEqual(d.profile({'platform':'tiktok_vertical'})['margins_px'], [90,270,200,480])
+        with self.assertRaises(ValueError): d.profile({'platform':'youtube_landscape'})
+    @unittest.skipUnless(d.ENGINE.exists(), 'Install official bundle for integration tests')
+    def test_compile_and_reject_bad_layout(self):
+        engine=d.upstream()
+        plan=d.load_json(d.ROOT/'examples/relationship.json')
+        scenes=d.compile_plan(plan,engine)
+        p=d.profile(plan)
+        self.assertEqual(len(d.audit({'scenes':scenes},p,engine)),7)
+        for mode in ('collision','bounds','timing','contrast'):
+            bad=copy.deepcopy(scenes)
+            a,b=bad[0]['layers'][0]['children'][:2]
+            if mode=='collision': b['transform']=a['transform'].copy()
+            if mode=='bounds': a['transform']['x']=-500
+            if mode=='timing': a['spans']=[{'start':0,'end':9,'effects':[]}]
+            if mode=='contrast': a['textColor']=bad[0]['background']
+            with self.subTest(mode=mode), self.assertRaises(ValueError): d.audit({'scenes':bad},p,engine)
+    @unittest.skipUnless(d.ENGINE.exists(), 'Install official bundle for integration tests')
+    def test_build_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/'result.mvm'
+            plan=d.load_json(d.ROOT/'examples/relationship.json')
+            result=d.build(plan,out)
+            self.assertEqual(len(result['beats']),7)
+            before=out.read_bytes()
+            with self.assertRaises(ValueError): d.build(plan,out)
+            self.assertEqual(before,out.read_bytes())
+
+if __name__=='__main__': unittest.main()

@@ -1,46 +1,15 @@
-# Project memory
+# Project memory — active state (2026-11-28)
 
-## Goal and constraints
-Build MoM AI Agent for MoveMatic only: AI-assisted creation of editable 7-scene TikTok videos (1080x1920, target 30–45 seconds). Local-first, no hosting, no required Claude or other API. User explicitly rejected expanding to other video engines before MoveMatic succeeds.
+## Goal
+MoveMatic only. One natural-language prompt -> one expressive continuous editable vertical video, seven internal beats, target 30–45 seconds. Local-first, no required API/vision, no alternate renderers. User wants semantic highlighting, fonts matched to topic/mood, meaningful effects and NO visible 01/07, progress bars or slide feel.
 
-## Current baseline
-- Repository: el-utama/MoM-AI-Agent, main.
-- Initial CLI: mom.py inspect/text; targeted text replacement, structural validation, no-overwrite output; synthetic unit tests included.
-- Format notes: docs/MVM_FORMAT.md. Observed MVM header and version 2 JSON; not a complete official schema.
-- Original user sample: two scenes, vertical canvas, embedded background, distinct typography and animations. Keep it local.
+## Evidence and decisions
+- Original two-scene project: manual visible text test confirmed by user; earlier seven-scene layout attempt rejected. No native validation of new generated scenes yet.
+- Official ZIP supplied by user: reference/schema/font metrics/CLI inspected and pinned locally. No explicit redistribution license found. Official tutorial listing/manual reviewed, videos not all watched. Showcase/AllFeatures not acquired.
+- Deep audit at 75723ca: legacy instructions conflicted with official path; official lint accepted some bad bounds/collision/timing examples; numerical QA required. Native render still unavailable.
+- Social presets distinguish heuristic masks vs official ad guidance; do not guarantee organic placement visibility.
+- 2026-11-28 refactor: canonical master skill, context-aware font pairs using upstream measured names, pinned local installer/preflight, director.py plan compiler, bounded QA and example. Seven-scene relationship candidate produced locally, planned 35.75s, Georgia/Avenir Next, two-color words, reveals and animated underlines, no counters. Official lint valid without warnings. Local 6 tests passed (2 legacy + 4 director); negative cases collision, unsafe bounds, timing, contrast and overwrite. Actual native appearance, font availability and perceived continuity unverified. No generated .mvm or upstream bundle committed.
 
-## Experiment log
-1. Initial seven-scene generator: rejected by user; layout incorrect. Do not reuse its coordinate assumptions.
-2. Two-scene layout test: user saw no obvious change; edit was too subtle.
-3. Visible text test: user explicitly confirmed success. Two headline changes while retaining the original project design. This establishes manual text-edit compatibility, not general scene-generation compatibility.
-4. Initial repository files committed. Native validation of CLI output and execution of the exact committed test suite have not yet been confirmed.
-
-## Decisions
-- Preserve existing design before adding generative layout.
-- Treat native MoveMatic preview as the acceptance gate for visual features.
-- Do not commit user MVM samples or embedded images.
-- No alternate framework or broad multi-provider architecture at this stage.
-
-## Next steps
-1. Run committed unit tests and verify CLI output in MoveMatic.
-2. Inspect and test typography, color and positioning one property at a time.
-3. Test duration, keyframes, scene cloning and transitions individually.
-4. Only after successful native validation, generate seven-scene projects and add AI-directed planning.
-
-## Open issues
-Coordinate semantics, auto-layout behavior, asset references, scene/layer ID requirements, timing, keyframes, transitions and preview poster refresh remain unverified.
-
-## Knowledge expansion (2026-11-28)
-Added knowledge index, official source registry, app concepts, research protocol, engineering and visual QA rules, and four portable skills. Discovered official MoveMatic skill ZIP and native sample documents (Showcase.mvm, AllFeatures.mvm); official documentation inspected, ZIP retrieval failed, sample files not inspected. Next: acquire official skill and samples locally, inspect license and format reference, reconcile with observed schema before implementing new edits. No runtime changes or new native validation in this documentation update.
-
-## Official skill acquisition (2026-11-28)
-User supplied movematic.zip. Inspected archive, upstream SKILL.md, reference conventions/recipes and CLI source portions. Bundled schema and font metrics enable provider-independent file generation. Official CLI new and validate --lint passed on empty 1080x1920 scene. Native preview not tested. Tutorial web index reviewed, individual videos not watched. Added official engine guide, tutorial index, no-vision rules and skill. Primary authoring now upstream CLI; legacy editor retained for regression. No upstream license file found; keep package local. Next: inspect full reference/schema, test real text and multi-scene patch, build deterministic numeric QA, obtain native acceptance.
-
-## Social layout knowledge (2026-11-28)
-Added machine-readable platform presets, social layout skill and rules. Official sources checked for TikTok ads, Meta Reels ads, YouTube Shorts/ads, LinkedIn ads, Pinterest, Snapchat Stories and X. Only Meta Reels ad margin percentages are directly sourced in numeric profiles; other margins are provisional project heuristics. Cover crops and actual platform overlays require verification. No runtime QA or native rendering tests added in this change.
-
-## Creative direction requirement (2026-11-28)
-User rejected overly plain storyboard concept and specifically requested different colors for emphasized words (e.g. masih / hati). MVP must include semantic highlights, typography hierarchy and purposeful native effects rather than uniform static cards. Inspected upstream layer and effect reference: per-layer text styling, gradients, span effects, pulses and line growth are documented; inline rich-text runs are not documented. Use separate measured editable text layers for mixed-color phrases. Added creative direction rule and skill; implementation and native tests pending.
-
-## Retention-driven continuity (2026-11-28)
-User explicitly rejected 01/07 and visible slide progression. Seven scenes remain internal structure only; video must feel continuous. Default no progress bars, counters, scene-role labels or slide navigation. Added rules/RETENTION_DESIGN.md and routed creative, storyboard, no-vision and QA workflows to it. Native transition continuity is still untested.
+## Next acceptance gate
+Open candidate MoM_Relationship_MVP_v02.mvm in MoveMatic, verify seven scenes, fonts, word spacing, colors, underlines, playback, transitions, total runtime and natural narrative continuity. Save round trip if useful. Record actual user feedback before extending effects.
+Current compiler is restricted to solid palettes, simple measured text lines and underlines, cut/fade, TikTok/crosspost portrait. It is not an arbitrary MVM QA engine or LLM service; agent authors the plan and handles revisions. No fully autonomous repair or end-to-end native acceptance yet.

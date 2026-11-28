@@ -1,0 +1,4 @@
+# Context-aware typography
+Use knowledge/design/typography.json as creative candidates, not rigid topic mapping. Determine tone, mood, audience, language, readability and hierarchy first. Example: reflective relationship vs angry relationship can use different pairs.
+Use exact PostScript names from the pinned official metrics database. Known metrics do NOT establish that the face is installed on the target Mac. Confirm availability at native preview; no silent substitution. Unknown glyphs or fonts require revision or a documented calibrated extension.
+Use at most two families; same face/size within a highlighted line to reduce baseline differences, semantic accent color to distinguish important words, and separate lines for mixed sizes. Shorten or split long copy instead of shrinking below the compiler's role floor. Do not infer baseline metrics or perfect native fit from width tables.

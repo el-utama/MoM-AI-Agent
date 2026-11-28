@@ -1,31 +1,26 @@
 # MoM AI Agent
 
-Unofficial, local-first MoveMatic project editor. Scope: editable seven-scene TikTok videos, rendered in MoveMatic. No hosting or alternative video engines.
+Unofficial local-first workflow: one creative prompt -> AI-authored plan -> editable MoveMatic project. The AI client is the creative director; Python handles measured layout and generation. No provider API or vision is required for a candidate.
 
-## Initial CLI
-Python 3.10+, standard library only.
+## Setup
+Use Python 3.10+ and the official MoveMatic skill ZIP supplied by the developer. The pinned bundle is installed locally and not redistributed.
 
 ```sh
-python3 mom.py inspect test.mvm
-python3 mom.py text test.mvm output.mvm --scene 1 --layer 2 --value 'New headline'
+python3 director.py install /path/to/movematic.zip
+python3 director.py preflight
 python3 -m unittest discover -s tests
 ```
 
-Indices are one-based. Output must be new. Ambiguous text is rejected. Preview output in MoveMatic before export.
+## Create a project
+Give a capable coding agent the repository and a natural-language video prompt; ask it to follow skills/mom-director/SKILL.md. It writes a creative plan and calls the compiler. Example without AI:
 
-## Roadmap
-1. Validate text edits and preservation of original structure.
-2. Test typography, layout, timing and keyframes individually.
-3. Validate scene cloning and transitions, then seven-scene projects.
-4. Add AI-directed storyboard and editing with visual acceptance tests.
+```sh
+python3 director.py build examples/relationship.json relationship.mvm
+```
 
-Only targeted text editing has been confirmed in the native app in the prior manual experiment. This CLI has structural tests, not native rendering tests. No AI provider integration yet. See docs/MVM_FORMAT.md.
+Open the new .mvm in MoveMatic, preview, then export MP4. The CLI does not itself call an LLM or render MP4. Use a new output filename. See docs/CREATIVE_PLAN.md for the plan contract.
 
-## Agent onboarding
-Read AGENTS.md, PROJECT_MEMORY.md and knowledge/README.md. Rules live in rules/ and portable task workflows in skills/. Clients that do not discover skills automatically should read the relevant SKILL.md explicitly. Official references and acquisition status are in knowledge/SOURCES.md.
+## Current scope
+Seven internal beats, 30–45 planned seconds, TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable multi-color text, fade/word reveals and optional animated underline. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and native playback remain unverified. Legacy mom.py is regression-only.
 
-## Official engine (preferred)
-Install the user-supplied official MoveMatic skill locally as .local/movematic/; see knowledge/OFFICIAL_ENGINE.md. The old mom.py CLI is retained for regression. Follow rules/NO_VISION.md and skills/movematic-no-vision/SKILL.md for text-only agents. Numeric QA automation and native visual verification remain pending.
-
-## Social layouts
-Use skills/social-layout/SKILL.md and knowledge/social/platforms.json for platform-specific production sizes and safe-zone guidance. Presets are not universal guarantees; automated geometry checking is not yet implemented.
+Read AGENTS.md and PROJECT_MEMORY.md for rules and evidence.

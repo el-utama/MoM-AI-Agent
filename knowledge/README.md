@@ -1,11 +1,9 @@
-# MoveMatic knowledge index
-Read this first, then load only relevant references.
-- APP_CONCEPTS.md: documented app behavior, not serialized schema.
-- RESEARCH_PROTOCOL.md: how to establish field mappings and native acceptance.
-- SOURCES.md: official references and acquisition status.
-- ../docs/MVM_FORMAT.md: observed serialization.
-- ../PROJECT_MEMORY.md: project-specific decisions and experiment results.
-Evidence labels: DOCUMENTED (official UI behavior), OBSERVED (file inspection), NATIVE-VERIFIED (actual app confirmation), HYPOTHESIS (not safe to automate).
-Never infer JSON keys or enum values from UI labels alone.
-
-- social/README.md and social/platforms.json: placement-specific canvas sizes and safe-zone presets with evidence labels; see skills/social-layout/SKILL.md.
+# Knowledge index
+- OFFICIAL_ENGINE.md: pinned engine setup and commands.
+- APP_CONCEPTS.md and TUTORIAL_INDEX.md: UI/reference study.
+- SOURCES.md and RESEARCH_PROTOCOL.md: provenance and experiments.
+- social/platforms.json: platform profiles and confidence labels.
+- design/typography.json: measured font pair candidates (creative heuristics).
+- ../docs/MVM_FORMAT.md: observed format.
+- ../docs/CREATIVE_PLAN.md: compiler plan contract.
+Evidence: DOCUMENTED (official reference), OBSERVED (inspection), STRUCTURAL-VERIFIED (test), NATIVE-VERIFIED (actual app), HYPOTHESIS. Keep distinctions explicit.

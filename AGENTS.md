@@ -23,3 +23,6 @@ Read knowledge/README.md and rules/ENGINEERING.md at startup. For visual tasks r
 
 ## Official engine and vision-independent workflow (supersedes legacy authoring instructions)
 Use knowledge/OFFICIAL_ENGINE.md as the primary authoring path and read the locally installed upstream reference in full. Follow rules/NO_VISION.md and skills/movematic-no-vision/SKILL.md. Legacy mom.py is regression-only. Upstream CLI uses zero-based scene indices. Do not redistribute upstream files without license permission. Do not require AI vision.
+
+## Social placement routing
+For social videos read skills/social-layout/SKILL.md, rules/SOCIAL_LAYOUT.md and knowledge/social/platforms.json before choosing canvas or positioning content. Platform presets override earlier generic safe-zone defaults. Distinguish ads guidance from organic UI and project heuristics; never claim guaranteed visibility.

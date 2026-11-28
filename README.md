@@ -20,3 +20,6 @@ Indices are one-based. Output must be new. Ambiguous text is rejected. Preview o
 4. Add AI-directed storyboard and editing with visual acceptance tests.
 
 Only targeted text editing has been confirmed in the native app in the prior manual experiment. This CLI has structural tests, not native rendering tests. No AI provider integration yet. See docs/MVM_FORMAT.md.
+
+## Agent onboarding
+Read AGENTS.md, PROJECT_MEMORY.md and knowledge/README.md. Rules live in rules/ and portable task workflows in skills/. Clients that do not discover skills automatically should read the relevant SKILL.md explicitly. Official references and acquisition status are in knowledge/SOURCES.md.

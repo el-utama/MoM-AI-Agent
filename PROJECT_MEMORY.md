@@ -1,0 +1,31 @@
+# Project memory
+
+## Goal and constraints
+Build MoM AI Agent for MoveMatic only: AI-assisted creation of editable 7-scene TikTok videos (1080x1920, target 30–45 seconds). Local-first, no hosting, no required Claude or other API. User explicitly rejected expanding to other video engines before MoveMatic succeeds.
+
+## Current baseline
+- Repository: el-utama/MoM-AI-Agent, main.
+- Initial CLI: mom.py inspect/text; targeted text replacement, structural validation, no-overwrite output; synthetic unit tests included.
+- Format notes: docs/MVM_FORMAT.md. Observed MVM header and version 2 JSON; not a complete official schema.
+- Original user sample: two scenes, vertical canvas, embedded background, distinct typography and animations. Keep it local.
+
+## Experiment log
+1. Initial seven-scene generator: rejected by user; layout incorrect. Do not reuse its coordinate assumptions.
+2. Two-scene layout test: user saw no obvious change; edit was too subtle.
+3. Visible text test: user explicitly confirmed success. Two headline changes while retaining the original project design. This establishes manual text-edit compatibility, not general scene-generation compatibility.
+4. Initial repository files committed. Native validation of CLI output and execution of the exact committed test suite have not yet been confirmed.
+
+## Decisions
+- Preserve existing design before adding generative layout.
+- Treat native MoveMatic preview as the acceptance gate for visual features.
+- Do not commit user MVM samples or embedded images.
+- No alternate framework or broad multi-provider architecture at this stage.
+
+## Next steps
+1. Run committed unit tests and verify CLI output in MoveMatic.
+2. Inspect and test typography, color and positioning one property at a time.
+3. Test duration, keyframes, scene cloning and transitions individually.
+4. Only after successful native validation, generate seven-scene projects and add AI-directed planning.
+
+## Open issues
+Coordinate semantics, auto-layout behavior, asset references, scene/layer ID requirements, timing, keyframes, transitions and preview poster refresh remain unverified.

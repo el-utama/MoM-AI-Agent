@@ -41,3 +41,6 @@ Added machine-readable platform presets, social layout skill and rules. Official
 
 ## Creative direction requirement (2026-11-28)
 User rejected overly plain storyboard concept and specifically requested different colors for emphasized words (e.g. masih / hati). MVP must include semantic highlights, typography hierarchy and purposeful native effects rather than uniform static cards. Inspected upstream layer and effect reference: per-layer text styling, gradients, span effects, pulses and line growth are documented; inline rich-text runs are not documented. Use separate measured editable text layers for mixed-color phrases. Added creative direction rule and skill; implementation and native tests pending.
+
+## Retention-driven continuity (2026-11-28)
+User explicitly rejected 01/07 and visible slide progression. Seven scenes remain internal structure only; video must feel continuous. Default no progress bars, counters, scene-role labels or slide navigation. Added rules/RETENTION_DESIGN.md and routed creative, storyboard, no-vision and QA workflows to it. Native transition continuity is still untested.

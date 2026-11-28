@@ -26,3 +26,6 @@ Use knowledge/OFFICIAL_ENGINE.md as the primary authoring path and read the loca
 
 ## Social placement routing
 For social videos read skills/social-layout/SKILL.md, rules/SOCIAL_LAYOUT.md and knowledge/social/platforms.json before choosing canvas or positioning content. Platform presets override earlier generic safe-zone defaults. Distinguish ads guidance from organic UI and project heuristics; never claim guaranteed visibility.
+
+## Creative direction
+For authoring, follow rules/CREATIVE_DIRECTION.md and skills/movematic-creative-direction/SKILL.md. MVP limits technical scope, not visual polish. Use semantic highlights and purposeful motion; preserve legibility and no-vision compatibility.

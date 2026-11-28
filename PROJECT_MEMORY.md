@@ -38,3 +38,6 @@ User supplied movematic.zip. Inspected archive, upstream SKILL.md, reference con
 
 ## Social layout knowledge (2026-11-28)
 Added machine-readable platform presets, social layout skill and rules. Official sources checked for TikTok ads, Meta Reels ads, YouTube Shorts/ads, LinkedIn ads, Pinterest, Snapchat Stories and X. Only Meta Reels ad margin percentages are directly sourced in numeric profiles; other margins are provisional project heuristics. Cover crops and actual platform overlays require verification. No runtime QA or native rendering tests added in this change.
+
+## Creative direction requirement (2026-11-28)
+User rejected overly plain storyboard concept and specifically requested different colors for emphasized words (e.g. masih / hati). MVP must include semantic highlights, typography hierarchy and purposeful native effects rather than uniform static cards. Inspected upstream layer and effect reference: per-layer text styling, gradients, span effects, pulses and line growth are documented; inline rich-text runs are not documented. Use separate measured editable text layers for mixed-color phrases. Added creative direction rule and skill; implementation and native tests pending.

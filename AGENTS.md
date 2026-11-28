@@ -20,3 +20,6 @@
 
 ## Knowledge and skill routing
 Read knowledge/README.md and rules/ENGINEERING.md at startup. For visual tasks read rules/VISUAL_QA.md. Select the relevant skills/*/SKILL.md explicitly if your client does not auto-discover skills. Treat official UI documentation separately from verified serialized mappings. Follow knowledge/RESEARCH_PROTOCOL.md for new capabilities.
+
+## Official engine and vision-independent workflow (supersedes legacy authoring instructions)
+Use knowledge/OFFICIAL_ENGINE.md as the primary authoring path and read the locally installed upstream reference in full. Follow rules/NO_VISION.md and skills/movematic-no-vision/SKILL.md. Legacy mom.py is regression-only. Upstream CLI uses zero-based scene indices. Do not redistribute upstream files without license permission. Do not require AI vision.

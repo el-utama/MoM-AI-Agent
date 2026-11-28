@@ -1,0 +1,22 @@
+# MoM AI Agent
+
+Unofficial, local-first MoveMatic project editor. Scope: editable seven-scene TikTok videos, rendered in MoveMatic. No hosting or alternative video engines.
+
+## Initial CLI
+Python 3.10+, standard library only.
+
+```sh
+python3 mom.py inspect test.mvm
+python3 mom.py text test.mvm output.mvm --scene 1 --layer 2 --value 'New headline'
+python3 -m unittest discover -s tests
+```
+
+Indices are one-based. Output must be new. Ambiguous text is rejected. Preview output in MoveMatic before export.
+
+## Roadmap
+1. Validate text edits and preservation of original structure.
+2. Test typography, layout, timing and keyframes individually.
+3. Validate scene cloning and transitions, then seven-scene projects.
+4. Add AI-directed storyboard and editing with visual acceptance tests.
+
+Only targeted text editing has been confirmed in the native app in the prior manual experiment. This CLI has structural tests, not native rendering tests. No AI provider integration yet. See docs/MVM_FORMAT.md.

@@ -3,6 +3,8 @@
 ## Current editorial benchmark development (2026-11-29)
 Avatar development remains paused and optional. Added a local randomized A/B reviewer packet generator with eight existing rubric criteria grouped by hook, script, caption and compliance. Run labels and structural results stay in a separate key; reviewer assessment is separate from generation. Four new unit tests passed in a partial local checkout using the main-branch editorial checker; all three Python blob hashes matched the feature branch. Full repository regression is not yet verified for this change: direct cloning is unavailable in this environment, and the pinned archive is not installed here. No cross-model runs, quality, speed, native or commercial claims. Next run matched baseline/Fast cases 1 and 4 in fresh model sessions.
 
+Regression CI now lives in `.github/workflows/verify-python.yml` for pull requests and main pushes; it reproduces the earlier verification branch's offline tests, pinned bundle installation/preflight and full test suite. Workflow completion for PR #3 is pending at this checkpoint; no success claimed.
+
 ## Goal
 MoveMatic only. One natural-language prompt -> one expressive continuous editable vertical video, seven internal beats by default, default 65–75 seconds for monetization-oriented work, extend up to 90 when justified; shorter formats remain supported. Local-first, no required API/vision, no alternate renderers. User wants semantic highlighting, fonts matched to topic/mood, meaningful effects and NO visible 01/07, progress bars or slide feel.
 

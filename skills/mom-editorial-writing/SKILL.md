@@ -25,3 +25,6 @@ For each criterion record pass/revise and a concrete textual reason; revise weak
 - Delivery: realistic reading budget, meaningful line breaks and emphasis, no content sacrificed silently for layout.
 
 Do not call writing good simply because it passes a technical validator. No claims of measured retention without actual analytics. The agent is responsible for editorial judgment; user review is optional. If source material is provided, retain its meaning and explicit constraints. A positive relationship example is a preference reference for depth, not a mandatory template or permission to publish the user's copy.
+
+## Engagement objective
+Read knowledge/editorial/engagement-and-revenue.md. Prefer angles that give viewers a worthwhile reason to watch, share, save or discuss, and suit the intended revenue route. Controversy may challenge a belief or expose a genuine dilemma but is optional; do not manufacture hostility, mislead, or treat comments as equivalent to income. Coordinate hook and payoff with the publication copy skill.

@@ -8,6 +8,9 @@ English is the default for agent communication, generated narrative/on-screen co
 ## Writing first
 Editorial quality is the highest creative priority. For new content, complete skills/mom-editorial-writing/SKILL.md before selecting fonts, layout, artwork or motion. A technically valid project cannot compensate for weak writing. The agent owns editorial decisions and critique; the user need not provide hooks or review artistry. Writing determines timing; timing determines motion. Allocate each beat independently according to readable content and narrative rhythm; equal durations are not a requirement. Prefer 25–45 seconds; use 46–60 seconds only when the narrative earns it (more precisely, >45–60 s). Use automatic beat timing or justified explicit durations; edit redundancy, not meaning. Treat user suggestions (e.g. shadows) as design hypotheses unless explicitly required; respectfully explain and choose a better-supported alternative when warranted. Separate evidence, creative judgment and preference.
 
+## Business and publication objective
+Revenue first, meaningful viewer engagement as a means, popularity secondary. Strong original controversial angles are acceptable when truthful, nuanced and suitable for the intended audience and revenue route; never manufacture outrage or fake engagement. For creation include skills/mom-content-packaging/SKILL.md and a local publishing.md with the video. Verify monetization requirements when relevant; do not promise results or expand into publishing/account integrations. Preserve creative judgment and writing-first priorities.
+
 ## Single entry point
 - Read PROJECT_MEMORY.md for evidence and current next step, not alternate instructions.
 - For creation, follow skills/mom-director/SKILL.md. For editing existing files, follow skills/movematic-edit/SKILL.md.

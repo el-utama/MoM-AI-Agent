@@ -20,11 +20,11 @@ Give a capable coding agent the repository and a natural-language video prompt; 
 python3 director.py build examples/relationship.json relationship.mvm
 ```
 
-For an English automatic-timing example, run `python3 director.py build examples/editorial_timing.json editorial.mvm`. The report includes each beat duration and runtime classification. Extended runtime should be justified by the writing, not treated as a default.
+For an English automatic-timing example, run `python3 director.py build examples/editorial_timing.json editorial.mvm`. The report includes each beat duration and runtime classification. For a longer English sample, run `python3 director.py build examples/editorial_long.json editorial_long.mvm`. Runtime above 75 seconds must be justified by the writing; never pad for eligibility.
 
 Open the new .mvm in MoveMatic, preview, then export MP4. The CLI does not itself call an LLM or render MP4. Use a new output filename. See docs/CREATIVE_PLAN.md for the plan contract.
 
 ## Current scope
-Seven internal beats, preferably 25–45 planned seconds (supported range 21–60; each beat 3–15 seconds or automatic content-aware timing), TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable multi-color text, fade/word reveals and optional animated underline. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.
+Seven internal beats, preferably 65–75 planned seconds for monetization-oriented work (supported range 21–90; each beat 3–15 seconds or automatic content-aware timing), TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable multi-color text, fade/word reveals and optional animated underline. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.
 
 Read AGENTS.md and PROJECT_MEMORY.md for rules and evidence.

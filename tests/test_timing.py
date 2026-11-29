@@ -30,9 +30,12 @@ class TimingTests(unittest.TestCase):
 
     def test_runtime_policy(self):
         self.assertEqual(runtime_status(21), 'shorter_than_preferred')
-        self.assertEqual(runtime_status(40), 'preferred')
-        self.assertEqual(runtime_status(60), 'extended')
-        for seconds in (20, 60.01, float('nan')):
+        self.assertEqual(runtime_status(40), 'shorter_than_preferred')
+        self.assertEqual(runtime_status(60), 'shorter_than_preferred')
+        self.assertEqual(runtime_status(65), 'preferred')
+        self.assertEqual(runtime_status(75), 'preferred')
+        self.assertEqual(runtime_status(90), 'extended')
+        for seconds in (20, 90.01, float('nan')):
             with self.assertRaises(ValueError):
                 runtime_status(seconds)
 
@@ -49,7 +52,7 @@ class CompilerTimingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'auto.mvm'
             result = d.build(plan, output)
-            self.assertEqual(result['runtime_status'], 'preferred')
+            self.assertEqual(result['runtime_status'], 'shorter_than_preferred')
             self.assertGreater(len({b['seconds'] for b in result['beats']}), 1)
             self.assertTrue(output.exists())
             extended = copy.deepcopy(plan)
@@ -57,8 +60,13 @@ class CompilerTimingTests(unittest.TestCase):
                 b['seconds'] = 8
             result = d.build(extended, Path(tmp) / 'extended.mvm')
             self.assertEqual(result['planned_seconds'], 56)
-            self.assertEqual(result['runtime_status'], 'extended')
+            self.assertEqual(result['runtime_status'], 'shorter_than_preferred')
             for b in extended['beats']:
                 b['seconds'] = 10
+            result = d.build(extended, Path(tmp) / 'long.mvm')
+            self.assertEqual(result['planned_seconds'], 70)
+            self.assertEqual(result['runtime_status'], 'preferred')
+            for b in extended['beats']:
+                b['seconds'] = 13
             with self.assertRaises(ValueError):
                 d.build(extended, Path(tmp) / 'too-long.mvm')

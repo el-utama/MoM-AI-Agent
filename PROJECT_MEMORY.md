@@ -1,7 +1,7 @@
 # Project memory — active state (2026-11-29)
 
 ## Goal
-MoveMatic only. One natural-language prompt -> one expressive continuous editable vertical video, seven internal beats by default, prefer 25–45 seconds, extend up to 60 when justified. Local-first, no required API/vision, no alternate renderers. User wants semantic highlighting, fonts matched to topic/mood, meaningful effects and NO visible 01/07, progress bars or slide feel.
+MoveMatic only. One natural-language prompt -> one expressive continuous editable vertical video, seven internal beats by default, default 65–75 seconds for monetization-oriented work, extend up to 90 when justified; shorter formats remain supported. Local-first, no required API/vision, no alternate renderers. User wants semantic highlighting, fonts matched to topic/mood, meaningful effects and NO visible 01/07, progress bars or slide feel.
 
 ## Evidence and decisions
 - Original two-scene project: manual visible text test confirmed by user; earlier seven-scene layout attempt rejected. v0.2 native open and seven internal scenes confirmed by user; animation reported smooth.
@@ -30,3 +30,6 @@ User agreed to prefer 25–45 seconds, not 80 seconds by default. Implemented ti
 
 ## Revenue-first content packaging (2026-11-29)
 User clarified that revenue is the primary objective, engagement is important, popularity is secondary; controversial angles are acceptable. User liked meaningful complementary caption and pinned-comment writing. Added local publication-copy skill and editorial engagement/revenue knowledge, routed writing and master director to them. Controversy must be truthful, substantive and context-aware. Official program guidance shows short preferred runtime is not a universal monetization format; verify account/region/program rules before eligibility claims. No account eligibility, performance or earnings established. No compiler changes, analytics integration, auto-publishing or native tests in this update.
+
+## v0.5 extended runtime (2026-11-29)
+User requested videos longer than 60 seconds following revenue-first discussion. Default creative target 65–75s, allow 76–90 when earned; compiler supports 21–90s (seven variable 3–15s beats), preserves shorter formats, automatic reading budget and prior QA. 12/12 local tests passed including actual 70s build and rejection of 91s. New English editorial_long.json generated a 76.5s MVM (169 words, official lint and bounded numerical QA passed); slightly above preferred range to retain substantive narrative. Native playback/export not verified. Local tests used same relevant platform/font entries as v0.4. No monetization eligibility or revenue guarantee, no general artistic-engine changes.

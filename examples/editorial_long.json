@@ -1,0 +1,396 @@
+{
+  "platform": "tiktok_vertical",
+  "style": "intimate",
+  "palette": {
+    "background": "#E7DDD0",
+    "text": "#27211E",
+    "accent": "#8A3D35"
+  },
+  "beats": [
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Before the breakup.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You tell them something good.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "They smile, check their phone,",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "and never ask what happened.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You learn to share less.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.8
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "The texts still come.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Good morning. How was work?",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "But curiosity becomes routine.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You exchange updates, not thoughts.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Neither conversation goes anywhere.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.8
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "You keep reaching.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You plan another evening together.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "They agree, but never initiate.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "After a while, you wonder",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "if agreement is enough anymore.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.8
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Then the fights stop.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You used to explain what hurt.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Now you say it is fine.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Not because the problem disappeared,",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "but because explaining feels pointless.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.8
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "The room feels bigger.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You sit beside each other,",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "each looking at a different screen.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You miss being known by someone",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "who is right beside you.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.8
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Distance is not proof.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Sometimes love has not disappeared.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Stress can leave someone exhausted.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "But understanding why they withdraw",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "does not erase your own needs.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.8
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Stay or leave?",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Stay and ask for change,",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "knowing it may never happen?",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Or leave while you still care,",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.4
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "before love turns to resentment?",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.8
+        }
+      ]
+    }
+  ]
+}

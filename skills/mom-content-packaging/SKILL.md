@@ -4,7 +4,7 @@ description: Write coherent platform-aware publication copy and plan meaningful 
 ---
 Read AGENTS.md, skills/mom-editorial-writing/SKILL.md and knowledge/editorial/engagement-and-revenue.md. English by default; honor language and platform requests.
 
-Before writing, establish the central audience promise and plausible revenue route. Do not invent account eligibility or an offer. For monetization-specific requests verify current official platform/program/region requirements, originality, disclosures, content and duration restrictions. If eligibility is unknown, mark it unknown. Existing 21–60s compiler limits remain; do not claim compliance with programs requiring longer videos.
+Before writing, establish the central audience promise and plausible revenue route. Do not invent account eligibility or an offer. For monetization-specific requests verify current official platform/program/region requirements, originality, disclosures, content and duration restrictions. If eligibility is unknown, mark it unknown. Current compiler supports 21–90s planned runtime; default 65–75s for monetization-oriented work, subject to the actual program and account. Verify native exported duration and other eligibility requirements; length alone is not proof of compliance.
 
 After selecting a narrative, produce one coherent local publishing.md per project, separate from the video:
 - Platform-appropriate title or caption opening (no fictional separate title field).

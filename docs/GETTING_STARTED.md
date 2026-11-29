@@ -1,6 +1,9 @@
 # User guide — getting started and production
 For content creators, not developers. Read only the section needed for your task. English is the project and generated-content default; explicitly request another language as needed.
 
+## 0. Select Production
+Start the AI client in the repository and say "Read AGENTS.md and help me get started." If no concrete task is given, choose **1 — Production** when offered. If you already have a writing, video or editing task, state it directly; the agent should not ask for the role again. Production does not read project history or benchmark protocols, modify tracked source, run the regression suite, or publish to your accounts. For writing only it reads the Fast Editorial skill without MoveMatic setup. To change MoM itself, explicitly switch to Developer.
+
 ## 1. First download (clone once)
 On a Mac with Git, Python 3.10+ and your chosen AI client installed:
 ```sh
@@ -22,7 +25,7 @@ git log -1 --oneline
 Preserve local changes; resolve conflicts deliberately. Never force/reset to update. Start a fresh AI session after updating so outdated instructions do not remain in context.
 
 ## 3. Open your AI client
-If OpenCode is installed, run `opencode` from the repository root and select your available model. For Origami or Hermes, set this repository as the working directory using your installed client. Explicitly name the skill in the prompt; automatic discovery is not required. Specific client versions/discovery behavior are unverified. User-tested writing model: MiniMax-M3.1-Flash in OpenCode. Nemotron/MiMo remain unbenchmarked.
+If OpenCode is installed, run `opencode` from the repository root and select your available model. For Origami or Hermes, set this repository as the working directory using your installed client. Explicitly tell the client to read AGENTS.md if it does not load it automatically; you may name the skill for a direct task. Specific client versions/discovery behavior are unverified. User-tested writing model: MiniMax-M3.1-Flash in OpenCode. Nemotron/MiMo remain unbenchmarked.
 
 ## 4. Daily writing only (Fast default)
 No MoveMatic setup needed. Recommended reusable prompt:

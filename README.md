@@ -4,6 +4,9 @@ Unofficial local-first workflow: one creative prompt -> AI-authored plan -> edit
 
 English is the default for the agent and generated narrative, unless the user requests another language. The historical Indonesian example is retained as a regression fixture, not a language default. The AI agent owns creative decisions and review; the user verifies native playback and may express preferences.
 
+## Start here
+[Getting started and prompt cookbook](docs/GETTING_STARTED.md): first clone, updates, AI-client setup, daily writing, full video prompts, development handoff and exact historical benchmark prompts.
+
 ## Setup
 Use Python 3.10+ and the official MoveMatic skill ZIP supplied by the developer. The pinned bundle is installed locally and not redistributed.
 
@@ -36,4 +39,4 @@ For a writing-only request, point the agent to `skills/mom-fast-editorial/SKILL.
 See [the editorial benchmark](benchmarks/editorial/README.md) for a local A/B protocol, held-out briefs and `python3 editorial_check.py draft.json`. This checks structure, not creativity. No provider calls are made. Exact free-model compatibility is not yet measured.
 
 ## Experimental motion studies
-Run `python3 choreography.py examples/semantic_exchange.json semantic_exchange.mvm` after installing the pinned bundle. This standalone 12-second native study tests word exchange with stationary reading holds and conservative swept-box collision checks. It is not a generic full-length motion compiler. Native playback still needs confirmation. Do not force this motif onto unrelated narratives.
+Run `python3 choreography.py examples/semantic_exchange.json semantic_exchange.mvm` after installing the pinned bundle. This standalone 12-second native study tests word exchange with stationary reading holds and conservative swept-box collision checks. It is not a generic full-length motion compiler. User reports this study works in native MoveMatic playback; detailed easing and aesthetics remain unverified. Do not force this motif onto unrelated narratives.

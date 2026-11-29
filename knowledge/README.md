@@ -4,6 +4,7 @@
 - SOURCES.md and RESEARCH_PROTOCOL.md: provenance and experiments.
 - social/platforms.json: platform profiles and confidence labels.
 - design/typography.json: measured font pair candidates (creative heuristics).
+- design/social-typography.md: sourced mobile typography, contrast, conditional text protection and official shadow/blur mappings.
 - ../docs/MVM_FORMAT.md: observed format.
 - ../docs/CREATIVE_PLAN.md: compiler plan contract.
 Evidence: DOCUMENTED (official reference), OBSERVED (inspection), STRUCTURAL-VERIFIED (test), NATIVE-VERIFIED (actual app), HYPOTHESIS. Keep distinctions explicit.

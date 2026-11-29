@@ -14,7 +14,9 @@ from timing import beat_seconds, runtime_status
 import production_v2 as v2
 
 ROOT = Path(__file__).resolve().parent
-ENGINE = ROOT / '.local/movematic'
+TRACKED_ENGINE = ROOT / 'references/movematic'
+LOCAL_ENGINE = ROOT / '.local/movematic'
+ENGINE = TRACKED_ENGINE if TRACKED_ENGINE.exists() else LOCAL_ENGINE
 PINS = {
     'SKILL.md': '17f1af9451936bd55ac398efd52b45bf63d2878c63241cf60ccd0982582e7819',
     'reference/movematic.md': 'c3bf0d4673e85b337fde308d9593053e09fd345589db822128e23c45b78e2a82',
@@ -42,6 +44,7 @@ def check_bytes(data, name):
 
 
 def install(bundle):
+    require(not TRACKED_ENGINE.exists(), 'Tracked bundle is already present; use preflight instead of install')
     with zipfile.ZipFile(bundle) as z:
         files = {name: z.read('movematic/' + name) for name in PINS}
     for name, data in files.items():
@@ -298,10 +301,10 @@ def main():
     a=parser.parse_args()
     try:
         if a.command == 'install': install(a.zip); print('Installed pinned local official bundle')
-        elif a.command == 'preflight': upstream(); print('Pinned official bundle verified')
+        elif a.command == 'preflight': upstream(); print(f'Pinned official bundle verified: {ENGINE}')
         elif a.command == 'reference':
             path=ENGINE/'reference/movematic.md'
-            require(path.is_file(), 'Official reference not installed. Use director.py install with the pinned official ZIP; see docs/MOVEMATIC_REFERENCE.md')
+            require(path.is_file(), 'Official reference missing from references/movematic or legacy local bundle; see docs/MOVEMATIC_REFERENCE.md')
             check_bytes(path.read_bytes(),'reference/movematic.md')
             print(path)
         else: print(json.dumps(build(load_json(a.plan),a.output,load_json(a.script) if a.script else None),indent=2))

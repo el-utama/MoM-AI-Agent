@@ -1,6 +1,7 @@
 """V2 native editorial production: measured typography, graphic motion and copy audit."""
 import math
 import re
+import word_choreography as wc
 from timing import runtime_status
 from native_art import ART_HEIGHT, GAP, art_height, compile_art, audit_art, verify_match_cuts
 
@@ -75,11 +76,14 @@ def phrases_for(beat, d):
     d.require(isinstance(raw, list) and 1 <= len(raw) <= 8, 'Use one to eight phrases')
     phrases = []
     for i, item in enumerate(raw):
-        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color', 'lines', 'motion', 'align', 'vertical', 'measure', 'highlight'})
+        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color', 'lines', 'motion', 'align', 'vertical', 'measure', 'highlight', 'word_motion', 'words'})
         role = item.get('role', 'display' if i == 0 else 'body')
         color = item.get('color', 'text')
         d.require(role in FLOORS and color in ('text', 'accent'), 'Unknown phrase role/color')
         phrase=dict(text=normalize(item['text']), role=role, color=color)
+        for key in ('word_motion','words'):
+            if key in item:
+                phrase[key]=item[key]
         if 'highlight' in item:
             d.require(item['highlight'] in ('none','marker','gradient'),'Unknown highlight')
             phrase['highlight']=item['highlight']
@@ -131,7 +135,7 @@ def schedule(phrases, requested='auto', motion='cut'):
     modes=[p.get('motion',motion) for p in phrases]
     if any(m not in MOTION_SECONDS for m in modes):
         raise ValueError('Unknown phrase motion')
-    fades = [0] + [MOTION_SECONDS[m] for m in modes[1:]]
+    fades = [p.get('_entrance',0 if i==0 else MOTION_SECONDS[m]) for i,(p,m) in enumerate(zip(phrases,modes))]
     preferred = sum(counts)/2.5 + sum(fades)
     seconds = max(3, math.ceil(preferred*4)/4) if requested == 'auto' else requested
     if type(seconds) not in (int, float) or not math.isfinite(seconds) or not 3 <= seconds <= 15:
@@ -240,6 +244,12 @@ def fit(phrases, fonts, palette, width, height, layout, engine, type_scale=1):
         rows = []
         for phrase in phrases:
             group=[]
+            if '_word_rows' in phrase:
+                group=wc.fit_rows(phrase,fonts,palette,width,engine,STARTS,FLOORS,type_scale,shrink,layer_for,decorate,break_penalty)
+                if not group:
+                    break
+                rows.append(group)
+                continue
             for part in phrase.get('lines',[phrase]):
                 role=part['role']
                 size=max(FLOORS[role],round(STARTS[role]*type_scale)-2*shrink)
@@ -319,8 +329,10 @@ def foreground(scene):
 
 
 def compile_plan(plan, engine, d):
-    d.require_known_fields(plan,'plan',{'version','platform','style','palette','beats','gradient','living_background','type_scale'})
+    d.require_known_fields(plan,'plan',{'version','platform','style','palette','beats','gradient','living_background','type_scale','word_layers'})
     d.require(type(plan['version']) is int and plan['version']==2,'Unsupported plan version')
+    word_layers=plan.get('word_layers',False)
+    d.require(type(word_layers) is bool,'word_layers must be boolean')
     p = d.profile(plan)
     w,h = p['width'],p['height']
     l,t,r,b = p['margins_px']
@@ -335,6 +347,7 @@ def compile_plan(plan, engine, d):
     for i,beat in enumerate(beats):
         try:
             d.require_known_fields(beat,f'plan.beats[{i}]',{'copy','phrases','seconds','layout','align','vertical','motion','handoff','art','gradient','living_background','type_scale'})
+            d.require('word_layers' not in beat,'word_layers is a plan-wide setting')
             gradient=scene_gradient(beat.get('gradient',plan.get('gradient')),palette,d)
             living=beat.get('living_background',plan.get('living_background',False))
             d.require(type(living) is bool and (not living or gradient is not None),'Living background requires a gradient')
@@ -349,11 +362,16 @@ def compile_plan(plan, engine, d):
             d.require(handoff in ('cut','fade') and (i<6 or handoff=='cut'),'Invalid handoff')
             phrases = phrases_for(beat,d)
             modes=[p.get('motion',motion) for p in phrases]
-            d.require(layout!='stack' or not any(m in KINETIC for m in modes),'Rise requires focus layout; sweep and scale also require focus')
+            d.require(word_layers or layout!='stack' or not any(m in KINETIC for m in modes),'Rise requires focus layout; sweep and scale also require focus')
+            for j,ph in enumerate(phrases):
+                if word_layers:
+                    wc.prepare(ph,modes[j],j==0,FLOORS,d)
+                else:
+                    d.require(not any(k in ph for k in ('word_motion','words')),'Word overrides require word_layers:true')
             custom=any(any(k in p for k in ('align','vertical','measure')) for p in phrases)
             d.require(layout=='focus' or not custom,'Phrase composition overrides require focus layout')
             seconds,windows = schedule(phrases,beat.get('seconds','auto'),motion)
-            reserve=max(RISE if 'rise' in modes[1:] else 0,DRIFT if 'drift' in modes else 0)
+            reserve=0 if word_layers else max(RISE if 'rise' in modes[1:] else 0,DRIFT if 'drift' in modes else 0)
             text_top,text_height=t,height
             artwork=None
             if 'art' in beat:
@@ -365,7 +383,7 @@ def compile_plan(plan, engine, d):
                     text_top+=ah+GAP
                 artwork={'name':'Artwork','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed',
                          'transform':{'x':l,'y':art_y},'size':[width,ah],'children':shapes}
-            horizontal=SWEEP if 'sweep' in modes[1:] else 0
+            horizontal=SWEEP if not word_layers and 'sweep' in modes[1:] else 0
             usable_width=width-2*horizontal
             if custom:
                 fitted=[fit([p],fonts,palette,usable_width*p.get('measure',1),text_height-reserve,'focus',engine,type_scale) for p in phrases]
@@ -399,6 +417,13 @@ def compile_plan(plan, engine, d):
                     ly=y+offset_y
                     layer['transform']={'x':x,'y':ly}
                     span_end=end if layout=='focus' else seconds
+                    if word_layers:
+                        token=layer.pop('_word')
+                        layer['name']=f"Word {j+1:02d}.{token['at']+1:02d} · {token['text']}"
+                        wc.animate(layer,token,x,ly,start,end,span_end)
+                        children.append(layer)
+                        y+=advance
+                        continue
                     layer['spans']=[{'start':row_start,'end':span_end,'effects':[{'kind':'fadeIn','duration':row_fade,'granularity':'word' if mode=='word' else 'whole','stagger':.65}] if fade else []}]
                     if mode=='draw' and fade:
                         d.require(layer['fill']['a']==0 and not inline,'Draw requires unbacked non-inline text')
@@ -506,6 +531,9 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
         layers=group['children']
         prior=expected_fg[0]['children']
         d.require(len(layers)==len(prior),f'Beat {i}: text layer count changed')
+        word_mode=all(a.get('name','').startswith('Word ') for a in prior)
+        if word_mode:
+            d.require(all(len(a['text'].split())==1 for a in layers),'Expected exactly one word in every text layer')
         rects=[]
         for layer,src in zip(layers,prior):
             d.require(layer['kind']=='text' and set(layer['transform'])<={'x','y','anchorX','anchorY'} and all(layer['transform'].get(k,0)==0 for k in ('anchorX','anchorY')),'Unsupported text transform')
@@ -532,7 +560,7 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
                     kx=group['transform']['x']+value
                     d.require(l-1e-6<=kx and kx+aw<=w-r+1e-6,'Sweep exceeds safe bounds')
                 else:
-                    d.require(.86-1e-6<=value<=1 and layer['transform'].get('anchorX')==layer['transform'].get('anchorY')==0,'Scale exceeds bounded envelope')
+                    d.require((.72 if word_mode else .86)-1e-6<=value<=(wc.PEAK if word_mode else 1)+1e-6 and layer['transform'].get('anchorX')==layer['transform'].get('anchorY')==0,'Scale exceeds bounded envelope')
             spans=layer.get('spans',[])
             d.require(len(spans)==1,'Expected one text visibility span')
             s,ref=spans[0],src['spans'][0]
@@ -542,6 +570,11 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             effects=s.get('effects',[])
             wanted=ref.get('effects',[])
             d.require(len(effects)==len(wanted) and all(e['kind']==f['kind'] and e['kind'] in ('fadeIn','drawOn') and not e.get('reversed') and e.get('granularity')==f.get('granularity') and close(e['duration'],f['duration']) and close(e.get('stagger',0),f.get('stagger',0)) for e,f in zip(effects,wanted)),f'Beat {i}: changed entrance effect')
+            if word_mode:
+                ex,ey,er,eb=wc.envelope(layer)
+                x,y=group['transform']['x']+ex,group['transform']['y']+ey
+                aw,ah=er-ex,eb-ey
+                d.require(x>=l-1e-6 and y>=t-1e-6 and x+aw<=w-r+1e-6 and y+ah<=h-b+1e-6,'Word motion exceeds safe bounds')
             for ax,ay,bx,by,ast,aend in rects:
                 overlap=min(end,aend)-max(start,ast)>1e-6
                 d.require(not (overlap and x<bx-1e-6 and x+aw>ax+1e-6 and y<by-1e-6 and y+ah>ay+1e-6),f'Beat {i}: simultaneous text collision')
@@ -558,6 +591,6 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             words=len(ph['copy'].split())
             d.require(available+1e-6>=words/3 and all(a['spans'][0]['end']+1e-6>=ph['end'] for a in group_rows),f'Beat {i}: insufficient phrase reading window')
             windows.append({'start':round(ph['start'],3),'readable_from':round(ready,3),'read_until':round(ph['end'],3),'words':words,'words_per_second':round(words/available,3)})
-        report.append({'beat':i,'seconds':seconds,'words':len(copy.split()),'text_layers':len(layers),'visual_design':{'background':'animated_gradient' if live else 'gradient' if scene.get('backgroundGradient') else 'solid','marker_layers':sum(a['fill']['a']==1 for a in layers),'gradient_text_layers':sum(bool(a.get('textColorGradient')) for a in layers),'minimum_contrast':round(min(text_contrast(a,scene,d) for a in layers),2)},'artwork':art_report,'animated_text_layers':sum(bool(a.get('keyframes') or a['spans'][0].get('effects')) for a in layers),'phrases':windows,'last_reveal':round(manifest[-1]['start'],3),'final_hold_seconds':round(seconds-manifest[-1]['start'],3)})
+        report.append({'beat':i,'seconds':seconds,'words':len(copy.split()),'text_layers':len(layers),'independent_word_layers':len(layers) if word_mode else 0,'visual_design':{'background':'animated_gradient' if live else 'gradient' if scene.get('backgroundGradient') else 'solid','marker_layers':sum(a['fill']['a']==1 for a in layers),'gradient_text_layers':sum(bool(a.get('textColorGradient')) for a in layers),'minimum_contrast':round(min(text_contrast(a,scene,d) for a in layers),2)},'artwork':art_report,'animated_text_layers':sum(bool(a.get('keyframes') or a['spans'][0].get('effects')) for a in layers),'phrases':windows,'last_reveal':round(manifest[-1]['start'],3),'final_hold_seconds':round(seconds-manifest[-1]['start'],3)})
     check_copy(actual,expected)
     return report

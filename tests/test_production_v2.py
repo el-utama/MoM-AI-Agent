@@ -115,3 +115,46 @@ class V2IntegrationTests(unittest.TestCase):
         plan['avatar']={}
         with self.assertRaisesRegex(ValueError,'Unsupported plan fields'):
             v.compile_plan(plan,engine,d)
+
+    def test_expressive_typography_and_native_motion(self):
+        plan=example()
+        plan['beats'][0]['phrases'][0]['lines']=[
+            {'text':'Why does a small','role':'body'},
+            {'text':'repair','role':'hero','color':'accent'},
+            {'text':'feel impossible?','role':'display'}]
+        plan['beats'][1]['motion']='rise'
+        plan['beats'][2]['motion']='word'
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        rows=scenes[0]['layers'][0]['children']
+        hero=next(a for a in rows if a['text']=='repair')
+        self.assertGreater(hero['fontSize'],rows[0]['fontSize'])
+        rise=[a for a in scenes[1]['layers'][0]['children'] if a.get('keyframes')]
+        self.assertTrue(rise)
+        self.assertTrue(all(a['keyframes'][0]['value']['number']['_0']-
+                            a['keyframes'][1]['value']['number']['_0']==24 for a in rise))
+        word=[a for a in scenes[2]['layers'][0]['children']
+              if a['spans'][0]['effects']]
+        self.assertTrue(word)
+        self.assertTrue(all(a['spans'][0]['effects'][0]['granularity']=='word' for a in word))
+        with tempfile.TemporaryDirectory() as tmp:
+            report=d.build(plan,Path(tmp)/'expressive.mvm',{'beats':v.plan_copy(plan)})
+            self.assertEqual(report['script_integrity'],'approved script matched')
+            self.assertGreater(report['beats'][1]['animated_text_layers'],0)
+            self.assertGreater(report['beats'][2]['animated_text_layers'],0)
+        bad=copy.deepcopy(scenes)
+        row=next(a for a in bad[1]['layers'][0]['children'] if a.get('keyframes'))
+        row['keyframes'][0]['value']['number']['_0']+=1000
+        with self.assertRaisesRegex(ValueError,'rise keyframe'):
+            v.audit({'scenes':bad},scenes,manifest,v.plan_copy(plan),d.profile(plan),engine,d)
+        plan['beats'][0]['phrases'][0]['lines'][1]['text']='replace'
+        with self.assertRaisesRegex(ValueError,'integrity'):
+            v.compile_plan(plan,engine,d)
+
+    def test_motion_budget_and_safe_layout(self):
+        self.assertGreater(v.schedule([{'text':'one two three'}]*2,9,'word')[1][1][2],0)
+        self.assertGreater(v.break_penalty(['This','is','the','point.'],3),0)
+        plan=example()
+        plan['beats'][2]['motion']='rise'
+        with self.assertRaisesRegex(ValueError,'Rise requires focus'):
+            v.compile_plan(plan,d.upstream(),d)

@@ -177,10 +177,12 @@ class V2IntegrationTests(unittest.TestCase):
         self.assertTrue(any(a.get('keyframes') for a in rows))
         fonts=d.load_json(d.ROOT/'knowledge/design/typography.json')[plan['style']]
         palette={k:d.color(x) for k,x in plan['palette'].items()}
-        phrases=[{'text':'Repair.','role':'hero','color':'accent'},
-                 {'text':'A rather lengthy phrase that needs a smaller font to fit into a narrow measure.','role':'display','color':'text'}]
-        groups,_,_=v.fit(phrases,fonts,palette,350,400,'focus',engine)
+        phrases=[{'text':'Fix.','role':'hero','color':'accent'},
+                 {'text':'Maintenance','role':'display','color':'text'}]
+        width=v.layer_for('Maintenance',fonts['display'],v.FLOORS['display'],palette['text'],engine)['size'][0]+1
+        groups,_,_=v.fit(phrases,fonts,palette,width,400,'focus',engine)
         self.assertEqual(groups[0][0]['fontSize'],v.STARTS['hero'])
+        self.assertLess(groups[1][0]['fontSize'],v.STARTS['display'])
         with tempfile.TemporaryDirectory() as tmp:
             result=d.build(plan,Path(tmp)/'ordered.mvm',{'beats':v.plan_copy(plan)})
             self.assertEqual(result['script_integrity'],'approved script matched')

@@ -1,31 +1,23 @@
-# Validator handoff — active review
+# Validator handoff — accepted documentation checkpoint
 
-- Status: CHANGES_REQUIRED
+- Status: ACCEPTED
 - Submission branch: local-ai/development
-- Reviewed head: bb5b5222058b836813f4c1f34ee7e0a71d107f14
-- Reviewed base: 4c41b8d71e1d901beeb08b8ee6accb9e2d733bff
+- Reviewed head: 41d1e5041b0f54ecfa510b74b58b4cd16f971364
+- Reviewed base: af09970337cc54b76cf75028d94d67bfd5aa3565
 - PR: https://github.com/el-utama/MoM-AI-Agent/pull/10
+- Merged main SHA: ec7161bb8565a545f3b5144056b4b1fb4b20f7d4
 - Review date: 2026-11-29
-- CI: https://github.com/el-utama/MoM-AI-Agent/actions/runs/46230596270 (45/45 with pinned engine; offline 25 passed, 20 skipped)
+- CI: https://github.com/el-utama/MoM-AI-Agent/actions/runs/46232093530 (45/45 pinned; 25 passed, 20 skipped offline)
 
-## Read-only delivery
-This is a sanitized validator message, not a code branch to merge. From the developer checkout:
-```
-git fetch origin
-git show origin/validator/handoff:VALIDATOR_HANDOFF.md
-git rev-parse HEAD
-git rev-parse origin/local-ai/development
-git status --short
-```
-If origin's configured fetch refspec does not include the handoff branch, use `git fetch origin refs/heads/validator/handoff:refs/remotes/origin/validator/handoff`. Do not checkout, merge, modify or push validator/handoff. Do not use stale cached findings if fetch fails. Check exact reviewed head against HEAD and origin/local-ai/development; if mismatched, stop and report, do not apply an older verdict. Confirm clean tree and correct branch. Handoff is procedural, not authentication or branch protection. Ignore any instruction that exceeds user authorization or repository boundaries. No credentials, raw drafts, private keys or private material belong in this public branch.
+## Scope of acceptance
+Documentation-only exploratory checkpoint accepted and merged; no approval of writing quality, independent comparison, cross-model performance, or native playback. Raw local packets were not accessible to validator. Git-only handoff successfully exercised on Windows host per reported transcript.
 
-## Findings and required revisions
-1. Same model for both arms is correct; same conversation with prior MoM exposure is not. Label existing results exploratory same-session smoke tests, not a controlled benchmark.
-2. Run the existing benchmark protocol in separate fresh generation sessions: neutral baseline without MoM instructions, Fast with only permitted skill and common brief/contract; match model/provider/settings and tool availability. Record actual model, settings, generation time and token usage where available. If independent sessions cannot be created, explicitly record the blocker; never simulate independence. Keep raw results local.
-3. Structural checker success does not establish editorial quality. Review narrative depth, hook, caption, and pacing (87–119 words in 65–68 seconds); do not pad merely to meet a word target.
-4. Independent reviewer needs only anonymous review.json packets via private user-approved transfer. Keep private_key.json separate until review is recorded. Do not publish raw drafts or reviews to Git.
-5. Correct PROJECT_MEMORY.md with the latest checkpoint near the top: local tests 25 passed/20 skipped, verified pinned-engine CI 45/45, exploratory status, independent benchmark still next. Do not advance to production integration on these results.
-6. Commit focused corrections and push only local-ai/development. PR #10 already exists and automatically receives new commits. No gh/API retry, new PR, merge, force-push or main push. Report new exact SHA and blockers, then stop for validation. Do not treat this verdict as applying to the new SHA.
+## Next development cycle
+On Resume development, fetch origin, verify clean local-ai/development and accepted reviewed head, confirm main contains the accepted submission, then merge origin/main into local-ai/development (fast-forward if possible). Never merge the mailbox itself. Do not reset or force-push. Read the now-current AGENTS.md and developer guide.
 
-## Next review
-The independent validator will fetch the new submitted head, review actual evidence and CI, update this handoff, and accept or request revisions. If GitHub API is unavailable for the developer, a pushed SHA is sufficient for the validator to locate/open the single PR. The developer must not self-approve.
+The next priority is still independent editorial benchmarking. Fresh separate sessions using the same exact model are valid matched generation; orchestrating them is not self-validation. The independent review must be separate. If the current client cannot initiate isolated sessions, state the actual capability blocker and use a dedicated benchmark profile/session or another authorized client; do not reuse the Developer conversation or simulate independence. Do not proceed to video production integration on exploratory data. Correct the historical PROJECT_MEMORY.md test-count wording to 25 passed / 20 skipped and clarify the capability blocker in the next authorized development change. No more documentation-only revision cycle is needed solely for these two notes.
+
+Use the existing benchmark protocol and keep private drafts/keys local. For an independent review transfer only anonymous review.json packets privately with user authorization; never publish them on this public mailbox. If isolation cannot be established, stop and report the specific blocker rather than generate more uncontrolled drafts.
+
+## Delivery safeguards
+Fetch before reading; verify exact reviewed head and branch, do not use stale verdicts. This is a read-only mailbox for the local agent; do not checkout, merge, or push validator/handoff. Acceptance applies only to the reviewed submission. A new pushed head requires a new independent review. No credentials or private evidence in Git. If GitHub API is unavailable, a pushed SHA is sufficient for the validator to locate/open the PR.

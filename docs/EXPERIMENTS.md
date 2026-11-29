@@ -17,6 +17,9 @@ Use [the record template](../templates/EXPERIMENT_RECORD.md) for new entries. Ad
 
 ## Current active checkpoint — read first
 
+**FROZEN (2026-11-29):** owner elected to move new motion-graphics production to Remotion. Preserve this repository and its verified MoveMatic baseline as a reference; no new feature development, synthetic experiments, routine resume-development work, or automatic migration of the MVM compiler. Only resume MoveMatic engineering on an explicit owner request for a concrete blocker. Existing projects remain usable. Native playback verified for E-026; professional artistic acceptance was not achieved. Remotion is a separate evaluation, not a proven replacement yet.
+The following E-026 checkpoint is the last MoveMatic experiment, retained as baseline evidence for the separate Remotion evaluation.
+
 **E-026: technical and native playback verified; visual review found remaining composition defects.** E-024 all-word architecture is verified but its choreography was rejected. User requires one independently editable native text layer for every word, not just keywords. This is a standing production requirement for new packages. Keep the deterministic external package workflow; no new local editorial intelligence work. Do not regress to paragraph layers. Do not equate word-layer count, motion volume, or passing tests with artistic quality. E-026 targets those concrete defects. The 14-second native excerpt has been inspected. Freeze the technical engine baseline; remaining observed issues concern word composition and authored hierarchy, not a demonstrated missing engine feature. Do not initiate another engine experiment or repeat the synthetic 68s study by default. Use the existing external-template workflow for a normal production job, review the actual composition before publishing, and make bounded package-level adjustments if needed. No claim of professional visual acceptance.
 
 ### E-026 — targeted typography closeout

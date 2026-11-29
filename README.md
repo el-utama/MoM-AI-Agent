@@ -1,5 +1,7 @@
 # MoM AI Agent 
 
+**FROZEN (2026-11-29):** owner elected to move new motion-graphics production to Remotion. Preserve this repository and its verified MoveMatic baseline as a reference; no new feature development, synthetic experiments, routine resume-development work, or automatic migration of the MVM compiler. Only resume MoveMatic engineering on an explicit owner request for a concrete blocker. Existing projects remain usable. Native playback verified for E-026; professional artistic acceptance was not achieved. Remotion is a separate evaluation, not a proven replacement yet.
+
 [Official MoveMatic reference and pinned bundle](docs/MOVEMATIC_REFERENCE.md) — included in the repository; no separate ZIP installation in current clones.
 
 Unofficial local-first workflow: approved editorial/art-direction package -> deterministic compilation -> editable MoveMatic project. Default: [copy the external AI template](templates/EXTERNAL_EDITORIAL.md) into ChatGPT, Gemini or another capable AI; then [hand the result to the local agent](templates/LOCAL_PRODUCTION.md) or run `python produce.py PACKAGE.json NEW_JOB_DIR` directly. Local writing remains explicit opt-in. The AI client is the creative director; Python handles measured layout and generation. No provider API or vision is required for a candidate.

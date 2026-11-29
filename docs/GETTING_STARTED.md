@@ -71,3 +71,6 @@ Preserve approved writing, timing, and unrelated layers. Write a new .mvm, never
 - For a new complete video package, use sections 5–6.
 - For editing, use section 7.
 - For engineering, historical tests, benchmark prompts and continuing development, switch to [DEVELOPMENT.md](DEVELOPMENT.md). Do not load that guide or PROJECT_MEMORY.md into routine content sessions.
+
+## 9. Optional avatars
+MoM may ask whether you want a character, no character, or want it to decide. You can specify this directly in your full video prompt to avoid another question. Choose from [the avatar catalog](../assets/avatars/catalog.json): ORBIT, Mika, Leo, Nia, Kai, Sora, Momo, Pip, Fenn or Boo. The agent selects expressions to support the narrative and keeps text readable. Example addition to the production prompt: "Use Mika, with expression changes synchronized to meaningful typography reveals. Keep the character secondary to the words." Or simply "No avatar." Use the avatar_video.py adapter for avatar plans, director.py otherwise; the director skill routes automatically by instructions. This is a bounded native-layer capability; no generated images or lip sync, and actual native playback still needs checking. Export a reusable editable character locally with `python3 cast.py .local/output/mika.mvm --character mika` after creating the output folder. Use a fresh filename.

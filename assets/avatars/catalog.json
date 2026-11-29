@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "source": "cast.py and avatar.py",
+  "native_only": true,
+  "characters": [
+    {
+      "id": "orbit",
+      "design": "robot",
+      "tone": "analytical, composed",
+      "export": "python3 cast.py .local/output/orbit.mvm --character orbit"
+    },
+    {
+      "id": "mika",
+      "design": "chibi girl, twin tails",
+      "tone": "warm, playful",
+      "export": "python3 cast.py .local/output/mika.mvm --character mika"
+    },
+    {
+      "id": "leo",
+      "design": "chibi boy, swept hair",
+      "tone": "energetic, curious",
+      "export": "python3 cast.py .local/output/leo.mvm --character leo"
+    },
+    {
+      "id": "nia",
+      "design": "chibi girl, bob",
+      "tone": "empathetic, reflective",
+      "export": "python3 cast.py .local/output/nia.mvm --character nia"
+    },
+    {
+      "id": "kai",
+      "design": "chibi boy, hood and glasses",
+      "tone": "analytical, calm",
+      "export": "python3 cast.py .local/output/kai.mvm --character kai"
+    },
+    {
+      "id": "sora",
+      "design": "chibi human, curls",
+      "tone": "creative, thoughtful",
+      "export": "python3 cast.py .local/output/sora.mvm --character sora"
+    },
+    {
+      "id": "momo",
+      "design": "cat",
+      "tone": "gentle, humorous",
+      "export": "python3 cast.py .local/output/momo.mvm --character momo"
+    },
+    {
+      "id": "pip",
+      "design": "rabbit",
+      "tone": "optimistic, shy",
+      "export": "python3 cast.py .local/output/pip.mvm --character pip"
+    },
+    {
+      "id": "fenn",
+      "design": "fox",
+      "tone": "skeptical, witty",
+      "export": "python3 cast.py .local/output/fenn.mvm --character fenn"
+    },
+    {
+      "id": "boo",
+      "design": "ghost",
+      "tone": "surreal, quiet",
+      "export": "python3 cast.py .local/output/boo.mvm --character boo"
+    }
+  ],
+  "expressions": [
+    "neutral",
+    "happy",
+    "surprised",
+    "skeptical",
+    "sad",
+    "determined"
+  ],
+  "limitations": "Native-layer source is tracked. Generate editable .mvm locally with the pinned official engine. No external imagery, lip sync or generic body motion. Playback of this cast still requires verification."
+}

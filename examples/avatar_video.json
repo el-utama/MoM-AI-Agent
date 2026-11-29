@@ -1,0 +1,352 @@
+{
+  "platform": "tiktok_vertical",
+  "style": "intimate",
+  "palette": {
+    "background": "#E7DDD0",
+    "text": "#27211E",
+    "accent": "#8A3D35"
+  },
+  "beats": [
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "No one has to leave",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "for a relationship to feel empty.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.35
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "The small changes",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You ask about their day.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "They answer, but never ask",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "about yours.",
+              "color": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "You do the reaching.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You make the plans,",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "start the conversations,",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "and call it being patient.",
+              "color": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Even the fights stop.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Not because things improved.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Because being understood",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "starts to feel impossible.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.35
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Same room.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "Different worlds.",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "You miss someone sitting",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "right next to you.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.35
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "But distance is not",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "always indifference.",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Sometimes exhaustion leaves",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "too little energy for closeness.",
+              "color": "text"
+            }
+          ],
+          "reveal": 0.35
+        }
+      ]
+    },
+    {
+      "seconds": "auto",
+      "align": "left",
+      "vertical": 0.4,
+      "handoff": "cut",
+      "lines": [
+        {
+          "role": "display",
+          "runs": [
+            {
+              "text": "What hurts more?",
+              "color": "accent"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "Losing the connection,",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "or being the only one",
+              "color": "text"
+            }
+          ]
+        },
+        {
+          "role": "body",
+          "runs": [
+            {
+              "text": "trying to restore it?",
+              "color": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "avatar": {
+    "character": "mika",
+    "cues": [
+      [
+        {
+          "time": 0,
+          "mood": "surprised"
+        }
+      ],
+      [
+        {
+          "time": 0,
+          "mood": "skeptical"
+        }
+      ],
+      [
+        {
+          "time": 0,
+          "mood": "neutral"
+        }
+      ],
+      [
+        {
+          "time": 0,
+          "mood": "sad"
+        }
+      ],
+      [
+        {
+          "time": 0,
+          "mood": "determined"
+        }
+      ],
+      [
+        {
+          "time": 0,
+          "mood": "happy"
+        }
+      ],
+      [
+        {
+          "time": 0,
+          "mood": "neutral"
+        }
+      ]
+    ]
+  }
+}

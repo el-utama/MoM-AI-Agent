@@ -22,3 +22,6 @@ The standalone semantic exchange study has user-confirmed native playback. It is
 
 ### Reusable character experiment
 ORBIT is a native editable avatar rig and five-scene animation stress test, built entirely from shape/group layers. Generator and reproduction steps are in the developer guide. Not integrated into general production yet; native playback verification pending.
+
+## Optional avatar library
+[Ten native editable characters](assets/avatars/README.md) with six expression presets and a bounded seven-beat avatar-video adapter. Use or omit an avatar according to the user's preference and narrative. Source-controlled reusable rig construction, local MVM export. Structural tests passed; actual cast playback and visual quality still need native preview. See the user guide for production and the developer guide for tests.

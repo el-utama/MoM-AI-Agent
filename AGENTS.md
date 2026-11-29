@@ -39,7 +39,7 @@ Revenue first, meaningful viewer engagement as a means, popularity secondary. St
 ## Shared production and engineering constraints
 - Read PROJECT_MEMORY.md for development, audits or unresolved project-specific questions, not routine content generation.
 - For creation, follow skills/mom-director/SKILL.md. For editing existing files, follow skills/movematic-edit/SKILL.md.
-- Read the pinned official reference in full before authoring MVM projects; skip engine/reference reads for writing-only requests. Official schema/CLI is the format authority.
+- For normal bounded V2 text video builds, read the tracked creative-plan contract and run pinned preflight; do not load the full upstream reference or manually author raw operations. For raw MVM authoring, legacy/avatar format work and editing, read the pinned official reference in full first (python3 director.py reference; docs/MOVEMATIC_REFERENCE.md). Skip engine/reference reads for writing-only requests. Official schema/CLI is the format authority.
 - Follow engineering, social layout, creative direction, typography, retention and no-vision rules. Platform profiles override generic layout defaults; retention rules override progress/slide examples. User creative requests govern within scope and verified capabilities.
 - Do not expose scene numbers, progress indicators, labels or mandatory CTA unless requested. Choose typography, color, motion and hierarchy by mood and audience.
 - Keep source files and assets local; preserve unknown fields and never overwrite projects. Do not redistribute upstream bundle without permission.

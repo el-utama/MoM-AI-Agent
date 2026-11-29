@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from timing import beat_seconds, runtime_status
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = ROOT / '.local/movematic'
@@ -101,7 +102,7 @@ def compile_plan(plan, engine):
     require(isinstance(beats, list) and len(beats) == 7, 'Exactly seven internal beats for this MVP')
     scenes = []
     for i, beat in enumerate(beats):
-        seconds = number(beat['seconds'], 3, 10)
+        seconds = beat_seconds(beat)
         align = beat.get('align', 'left')
         require(align in ('left', 'center'), 'Unsupported alignment')
         vertical = number(beat.get('vertical', .4), 0, 1)
@@ -181,7 +182,7 @@ def compile_plan(plan, engine):
             scene['transition'] = {'kind':'fade','duration':.25,'overlap':False}
         scenes.append(scene)
     duration = sum(s['duration']+s.get('transition',{}).get('duration',0) for s in scenes)
-    require(30 <= duration <= 45, f'Expected planned 30–45 s, got {duration}')
+    runtime_status(duration)
     return scenes
 
 
@@ -224,7 +225,7 @@ def audit(doc, p, engine):
                 require(not (x < bx-1e-6 and x+aw > ax+1e-6 and y < by-1e-6 and y+ah > ay+1e-6), f'Beat {i}: text collision')
             rects.append((x,y,x+aw,y+ah)); words += len(a['text'].split()) if is_text else 0
         require(rects and words <= 3*(scene['duration']-last), f'Beat {i}: reading time')
-        report.append({'beat':i,'text_layers':sum(a['kind']=='text' for a in g['children']),'accent_shapes':sum(a['kind']=='rectangle' for a in g['children']),'stable_seconds':round(scene['duration']-last,2),'words':words})
+        report.append({'beat':i,'text_layers':sum(a['kind']=='text' for a in g['children']),'accent_shapes':sum(a['kind']=='rectangle' for a in g['children']),'seconds':scene['duration'],'stable_seconds':round(scene['duration']-last,2),'words':words})
     return report
 
 
@@ -245,7 +246,8 @@ def build(plan, output):
         report=audit(doc,p,engine)
         with output.open('xb') as f:
             f.write(result.read_bytes())
-    return {'output':str(output),'style':plan['style'],'profile':plan['platform'],'margin_evidence':p['margin_evidence'],'planned_seconds':sum(s['duration']+s.get('transition',{}).get('duration',0) for s in scenes),'official_lint':'valid (no warnings)','beats':report,'font_installation':'unverified on target Mac','native_preview':'required, not performed'}
+    duration = sum(s['duration']+s.get('transition',{}).get('duration',0) for s in scenes)
+    return {'runtime_status':runtime_status(duration),'output':str(output),'style':plan['style'],'profile':plan['platform'],'margin_evidence':p['margin_evidence'],'planned_seconds':duration,'official_lint':'valid (no warnings)','beats':report,'font_installation':'unverified on target Mac','native_preview':'required, not performed'}
 
 
 def main():

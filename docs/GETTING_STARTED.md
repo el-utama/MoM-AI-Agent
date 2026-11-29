@@ -46,7 +46,10 @@ Create one fresh job directory under `.local/output/`. For example:
 ```
 Only create files relevant to the task; writing-only work does not need a plan, MVM, MP4 or native QA. Export native MP4 into the same job directory if desired. `.local/` is already gitignored, so these files do not appear in ordinary Git status when untracked. Do not place generated copy, logs or MP4 files in the repository root; do not force-add ignored files. Keep backups separately; Git does not back up ignored content. See `git status --short` after production. Existing tracked files remain tracked even when ignored.
 
-## 4. Daily writing only (Fast default)
+## 4. External editorial first (recommended)
+Copy [the standalone editorial template](../templates/EXTERNAL_EDITORIAL.md) into ChatGPT, Gemini or another capable AI. Replace the topic/preferences, review the result, and save the approved JSON package locally. Then either paste [the local agent prompt](../templates/LOCAL_PRODUCTION.md) into Hermes/OpenCode/Origami, or run the compiler directly (section 6). No model API or external skill installation is needed.
+
+### Optional local writing only (Fast)
 No MoveMatic setup needed. Recommended reusable prompt:
 ```text
 Read skills/mom-fast-editorial/SKILL.md directly from the repository, not your client's skill registry.
@@ -68,18 +71,17 @@ python3 director.py reference
 
 No separate ZIP download or install is required in current clones. Stop on a hash mismatch; never bypass pins. See [official reference](MOVEMATIC_REFERENCE.md) for details and legacy setup. Install MoveMatic itself for native playback/export.
 
-## 6. Full content package
-Recommended production prompt:
-```text
-Read AGENTS.md and skills/mom-director/SKILL.md directly from the repository.
-Create a complete English vertical video about [TOPIC] for [PLATFORM].
-Use Fast Editorial Mode first. Target 65–75 seconds for monetization-oriented work, with a short hook, meaningful storytelling, variable timing and stable reading positions. Choose elegant minimalism and purposeful motion within verified native capabilities.
-Deliver an editable .mvm, final script, publishing.md (title, meaningful caption, optional cover copy, keywords/hashtags and pinned comment), and concise QA report.
-Save to a fresh folder under .local/output/. Do not modify source code, publish anything, fabricate facts or guarantee monetization.
-Run required native-format validation and distinguish unverified playback and artistic limitations.
+## 6. Build the approved external package
+
+From the repository root:
+
+```sh
+python3 produce.py /path/to/approved-package.json .local/output/my-new-job
 ```
-Current V2 compiler: independent focus fitting, semantic rows, hero/display/body hierarchy, progressive focus/stack layouts, phrase-level cut/fade/word/rise motion and approved-copy verification. V1 retains legacy underline and avatar support. Advanced choreography is still experimental and is not part of the general production compiler. Do not invent unsupported plan fields or claim a polished arbitrary video engine. Open .mvm in MoveMatic, verify playback then export MP4. Native playback and aesthetics are not established by lint.
-Choose a new output folder for each project. For everyday work, use the production prompts above; never ask the AI to change engine code or run benchmark diagnostics unless you intend to develop MoM.
+
+On Windows use `python` in place of `python3`. Or send the local agent [this short prompt](../templates/LOCAL_PRODUCTION.md) with the package path or paste the approved JSON. The agent is a production executor by default; no rewriting, extra art plan or previous-output scans. This command freezes the approved copy, compiles, verifies read-back, and saves all seven deliverable files in a new job directory. If the package is rejected, report the exact error; do not silently change it.
+
+Approved plain-text scripts remain supported through the V2 visual-only plan route. Explicit local writing is opt-in. The bounded engine supports native phrase motion and narrative-linked geometric art, not arbitrary artwork or full cross-scene choreography. Open the MVM in MoveMatic, verify playback, then export there.
 
 ## 7. Edit an existing video
 ```text

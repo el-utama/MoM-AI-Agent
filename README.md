@@ -2,7 +2,7 @@
 
 [Official MoveMatic reference and pinned bundle](docs/MOVEMATIC_REFERENCE.md) — included in the repository; no separate ZIP installation in current clones.
 
-Unofficial local-first workflow: one creative prompt -> AI-authored plan -> editable MoveMatic project. The AI client is the creative director; Python handles measured layout and generation. No provider API or vision is required for a candidate.
+Unofficial local-first workflow: approved editorial/art-direction package -> deterministic compilation -> editable MoveMatic project. Default: [copy the external AI template](templates/EXTERNAL_EDITORIAL.md) into ChatGPT, Gemini or another capable AI; then [hand the result to the local agent](templates/LOCAL_PRODUCTION.md) or run `python produce.py PACKAGE.json NEW_JOB_DIR` directly. Local writing remains explicit opt-in. The AI client is the creative director; Python handles measured layout and generation. No provider API or vision is required for a candidate.
 
 English is the default for the agent and generated narrative, unless the user requests another language. The historical Indonesian example is retained as a regression fixture, not a language default. The AI agent owns creative decisions and review; the user verifies native playback and may express preferences.
 
@@ -15,7 +15,7 @@ English is the default for the agent and generated narrative, unless the user re
 
 Open the repository in your AI client and say: **Read AGENTS.md and help me get started.** If your goal is not specified, the agent should offer Production (1) or Developer (2) before doing other work. You can also state a concrete goal immediately; the agent routes it without another question.
 
-- Production: "Create a 70-second English script and caption about [topic]." Read only production resources; no source changes or regression suite.
+- Production: "Build my approved package at [path] into a native MVM." Read only production resources; no source changes or regression suite.
 - Developer: **"Resume development"** (or **"Lanjutkan pengembangan"**). Runs the [saved development handoff](docs/DEVELOPMENT.md#3-continue-development-in-a-fresh-ai-session), including testing and submission for review when running in the local AI lane. For a specific task, state it instead; release operations require authorization.
 
 No need to copy a long prompt or retain an old AI chat. On a new client, make sure it reads AGENTS.md from the current checkout; then use the short continuation command. If it does not automatically load project rules, say `Read AGENTS.md. Resume development.`
@@ -31,7 +31,7 @@ Local AI developer checkout: `local-ai/development`. Production checkout: review
 [Complete Hermes handbook](docs/HERMES.md): installation, providers, separate Production/Developer profiles and workspaces, short session commands, local outputs, research handoff, benchmark isolation, recovery and troubleshooting. No Hermes-specific runtime dependency is required by MoM. Optional [Hermes SOUL.md templates and Windows installer](docs/HERMES.md#41-install-the-role-specific-soulmd-optional-recommended-for-dedicated-profiles) provide role identities without duplicating repository policy.
 
 ## Current scope
-Seven internal beats, preferably 65–75 planned seconds for monetization-oriented work (supported range 21–90; each beat 3–15 seconds or automatic content-aware timing), TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable semantic typography with hero/display/body hierarchy, focus/stack layouts, phrase-level cut/fade/word/rise motion, and approved-script read-back. Legacy V1 retains animated underlines and avatar support. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.
+Seven internal beats, preferably 65–75 planned seconds for monetization-oriented work (supported range 21–90; each beat 3–15 seconds or automatic content-aware timing), TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable semantic typography with hero/display/body hierarchy, focus/stack layouts, phrase-level cut/fade/word/rise motion, optional narrative-linked native rectangle/ellipse artwork with bounded motion, and approved-script read-back. Legacy V1 retains animated underlines and avatar support. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.
 
 
 ## Current artistic experiment

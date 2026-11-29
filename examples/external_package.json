@@ -1,0 +1,203 @@
+{
+  "plan": {
+    "version": 2,
+    "platform": "tiktok_vertical",
+    "style": "informative",
+    "palette": {
+      "background": "#192425",
+      "text": "#F6F0E8",
+      "accent": "#F4C67B"
+    },
+    "beats": [
+      {
+        "copy": "Why does a small repair feel impossible?",
+        "seconds": 3,
+        "layout": "focus",
+        "align": "center",
+        "phrases": [
+          {
+            "text": "Why does a small repair feel impossible?",
+            "role": "display",
+            "color": "accent"
+          }
+        ]
+      },
+      {
+        "copy": "Imagine a desk lamp with one broken switch. The bulb works, the cable works, and the shade is still perfectly good.",
+        "seconds": 10,
+        "layout": "focus",
+        "phrases": [
+          {
+            "text": "Imagine a desk lamp with one broken switch.",
+            "role": "display"
+          },
+          {
+            "text": "The bulb works, the cable works,",
+            "role": "body"
+          },
+          {
+            "text": "and the shade is still perfectly good.",
+            "role": "body",
+            "color": "accent"
+          }
+        ],
+        "art": {
+          "placement": "bottom",
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "size": [
+                0.22,
+                0.48
+              ],
+              "color": "text",
+              "opacity": 0.7,
+              "radius": 0.12,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.13,
+                  "y": 0.23
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.22,
+                0.48
+              ],
+              "color": "accent",
+              "radius": 0.12,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.42,
+                  "y": 0.23
+                },
+                {
+                  "at": 1,
+                  "x": 0.61,
+                  "y": 0.23
+                },
+                {
+                  "at": 2,
+                  "x": 0.42,
+                  "y": 0.23
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "copy": "If the switch is replaceable, the problem stays small. If the housing is sealed, one failed part can become a much bigger job.",
+        "seconds": 11,
+        "layout": "stack",
+        "motion": "fade",
+        "phrases": [
+          {
+            "text": "If the switch is replaceable, the problem stays small.",
+            "role": "body"
+          },
+          {
+            "text": "If the housing is sealed,",
+            "role": "body"
+          },
+          {
+            "text": "one failed part can become a much bigger job.",
+            "role": "body",
+            "color": "accent"
+          }
+        ]
+      },
+      {
+        "copy": "That is one reason repairability matters. It is not just a question of how long a product lasts, but what happens when something fails.",
+        "seconds": 12,
+        "layout": "focus",
+        "align": "center",
+        "phrases": [
+          {
+            "text": "That is one reason repairability matters.",
+            "role": "display",
+            "color": "accent"
+          },
+          {
+            "text": "It is not just a question of how long a product lasts,",
+            "role": "body"
+          },
+          {
+            "text": "but what happens when something fails.",
+            "role": "display"
+          }
+        ]
+      },
+      {
+        "copy": "Sometimes a sealed design is the better choice, especially when safety or waterproofing matters. There is no single answer for every product.",
+        "seconds": 10,
+        "layout": "focus",
+        "phrases": [
+          {
+            "text": "Sometimes a sealed design is the better choice,",
+            "role": "body"
+          },
+          {
+            "text": "especially when safety or waterproofing matters.",
+            "role": "display"
+          },
+          {
+            "text": "There is no single answer for every product.",
+            "role": "body"
+          }
+        ]
+      },
+      {
+        "copy": "Before buying, look for replacement parts, ordinary fasteners and clear repair instructions. Ask whether the likely point of failure can be serviced.",
+        "seconds": 11,
+        "layout": "stack",
+        "phrases": [
+          {
+            "text": "Before buying, look for replacement parts,",
+            "role": "body"
+          },
+          {
+            "text": "ordinary fasteners and clear repair instructions.",
+            "role": "body"
+          },
+          {
+            "text": "Ask whether the likely point of failure can be serviced.",
+            "role": "body",
+            "color": "accent"
+          }
+        ]
+      },
+      {
+        "copy": "A good purchase is not only about the day you bring it home. It is about the day the little switch stops working.",
+        "seconds": 11,
+        "layout": "focus",
+        "align": "center",
+        "phrases": [
+          {
+            "text": "A good purchase is not only about the day you bring it home.",
+            "role": "body"
+          },
+          {
+            "text": "It is about the day the little switch stops working.",
+            "role": "display",
+            "color": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "publishing": {
+    "title": "The little switch",
+    "caption": "Check whether a replacement part is available before buying.",
+    "hashtags": [
+      "#Repairability"
+    ]
+  },
+  "notes": [
+    "Illustrative hypothetical; no empirical claims."
+  ]
+}

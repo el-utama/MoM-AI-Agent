@@ -10,3 +10,6 @@ Source for supported primitives: supplied official MoveMatic reference/movematic
 
 ## Continuity requirement
 Follow RETENTION_DESIGN.md; scene numbers and roles are internal metadata. No visible progress bars or slide counters by default. Plan and check outgoing/incoming visual states at every scene boundary.
+
+## Refined minimalism
+User favors elegance and minimalism, not simplistic graphics. Prefer intentional reduction: a small number of visually resolved elements with meaningful geometry, optical spacing, depth, subtle light, purposeful easing, and composition that develops with the narrative. Compare restrained but sophisticated directions, not merely text and a static shape. Use motion hierarchy (primary action, subordinate follow-through, rest), avoid perpetual unrelated motion, gratuitous glow, and decorative noise. Add polish only when it reinforces the narrative; preserve readable copy and stable reading time. Check animated extents, joins, and native editability; do not claim aesthetic success from numerical checks alone. Do not make orbital graphics a universal template.

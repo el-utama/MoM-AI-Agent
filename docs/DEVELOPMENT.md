@@ -7,6 +7,7 @@ Read AGENTS.md and PROJECT_MEMORY.md for constraints, evidence, limitations and 
 - director.py: general creative-plan compiler and bounded layout/reading-time QA.
 - timing.py: per-beat duration and runtime policy.
 - editorial_check.py: benchmark-only structural checks.
+- editorial_compare.py: opt-in local blind A/B packet generator; see ../benchmarks/editorial/BLIND_REVIEW.md. No model calls or automatic editorial scores.
 - choreography.py: standalone native semantic exchange experiment, not integrated into director.py.
 - [CREATIVE_PLAN.md](CREATIVE_PLAN.md): supported plan contract.
 - [MVM_FORMAT.md](MVM_FORMAT.md) and ../knowledge/OFFICIAL_ENGINE.md: format and engine provenance.

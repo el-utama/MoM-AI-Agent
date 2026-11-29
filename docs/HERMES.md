@@ -355,6 +355,38 @@ Back up Hermes state and production/research outputs separately. Hermes backup c
 
 The CLI is the reference route; Desktop/gateway interfaces are optional. In a supported Hermes Desktop version select the correct named profile and workspace, confirm the agent's actual tool working directory and start a fresh session. For messaging, configure the selected profile's gateway using its own credentials and an access allowlist, and verify terminal.cwd on that host. Never reuse the same bot token for two independent profiles or expose the dashboard publicly without authentication. No gateway is required for MoM; follow upstream [profiles](https://hermes-agent.nousresearch.com/docs/user-guide/profiles) and installed UI instructions rather than assuming CLI paths apply to remote hosts.
 
+### 11.1 Windows host + Mac Desktop over Tailscale (observed setup)
+
+The host runs native Hermes Agent v0.23.3 with a running multiplexed gateway; the Mac is a remote client, not the execution host. The following PowerShell setup was exercised on the user's Windows host with an existing `F:\TOY4U\Repo` root. Substitute your own trusted root. Do not reinstall Hermes, restart running gateways or create duplicate profiles merely to add MoM. Check existing paths and profile list first; clone/create only if absent.
+
+```powershell
+Set-Location F:\TOY4U\Repo
+git clone -b local-ai/development https://github.com/el-utama/MoM-AI-Agent.git MoM-AI-Agent-dev
+Set-Location MoM-AI-Agent-dev
+hermes profile create mom-developer
+hermes -p mom-developer config set terminal.backend local
+hermes -p mom-developer config set terminal.cwd "$((Get-Location).Path)"
+hermes -p mom-developer config set memory.write_approval true
+hermes -p mom-developer config set skills.write_approval true
+hermes profile list
+hermes profile show mom-developer
+git branch --show-current
+git status
+```
+
+If Git reports dubious ownership because the filesystem does not record ownership, and only after confirming you trust this exact checkout, run:
+
+```powershell
+git config --global --add safe.directory F:/TOY4U/Repo/MoM-AI-Agent-dev
+git status
+```
+
+Never use a wildcard safe.directory or trust the entire drive. The observed profile inherited model/provider and API keys; inspect the actual profile and use model setup only if needed. No bot token is needed merely to use the existing Desktop connection. Select mom-developer on the existing remote gateway in Desktop; start a fresh chat and confirm actual Git root/branch. Observed successful role routing (with excess context reads), Developer commit and push; full benchmark isolation and production playback not verified. A separate production clone/profile tracks main; use the same host path convention and verify independently. Tailscale does not synchronize files; transfer approved .mvm outputs privately to the Mac for native playback.
+
+### 11.2 Git-only review when gh or API is blocked
+
+On this host git commit/push worked, but Hermes reported gh child-process access denied and api.github.com connection timeouts. Do not disable sandboxing or repeat API attempts; report the pushed head. The independent validator opens the PR and publishes findings on a separate branch. For the initial bootstrap from an old checkout, use a fresh Developer chat and say: "Fetch origin; read VALIDATOR_HANDOFF.md using git show origin/validator/handoff:VALIDATOR_HANDOFF.md; follow the exact-head revision instructions." Thereafter use **Resume revision** / **Lanjutkan revisi**, following the [Git-only handoff](DEVELOPMENT.md#git-only-validator-handoff-no-github-api-required-on-developer). Do not checkout/merge the mailbox, expose tokens or publish raw benchmark artifacts. Verify fetch actually succeeds on the remote Windows host; this fallback has not yet been exercised there.
+
 ## 12. Troubleshooting and acceptance checklist
 
 | Symptom | Check / fix |

@@ -22,7 +22,7 @@ These are workflow roles, not separate accounts or permission systems. A client 
 
 ## Local AI development and validation
 
-Local AI developer checkout: `local-ai/development`. Production checkout: reviewed `main`. Local agents submit PRs and stop; the independent validator checks the exact submitted revision. In a validator session, say **Validate local AI** / **Validasi AI lokal**. See the [branch and validation workflow](docs/DEVELOPMENT.md#local-ai-submission-and-independent-validation). A merge commit preserves the long-lived submission branch; no auto-merge or direct main pushes from local AI.
+Local AI developer checkout: `local-ai/development`. Production checkout: reviewed `main`. Local agents submit PRs and stop; the independent validator checks the exact submitted revision. In a validator session, say **Validate local AI** / **Validasi AI lokal**. See the [branch and validation workflow](docs/DEVELOPMENT.md#local-ai-submission-and-independent-validation). If GitHub API is unavailable on the local client, push once and report the SHA. The validator publishes exact-head findings in the separate read-only `validator/handoff` branch; use **Resume revision** / **Lanjutkan revisi** after a review (see [Git-only handoff](docs/DEVELOPMENT.md#git-only-validator-handoff-no-github-api-required-on-developer)). A merge commit preserves the long-lived submission branch; no auto-merge or direct main pushes from local AI.
 
 ## Hermes Agent
 

@@ -158,3 +158,65 @@ class V2IntegrationTests(unittest.TestCase):
         plan['beats'][2]['motion']='rise'
         with self.assertRaisesRegex(ValueError,'Rise requires focus'):
             v.compile_plan(plan,d.upstream(),d)
+
+    def test_independent_focus_fit_and_ordered_word_reveal(self):
+        plan=example()
+        plan['beats'][1]['motion']='cut'
+        plan['beats'][1]['phrases'][1]['motion']='word'
+        plan['beats'][1]['phrases'][2]['motion']='rise'
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        rows=scenes[1]['layers'][0]['children']
+        ph=manifest[1][1]
+        group=rows[ph['first']:ph['first']+ph['count']]
+        self.assertGreater(len(group),1)
+        starts=[a['spans'][0]['start'] for a in group]
+        self.assertEqual(starts,sorted(set(starts)))
+        for a in group:
+            self.assertAlmostEqual(a['spans'][0]['start']+a['spans'][0]['effects'][0]['duration'],ph['start']+.65)
+        self.assertTrue(any(a.get('keyframes') for a in rows))
+        fonts=d.load_json(d.ROOT/'knowledge/design/typography.json')[plan['style']]
+        palette={k:d.color(x) for k,x in plan['palette'].items()}
+        phrases=[{'text':'Repair.','role':'hero','color':'accent'},
+                 {'text':'A rather lengthy phrase that needs a smaller font to fit into a narrow measure.','role':'display','color':'text'}]
+        groups,_,_=v.fit(phrases,fonts,palette,350,400,'focus',engine)
+        self.assertEqual(groups[0][0]['fontSize'],v.STARTS['hero'])
+        with tempfile.TemporaryDirectory() as tmp:
+            result=d.build(plan,Path(tmp)/'ordered.mvm',{'beats':v.plan_copy(plan)})
+            self.assertEqual(result['script_integrity'],'approved script matched')
+
+    def test_reject_hidden_or_changed_scene(self):
+        plan=example()
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        for kind in ('hidden','opacity','alpha','caps','group_span','group_hidden','group_motion','background','pause','fps','position','transition'):
+            actual=copy.deepcopy(scenes)
+            scene=actual[1]
+            group=scene['layers'][0]
+            a=group['children'][0]
+            if kind=='hidden': a['isHidden']=True
+            elif kind=='opacity': a['opacity']=0
+            elif kind=='alpha': a['textColor']['a']=0
+            elif kind=='caps': a['textAllCaps']=True
+            elif kind=='group_span': group['spans']=[{'start':1,'end':2,'effects':[]}]
+            elif kind=='group_hidden': group['isHidden']=True
+            elif kind=='group_motion': group['keyframes']=[{'property':'opacity','time':0,'value':{'number':{'_0':0}}}]
+            elif kind=='background': scene['background']=d.color('#000000')
+            elif kind=='pause': scene['startPause']=5
+            elif kind=='fps': scene['fps']=30
+            elif kind=='position': a['transform']['x']+=1
+            elif kind=='transition': scene['transition']={'kind':'fade','duration':.25,'overlap':False}
+            with self.subTest(kind=kind),self.assertRaises(ValueError):
+                v.audit({'scenes':actual},scenes,manifest,v.plan_copy(plan),d.profile(plan),engine,d)
+
+    def test_approved_gate_before_engine(self):
+        from unittest.mock import patch
+        plan=example()
+        with tempfile.TemporaryDirectory() as tmp,patch.object(d,'upstream') as engine:
+            path=Path(tmp)/'rejected.mvm'
+            with self.assertRaisesRegex(ValueError,'requires --script'):
+                d.build(plan,path)
+            with self.assertRaisesRegex(ValueError,'integrity'):
+                d.build(plan,path,{'beats':['Incorrect text.']*7})
+            engine.assert_not_called()
+            self.assertFalse(path.exists())

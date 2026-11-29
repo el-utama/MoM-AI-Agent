@@ -34,3 +34,6 @@ For a writing-only request, point the agent to `skills/mom-fast-editorial/SKILL.
 
 ## Free-model editorial testing
 See [the editorial benchmark](benchmarks/editorial/README.md) for a local A/B protocol, held-out briefs and `python3 editorial_check.py draft.json`. This checks structure, not creativity. No provider calls are made. Exact free-model compatibility is not yet measured.
+
+## Experimental motion studies
+Run `python3 choreography.py examples/semantic_exchange.json semantic_exchange.mvm` after installing the pinned bundle. This standalone 12-second native study tests word exchange with stationary reading holds and conservative swept-box collision checks. It is not a generic full-length motion compiler. Native playback still needs confirmation. Do not force this motif onto unrelated narratives.

@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -68,7 +69,8 @@ def upstream():
 
 def call(*args):
     p = subprocess.run([sys.executable, str(ENGINE / 'scripts/mvm.py'), *map(str, args)],
-                       capture_output=True, text=True, timeout=120)
+                       capture_output=True, encoding='utf-8', timeout=120,
+                       env={**os.environ,'PYTHONIOENCODING':'utf-8'})
     require(p.returncode == 0, p.stdout + p.stderr)
     return p.stdout
 
@@ -281,8 +283,10 @@ def build(plan, output, approved=None):
         lint=call('validate',result,'--lint')
         require('warning ' not in lint.lower(), lint)
         doc=json.loads(call('read',result,'--all'))
+        matched_boundaries=[]
         if modern:
             report=v2.audit(doc,scenes,manifests,expected,p,engine,sys.modules[__name__])
+            matched_boundaries=v2.verify_match_cuts(doc['scenes'],plan,sys.modules[__name__],v2.authored_matches)
         else:
             report=audit(doc,p,engine)
             actual=[' '.join(a['text'] for a in scene['layers'][0]['children'] if a['kind']=='text') for scene in doc['scenes']]
@@ -290,7 +294,7 @@ def build(plan, output, approved=None):
         with output.open('xb') as f:
             f.write(result.read_bytes())
     duration = sum(s['duration']+s.get('transition',{}).get('duration',0) for s in scenes)
-    return {'runtime_status':runtime_status(duration),'output':str(output),'style':plan['style'],'profile':plan['platform'],'margin_evidence':p['margin_evidence'],'planned_seconds':duration,'official_lint':'valid (no warnings)','beats':report,'plan_version':2 if modern else 1,'script_integrity':'approved script matched' if approved is not None else 'plan copy matched (no external approved script supplied)','font_installation':'unverified on target Mac','native_preview':'required, not performed'}
+    return {'runtime_status':runtime_status(duration),'output':str(output),'style':plan['style'],'profile':plan['platform'],'margin_evidence':p['margin_evidence'],'planned_seconds':duration,'official_lint':'valid (no warnings)','beats':report,'matched_art_boundaries':matched_boundaries,'plan_version':2 if modern else 1,'script_integrity':'approved script matched' if approved is not None else 'plan copy matched (no external approved script supplied)','font_installation':'unverified on target Mac','native_preview':'required, not performed'}
 
 
 def main():

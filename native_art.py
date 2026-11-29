@@ -7,12 +7,13 @@ PROPS=('x','y','scaleX','scaleY','opacity')
 
 
 def art_height(spec, available, d):
-    d.require_known_fields(spec,'art',{'placement','shapes','height'})
+    d.require_known_fields(spec,'art',{'placement','shapes','height','match_next'})
     return ART_HEIGHT if 'height' not in spec else available*d.number(spec['height'],.20,.50)
 
 
 def compile_art(spec, windows, palette, width, d, height=ART_HEIGHT):
-    d.require_known_fields(spec,'art',{'placement','shapes','height'})
+    d.require_known_fields(spec,'art',{'placement','shapes','height','match_next'})
+    d.require(type(spec.get('match_next',False)) is bool,'match_next must be boolean')
     placement=spec.get('placement','bottom')
     d.require(placement in ('top','bottom'),'Art placement must be top or bottom')
     shapes=spec['shapes']
@@ -109,3 +110,39 @@ def audit_art(group, expected, d, matches):
             d.require(all(math.isfinite(v) for v in (x,y,sx,sy,alpha)) and .25<=sx<=2 and .25<=sy<=2 and 0<=alpha<=1
                       and x>=-1e-6 and y>=-1e-6 and x+aw*sx<=width+1e-6 and y+ah*sy<=height+1e-6,'Artwork swept bounds')
     return {'shapes':len(group['children']),'moving_shapes':sum(bool(a.get('keyframes')) for a in group['children'])}
+
+
+def boundary_signature(group, end):
+    """Visual state of an editable art group at one scene boundary."""
+    gx,gy=group['transform']['x'],group['transform']['y']
+    result=[]
+    for layer in group['children']:
+        tr=layer['transform']
+        values={p:layer.get('opacity',1) if p=='opacity' else tr[p] for p in PROPS}
+        if end:
+            for key in sorted(layer.get('keyframes',[]),key=lambda k:k['time']):
+                values[key['property']]=key['value']['number']['_0']
+        result.append({
+            'kind':layer['kind'],'size':layer['size'],'cornerRadius':layer.get('cornerRadius',0),
+            'fill':layer['fill'],'x':gx+values['x'],'y':gy+values['y'],
+            'scaleX':values['scaleX'],'scaleY':values['scaleY'],'opacity':values['opacity']
+        })
+    return result
+
+
+def verify_match_cuts(scenes, plan, d, matches):
+    """Validate selected cut boundaries, not native shared-layer playback."""
+    verified=[]
+    for i,beat in enumerate(plan['beats']):
+        if not beat.get('art',{}).get('match_next',False):
+            continue
+        location=f'Beat {i+1}: match_next'
+        d.require(i+1<len(scenes),location+' cannot be used on final beat')
+        a,b=scenes[i:i+2]
+        d.require(len(a['layers'])==len(b['layers'])==2,location+' requires art in both scenes')
+        d.require(not a.get('transition'),location+' requires a cut, not a fade')
+        before,after=boundary_signature(a['layers'][1],True),boundary_signature(b['layers'][1],False)
+        d.require(any(x['opacity']>0 for x in before),location+' requires a visible motif')
+        d.require(matches(before,after),location+' requires identical end/start artwork poses, colors, sizes and order')
+        verified.append([i+1,i+2])
+    return verified

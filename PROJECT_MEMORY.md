@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Production baseline closeout (2026-11-29)
+User requested a quick finish rather than indefinite feature expansion. Added optional verified artwork match cuts, strict JSON duplicate/nonfinite rejection, explicit UTF-8 CLI subprocess encoding, a three-scene linked art smoke package and regressions. Current release boundary is editable deterministic MVM generation with numerical QA; native playback/visual acceptance must be checked by user, and no advanced shared layers, gradients, custom vector paths or local writing improvement is required for daily use. No upstream reference changes.
+
 ## Kinetic composition follow-up (2026-11-29)
 User requested continued development, preserving external creative direction and local deterministic production. Added focus-only per-phrase alignment/vertical/measure, right alignment, bounded sweep and scale entrances, configurable art region height, synchronized translation/scale/opacity pose tracks. Art anchors fixed at top-left; audit checks synchronized clocks and convex endpoint bounds. No new model calls, no creative intelligence work. Native appearance and user-side token savings remain unverified; cross-scene shared layers, arbitrary paths, rotation and gradients remain unsupported.
 

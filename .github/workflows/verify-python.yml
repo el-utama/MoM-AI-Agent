@@ -1,0 +1,29 @@
+name: Verify Python regressions
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/editorial-blind-benchmark]
+permissions:
+  contents: read
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out tested commit
+        run: |
+          git init --quiet
+          git fetch --quiet --depth=1 "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Run offline regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify with the pinned MoveMatic bundle
+        run: |
+          archive="${RUNNER_TEMP}/movematic-skill.zip"
+          curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
+            --connect-timeout 10 --max-time 30 \
+            -o "$archive" https://bendansby.com/apps/movematic/movematic-skill.zip
+          python3 director.py install "$archive"
+          python3 director.py preflight
+          python3 -m unittest discover -s tests -v

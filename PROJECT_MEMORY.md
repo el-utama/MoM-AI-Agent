@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Local AI submission lane and independent validator (2026-11-29)
+User requested a separate branch for development originating from local AI, with ChatGPT acting as validator. Defined persistent local-ai/development for Hermes/OpenCode/Origami and other local-client changes, main for validated production, PR handoff with exact head SHA and independent audit/CI/evidence review. Local Resume development submits and stops; Validate local AI / Validasi AI lokal invokes independent review and authorized merge only if accepted. Merge commits preserve branch ancestry; no force-push, auto-merge or direct main push from local AI. This is a workflow policy; GitHub protection/restricted credentials are not automatically configured. Complete Hermes handbook aligned to this lane. Independent editorial benchmark remains next; no avatar work or model calls.
+
 ## Complete Hermes operating handbook (2026-11-29)
 User requested a complete rather than partial Hermes guide. Consolidated client-specific setup in docs/HERMES.md, linked from README and both role guides; retained the general production storage rules and research policy in their canonical locations. Added install/version checks, model/provider and credential selection, absolute terminal.cwd configuration for both profiles, memory/skill write approvals, tool configuration, context precedence, production and Developer routines, research and independent benchmark procedure, session/model switching, backup, troubleshooting and acceptance checks. Upstream official docs reviewed; actual Hermes runtime/provider access not available, so no client compatibility or completed benchmark claim. No runtime or avatar changes; next priority unchanged.
 

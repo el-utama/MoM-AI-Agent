@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Motion study after rejected export (2026-11-29)
+User rejected the visual-design native MP4. Do not call the current design artistically accepted. Added opt-in animated native fillGradient angle, measured type_scale, sustained drift and selective drawOn; created same-copy A/B motion study and tests. The original study remains available. Native interpolation, readability and visual quality require actual export review. No model intelligence changes.
+
 ## Visual design capability and teaching (2026-11-29)
 User rejected plain backgrounds and insufficient typography emphasis despite structural QA. Re-read official Typography & composition, Layer and Gradient sections. V2 adds native background gradients, opaque padded marker backing, glyph gradients, measured same-face inline runs and conservative gradient contrast envelope; approved text preserved. Added actual compilable visual-design study and practical teaching guide, updated external standalone prompt and visual-only skill. Native MoveMatic appearance remains unverified; do not claim rendered design approval from CI. No local editorial intelligence work.
 

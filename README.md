@@ -19,3 +19,6 @@ Seven internal beats, preferably 65–75 planned seconds for monetization-orient
 
 ## Current artistic experiment
 The standalone semantic exchange study has user-confirmed native playback. It is not integrated into the general compiler. See the developer guide for reproduction and limitations. The separate spatial choreography study also has user-reported native playback. Neither study is integrated into the general compiler; detailed aesthetics and arbitrary 3D behavior remain unverified. See the developer guide.
+
+### Reusable character experiment
+ORBIT is a native editable avatar rig and five-scene animation stress test, built entirely from shape/group layers. Generator and reproduction steps are in the developer guide. Not integrated into general production yet; native playback verification pending.

@@ -110,3 +110,12 @@ python3 spatial.py .local/output/spatial_study.mvm
 
 ### Native feedback and next priority
 User reports Study B works in MoveMatic. This confirms playback of this particular experiment, not general projection correctness or aesthetic quality. Both studies are now technical references. Prioritize reusable production integration and an end-to-end fresh-topic video rather than requiring another isolated demonstration. Preserve the fast editorial path, reading stability, and context-specific artistic decisions. The integration is not implemented yet.
+
+## ORBIT — multi-scene native avatar stress test
+User requested a complex reusable AI avatar constructed only with MoveMatic-native objects, no generated images. ORBIT is an original 58-layer nested group/rectangle/ellipse rig, with 13 pose channels (root x/y/scales, head tilt, gaze, blink, voice aperture, shoulder/elbow rotations and core scale). Stable per-instance IDs, separate scene motion and exact endpoint pose matching. No sharedAcrossScenes mirror, external media or lip-sync. Use fresh instance IDs for distinct characters.
+```sh
+mkdir -p .local/output
+python3 avatar.py .local/output/orbit_challenge.mvm
+python3 avatar.py .local/output/orbit_rig.mvm --rig-only
+``
+The first command builds a fixed 30s five-scene challenge (wake, greet, consider, question, resolve); the second exports a neutral reusable editable rig. API: rig(instance), pose(**changes), animate(root, timeline, duration). This is not a generic avatar importer, arbitrary script-to-gesture director or integrated director.py feature. Audit validates fixed challenge identity, text safe bounds/contrast, 1,624 boundary property comparisons, approximate affine bounds at 1,805 sampled frames. Actual native anchor/easing, group clipping, gradient rendering, aesthetics and limb collisions are not established by this check. Both generated files passed official lint. Six new avatar tests passed; full 30-test local regression suite passed in reconstructed checkout with pinned engine. User said "good job"; no explicit native playback confirmation yet. Do not treat praise as validation. Generated MVMs remain local; generator can recreate them. User-facing usage remains unchanged until general reuse is integrated.

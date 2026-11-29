@@ -3,8 +3,19 @@ import math
 import re
 from timing import runtime_status
 
-FLOORS = {'display': 72, 'body': 42}
-STARTS = {'display': 104, 'body': 60}
+FLOORS = {'hero': 88, 'display': 72, 'body': 42}
+STARTS = {'hero': 144, 'display': 104, 'body': 60}
+MOTION_SECONDS = {'cut': 0, 'fade': .35, 'word': .65, 'rise': .45}
+RISE = 24
+
+
+def break_penalty(words, end):
+    if end >= len(words):
+        return 0
+    before = words[end-1].lower().strip(',.;:!?')
+    after = words[end].lower().strip(',.;:!?')
+    weak_end = {'a','an','the','to','of','in','on','for','with','and','or','but','when','if','your','my','its','is','are','was','were','means'}
+    return (2 if before in weak_end else 0) + (.4 if after in {'it','them','him','her'} else 0)
 FADE = .35
 
 
@@ -61,21 +72,33 @@ def phrases_for(beat, d):
     d.require(isinstance(raw, list) and 1 <= len(raw) <= 8, 'Use one to eight phrases')
     phrases = []
     for i, item in enumerate(raw):
-        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color'})
+        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color', 'lines'})
         role = item.get('role', 'display' if i == 0 else 'body')
         color = item.get('color', 'text')
         d.require(role in FLOORS and color in ('text', 'accent'), 'Unknown phrase role/color')
-        phrases.append(dict(text=normalize(item['text']), role=role, color=color))
+        phrase=dict(text=normalize(item['text']), role=role, color=color)
+        if 'lines' in item:
+            lines=item['lines']
+            d.require(isinstance(lines,list) and 1<=len(lines)<=5,'Use one to five semantic lines')
+            normalized=[]
+            for line in lines:
+                d.require_known_fields(line,'semantic line',{'text','role','color'})
+                lr,lc=line.get('role',role),line.get('color',color)
+                d.require(lr in FLOORS and lc in ('text','accent'),'Unknown semantic line role/color')
+                normalized.append(dict(text=normalize(line['text']),role=lr,color=lc))
+            check_copy([' '.join(x['text'] for x in normalized)],[phrase['text']])
+            phrase['lines']=normalized
+        phrases.append(phrase)
     check_copy([' '.join(p['text'] for p in phrases)], [copy])
     return phrases
 
 
 def schedule(phrases, requested='auto', motion='cut'):
     """Allocate a complete reading window to each successive phrase."""
-    if not phrases or motion not in ('cut', 'fade'):
+    if not phrases or motion not in MOTION_SECONDS:
         raise ValueError('Expected phrases and supported motion')
     counts = [len(normalize(p['text']).split()) for p in phrases]
-    fades = [0] + [FADE if motion == 'fade' else 0] * (len(counts)-1)
+    fades = [0] + [MOTION_SECONDS[motion]] * (len(counts)-1)
     preferred = sum(counts)/2.5 + sum(fades)
     seconds = max(3, math.ceil(preferred*4)/4) if requested == 'auto' else requested
     if type(seconds) not in (int, float) or not math.isfinite(seconds) or not 3 <= seconds <= 15:
@@ -123,27 +146,34 @@ def wrap(text, font, size, ink, width, engine, max_lines=4):
                 if measured > width:
                     break
                 extra = ((width-measured)/width)**2
-                if end == len(words) and end-start == 1 and start:
-                    extra += 1
+                if end-start == 1 and len(words)>1:
+                    extra += 3
+                extra += break_penalty(words,end)
                 candidate = (cost+extra, prior+[item])
                 key = (end,count+1)
                 if key not in states or candidate[0] < states[key][0]:
                     states[key] = candidate
     options = [(n, v) for (end,n),v in states.items() if end == len(words)]
-    return min(options,key=lambda t:(t[0],t[1][0]))[1][1] if options else None
+    return min(options,key=lambda t:(t[0]+t[1][0]*.7,t[0]))[1][1] if options else None
 
 
 def fit(phrases, fonts, palette, width, height, layout, engine):
-    for shrink in range(17):
+    for shrink in range(29):
         rows = []
         for phrase in phrases:
-            role = phrase['role']
-            size = max(FLOORS[role], STARTS[role]-2*shrink)
-            font = fonts[role]
-            metrics = engine.METRICS['fonts'][font]['w']
-            if any(c not in metrics for c in phrase['text']):
-                raise ValueError(f'Unknown glyph metric for {font}; no silent substitution')
-            group = wrap(phrase['text'],font,size,palette[phrase['color']],width,engine)
+            group=[]
+            for part in phrase.get('lines',[phrase]):
+                role=part['role']
+                size=max(FLOORS[role],STARTS[role]-2*shrink)
+                font=fonts['display' if role=='hero' else role]
+                metrics=engine.METRICS['fonts'][font]['w']
+                if any(c not in metrics for c in part['text']):
+                    raise ValueError(f'Unknown glyph metric for {font}; no silent substitution')
+                fitted=wrap(part['text'],font,size,palette[part['color']],width,engine)
+                if not fitted:
+                    group=[]
+                    break
+                group.extend(fitted)
             if not group:
                 break
             rows.append(group)
@@ -178,12 +208,13 @@ def compile_plan(plan, engine, d):
             motion = beat.get('motion','cut' if layout=='focus' else 'fade')
             vertical = d.number(beat.get('vertical',.42),0,1)
             d.require(layout in ('focus','stack') and align in ('left','center'),'Unsupported layout/alignment')
-            d.require(motion in ('cut','fade') and not (layout=='focus' and motion=='fade'),'Focus uses clean phrase cuts; stack supports fades')
+            d.require(motion in MOTION_SECONDS and not (layout=='stack' and motion=='rise'),'Rise requires focus layout')
             handoff = beat.get('handoff','cut')
             d.require(handoff in ('cut','fade') and (i<6 or handoff=='cut'),'Invalid handoff')
             phrases = phrases_for(beat,d)
             seconds,windows = schedule(phrases,beat.get('seconds','auto'),motion)
-            rows,heights,block = fit(phrases,fonts,palette,width,height,layout,engine)
+            reserve=RISE if motion=='rise' else 0
+            rows,heights,block = fit(phrases,fonts,palette,width,height-reserve,layout,engine)
             children, manifest, y = [], [], 0
             for j,(group,ph,(start,end,fade),group_height) in enumerate(zip(rows,phrases,windows,heights)):
                 if layout=='focus':
@@ -192,12 +223,17 @@ def compile_plan(plan, engine, d):
                 for layer in group:
                     layer['transform']={'x':(width-layer['size'][0])/2 if align=='center' else 0,'y':y}
                     span_end=end if layout=='focus' else seconds
-                    layer['spans']=[{'start':start,'end':span_end,'effects':[{'kind':'fadeIn','duration':fade,'granularity':'whole','stagger':.65}] if fade else []}]
+                    layer['spans']=[{'start':start,'end':span_end,'effects':[{'kind':'fadeIn','duration':fade,'granularity':'word' if motion=='word' else 'whole','stagger':.65}] if fade else []}]
+                    if motion=='rise' and fade:
+                        layer['keyframes']=[
+                            {'property':'y','time':start,'value':{'number':{'_0':y+RISE}},'easing':{'easeOut':{}}},
+                            {'property':'y','time':start+fade,'value':{'number':{'_0':y}},'easing':{'easeOut':{}}}
+                        ]
                     children.append(layer)
                     y+=layer['size'][1]+16
                 manifest.append({'first':first,'count':len(group),'copy':ph['text'],'start':start,'end':end,'fade':fade})
                 y+=14
-            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','transform':{'x':l,'y':t+(height-block)*vertical},'size':[width,block],'children':children}
+            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','transform':{'x':l,'y':t+(height-block-reserve)*vertical},'size':[width,block+reserve],'children':children}
             scene={'name':f'Beat {i+1}','width':w,'height':h,'fps':60,'duration':seconds,'startPause':0,'endPause':0,'background':palette['background'],'layers':[narrative]}
             if handoff=='fade':
                 scene['transition']={'kind':'fade','duration':.25,'overlap':False}
@@ -230,7 +266,7 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
         rects=[]
         for layer,src in zip(layers,prior):
             d.require(layer['kind']=='text' and set(layer['transform'])<={'x','y'},'Unsupported text transform')
-            d.require(not any(layer.get(k) for k in ('keyframes','pulses','motions','behaviors','children')),'Unexpected animated geometry')
+            d.require(not any(layer.get(k) for k in ('pulses','motions','behaviors','children')),'Unexpected animated geometry')
             d.require(layer['text']==src['text'] and layer['fontName']==src['fontName'] and close(layer['fontSize'],src['fontSize']),f'Beat {i}: text or font changed')
             measured,note=engine.text_box(layer)
             d.require(not note and layer['size']==measured,'Text measurement mismatch')
@@ -239,6 +275,13 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             aw,ah=layer['size']
             d.require(x>=l-1e-6 and y>=t-1e-6 and x+aw<=w-r+1e-6 and y+ah<=h-b+1e-6,f'Beat {i}: unsafe bounds')
             d.require(d.contrast(layer['textColor'],scene['background'])>=4.5,f'Beat {i}: low contrast')
+            keys=layer.get('keyframes',[])
+            refkeys=src.get('keyframes',[])
+            d.require(len(keys)==len(refkeys),'Unexpected keyframes')
+            for key,refkey in zip(keys,refkeys):
+                d.require(key['property']=='y' and close(key['time'],refkey['time']) and key['easing']==refkey['easing'] and close(key['value']['number']['_0'],refkey['value']['number']['_0']),'Unexpected rise keyframe')
+                ky=group['transform']['y']+key['value']['number']['_0']
+                d.require(t-1e-6<=ky and ky+ah<=h-b+1e-6,'Rise exceeds safe bounds')
             spans=layer.get('spans',[])
             d.require(len(spans)==1,'Expected one text visibility span')
             s,ref=spans[0],src['spans'][0]
@@ -246,7 +289,7 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             d.require(0<=start<end<=seconds+1e-6 and close(start,ref['start']) and close(end,ref['end']),f'Beat {i}: changed visibility timing')
             effects=s.get('effects',[])
             wanted=ref.get('effects',[])
-            d.require(len(effects)==len(wanted) and all(e['kind']=='fadeIn' and e.get('granularity')=='whole' and close(e['duration'],f['duration']) for e,f in zip(effects,wanted)),f'Beat {i}: changed entrance effect')
+            d.require(len(effects)==len(wanted) and all(e['kind']=='fadeIn' and e.get('granularity')==f.get('granularity') and close(e['duration'],f['duration']) and close(e.get('stagger',0),f.get('stagger',0)) for e,f in zip(effects,wanted)),f'Beat {i}: changed entrance effect')
             for ax,ay,bx,by,ast,aend in rects:
                 overlap=min(end,aend)-max(start,ast)>1e-6
                 d.require(not (overlap and x<bx-1e-6 and x+aw>ax+1e-6 and y<by-1e-6 and y+ah>ay+1e-6),f'Beat {i}: simultaneous text collision')
@@ -262,6 +305,6 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             words=len(ph['copy'].split())
             d.require(available+1e-6>=words/3 and all(a['spans'][0]['end']+1e-6>=ph['end'] for a in group_rows),f'Beat {i}: insufficient phrase reading window')
             windows.append({'start':round(ph['start'],3),'readable_from':round(ready,3),'read_until':round(ph['end'],3),'words':words,'words_per_second':round(words/available,3)})
-        report.append({'beat':i,'seconds':seconds,'words':len(copy.split()),'text_layers':len(layers),'phrases':windows,'last_reveal':round(manifest[-1]['start'],3),'final_hold_seconds':round(seconds-manifest[-1]['start'],3)})
+        report.append({'beat':i,'seconds':seconds,'words':len(copy.split()),'text_layers':len(layers),'animated_text_layers':sum(bool(a.get('keyframes') or a['spans'][0].get('effects')) for a in layers),'phrases':windows,'last_reveal':round(manifest[-1]['start'],3),'final_hold_seconds':round(seconds-manifest[-1]['start'],3)})
     check_copy(actual,expected)
     return report

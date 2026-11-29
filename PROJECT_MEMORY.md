@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Expressive production refinement (2026-11-29)
+Production trials showed improved phrase timing but ordinary text layouts, awkward isolated words and no text motion transforms. V2 adds semantic line overrides, hero/display/body hierarchy, automatic break penalties, native word stagger and bounded focus rise with reading-time budgets. Repository-first skill discovery and fresh-job isolation are explicit; no client registry search or old output scans for fresh jobs. Native playback, actual aesthetic quality and token savings remain unverified. Arbitrary artwork and cross-scene choreography remain outside the bounded compiler.
+
 ## Tracked official bundle (2026-11-29)
 The owner uploaded the five official files under references/movematic. Prefer this directory, preserve SHA-256 pins and disable checkout line-ending conversion for those files. CI verifies the tracked bytes and exercises the full regression suite without downloading another bundle. Legacy local install remains supported when the tracked directory is absent. Redistribution licensing has not been independently verified.
 

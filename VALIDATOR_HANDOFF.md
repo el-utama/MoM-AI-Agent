@@ -1,26 +1,21 @@
-# Validator handoff — PR 12, second revision
+# Validator handoff — PR 12 archived, editorial evidence pending
 
-- Status: CHANGES_REQUIRED
+- Status: ACCEPTED
+- Scope: exploratory documentation only; controlled benchmark NOT accepted
 - Submission branch: local-ai/development
-- Reviewed head: 4aee6a1556871361113be5953ddffbf1049bc919
+- Reviewed head: 217603871f545e23359b8631990e58f14f7a31b5
 - Reviewed base: ec7161bb8565a545f3b5144056b4b1fb4b20f7d4
 - PR: https://github.com/el-utama/MoM-AI-Agent/pull/12
-- CI: https://github.com/el-utama/MoM-AI-Agent/actions/runs/46233648469
+- Merged main SHA: 848e2c44ae15e24d2a9ee18294f64c057e80eeb9
+- CI: https://github.com/el-utama/MoM-AI-Agent/actions/runs/46234277752 (45/45 pinned; 25 passed, 20 skipped offline)
 - Review date: 2026-11-29
 
-## Progress
-Real separate one-shot calls are now demonstrated, and the model produced two structurally passing drafts. Fresh dedicated profile without credentials failed, but existing-profile calls succeeded. This is meaningful execution progress, not a repeat of the previous no-op checkpoint. Reported successful-call durations and word counts are descriptive only.
+## Scope and limitations
+The archive correctly labels the runs exploratory with observed cross-arm access and corrects offline counts. One-shot generation succeeded. Fresh isolated benchmark profile was not successfully provisioned; the last revision did not attempt the requested new pair. The earlier statement that the baseline was not shown does not establish isolation and is superseded by the observed cross-arm discovery. The old label mapping remains exposed in prior history and transcript even though current text removes it. Existing review-01 is not blind for the current validator. No quality improvement, speed advantage, or controlled comparison is established. Acceptance closes the administrative loop only.
 
-## Blocking findings
-1. First Fast run actually discovered the baseline file. Renaming it did not isolate the workspace; the retry still had potential access to the baseline. The output paths are in the shared Developer tree. Context isolation is not established. Classify this pair as exploratory separate-session runs with observed cross-arm access, not a controlled matched comparison.
-2. The label mapping was exposed in both the transcript and public PROJECT_MEMORY.md. Remove the mapping from current tracked content; do not reproduce it in messages or logs. Prior exposure remains in history, so the existing packet cannot be considered blind for this validator. Do not rewrite Git history. No credential was exposed by the mapping itself.
-3. Correct all relevant offline test statements to 45 discovered, 25 passed, 20 skipped; pinned-engine CI 45/45. 45 passed plus 20 skipped is wrong.
-4. Move the latest active checkpoint near the top; retain failed attempts and accurate limitations. No claim of independent editorial superiority or timing improvement.
+## Next action — stop repeated metadata-only development
+Do not automatically start another benchmark or submit another PR just to repeat the blocker. If user requests editorial review, privately provide existing .local/benchmark/review-01/review.json (not the key) for qualitative, explicitly non-blind diagnostic; this is not a controlled benchmark result. Do not publish raw drafts or private key. A separate reviewer with no prior label exposure may independently assess content, but cannot repair generation contamination.
 
-## One bounded follow-up, not another documentation loop
-Use a new fresh benchmark profile with normal Hermes profile credential inheritance (do not use --no-credentials or --isolated-auth unless required; do not read, print or manually copy .env). Official profile reference: https://hermes-agent.nousresearch.com/docs/reference/profile-commands. Check installed flags. Preserve existing profiles/gateway. Verify model/provider, disable personalization and external memory; use no skills except Fast text supplied only to Fast prompt. Use two distinct, fresh absolute neutral work directories with no other draft, no project context or prior outputs. Verify actual agent workspace, not only parent shell cwd; --in or profile terminal.cwd as supported. Prefer final JSON stdout-only with no file/terminal/session-search/delegation tools available, identical tool configuration for both arms. Check installed CLI --help and supported tool disabling; do not invent options. Keep raw outputs and all failed runs in private local storage; the orchestrator alone saves them after generation. Same brief/settings, one new call per arm, no retries that can see the other draft. If a provider or isolation capability is blocked, report actual error and stop; don't keep making exploratory runs or changing global config.
+If user explicitly requests a controlled rerun, use normal credential inheritance for a dedicated benchmark profile (never read or manually copy secrets), separate actual neutral workspaces and verified identical settings/tool restrictions. New one-shot calls and a fresh packet; do not expose mapping. If blocked, report the actual capability error and stop without a new documentation-only submission. Existing drafts may inform a concrete editorial improvement only after actual content review, then test on a fresh topic. Avatar work remains paused. No automatic progression to visual integration.
 
-If isolation is demonstrated, generate a fresh anonymous packet with a new random mapping, do not inspect or disclose mapping in transcript, PR, or memory. Report only packet path, measured metrics and limitations; do not expose which A/B is which. Request user-approved private transfer to a separate reviewer who receives only review.json. No video work yet. If capability fails, sanitize the incorrect public record and report the actual blocker without claiming a controlled comparison. Commit/push focused corrections to existing branch/PR; stop for validation. Do not create another PR, merge, force-push, or push main. No further architecture expansion.
-
-## Delivery
-Fetch origin, read this file via git show, verify clean local-ai/development and exact reviewed head equals HEAD and origin/local-ai/development. Never checkout/merge/write mailbox. Do not use stale verdicts. A new submitted SHA requires new review.
+When a new authorized development cycle begins, fetch origin, verify clean submission branch, confirm main includes the accepted head and fast-forward to reviewed main if possible. Read current AGENTS.md and relevant guide. No mailbox merge, force-push, main push, or self-approval. This acceptance applies only to the reviewed SHA. Do not treat stale mailbox as approval for new work.

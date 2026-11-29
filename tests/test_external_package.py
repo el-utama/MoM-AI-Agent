@@ -64,3 +64,48 @@ class PackageTests(unittest.TestCase):
         package['publishing']['caption']=''
         with self.assertRaises(ValueError):
             produce.check_package(package)
+
+    def test_kinetic_composition_and_synchronized_art(self):
+        package=self.fixture()
+        plan=package['plan']
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        scene=scenes[1]
+        text,art=scene['layers']
+        keys=[key for row in text['children'] for key in row.get('keyframes',[])]
+        self.assertTrue({'x','scaleX','scaleY'}<={k['property'] for k in keys})
+        shape=art['children'][1]
+        tracks={}
+        for key in shape['keyframes']:
+            tracks.setdefault(key['property'],[]).append(key['time'])
+        self.assertTrue({'x','scaleX','scaleY','opacity'}<=tracks.keys())
+        self.assertTrue(all(clock==tracks['x'] for clock in tracks.values()))
+        self.assertEqual(shape['transform']['anchorX'],0)
+        self.assertEqual(shape['transform']['anchorY'],0)
+        p=d.profile(plan)
+        expected_height=(p['height']-p['margins_px'][1]-p['margins_px'][3])*.36
+        self.assertAlmostEqual(art['size'][1],expected_height)
+        for mutation in ('anchor','clock','opacity','scale','text-key'):
+            bad=copy.deepcopy(scenes)
+            layer=bad[1]['layers'][1]['children'][1]
+            if mutation=='anchor': layer['transform']['anchorX']=.5
+            elif mutation=='clock': layer['keyframes'][1]['time']+=.01
+            elif mutation=='opacity': layer['opacity']=0
+            elif mutation=='scale': layer['transform']['scaleX']=8
+            else:
+                moving=next(a for a in bad[1]['layers'][0]['children'] if a.get('keyframes'))
+                moving['keyframes'][0]['value']['number']['_0']+=999
+            with self.subTest(mutation=mutation),self.assertRaises(ValueError):
+                v.audit({'scenes':bad},scenes,manifest,v.plan_copy(plan),p,engine,d)
+
+    def test_invalid_kinetic_constraints(self):
+        for mutation in ('stack','scale_bounds','height','hidden'):
+            plan=self.fixture()['plan']
+            beat=plan['beats'][1]
+            if mutation=='stack': beat['layout']='stack'
+            elif mutation=='scale_bounds': beat['art']['shapes'][1]['poses'][1]['scale']=[2,2]
+            elif mutation=='height': beat['art']['height']=.8
+            else:
+                for pose in beat['art']['shapes'][1]['poses']: pose['opacity']=0
+            with self.subTest(mutation=mutation),self.assertRaises(ValueError):
+                v.compile_plan(plan,d.upstream(),d)

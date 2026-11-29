@@ -2,12 +2,14 @@
 import math
 import re
 from timing import runtime_status
-from native_art import ART_HEIGHT, GAP, compile_art, audit_art
+from native_art import ART_HEIGHT, GAP, art_height, compile_art, audit_art
 
 FLOORS = {'hero': 88, 'display': 72, 'body': 42}
 STARTS = {'hero': 144, 'display': 104, 'body': 60}
-MOTION_SECONDS = {'cut': 0, 'fade': .35, 'word': .65, 'rise': .45}
+MOTION_SECONDS = {'cut': 0, 'fade': .35, 'word': .65, 'rise': .45, 'sweep': .5, 'scale': .45}
 RISE = 24
+SWEEP = 36
+KINETIC = ('rise','sweep','scale')
 
 
 def break_penalty(words, end):
@@ -72,11 +74,17 @@ def phrases_for(beat, d):
     d.require(isinstance(raw, list) and 1 <= len(raw) <= 8, 'Use one to eight phrases')
     phrases = []
     for i, item in enumerate(raw):
-        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color', 'lines', 'motion'})
+        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color', 'lines', 'motion', 'align', 'vertical', 'measure'})
         role = item.get('role', 'display' if i == 0 else 'body')
         color = item.get('color', 'text')
         d.require(role in FLOORS and color in ('text', 'accent'), 'Unknown phrase role/color')
         phrase=dict(text=normalize(item['text']), role=role, color=color)
+        if 'align' in item:
+            d.require(item['align'] in ('left','center','right'),'Unknown phrase alignment')
+            phrase['align']=item['align']
+        for field,low in [('vertical',0),('measure',.55)]:
+            if field in item:
+                phrase[field]=d.number(item[field],low,1)
         if 'motion' in item:
             d.require(item['motion'] in MOTION_SECONDS, 'Unknown phrase motion')
             phrase['motion']=item['motion']
@@ -218,30 +226,41 @@ def compile_plan(plan, engine, d):
             align = beat.get('align','left')
             motion = beat.get('motion','cut' if layout=='focus' else 'fade')
             vertical = d.number(beat.get('vertical',.42),0,1)
-            d.require(layout in ('focus','stack') and align in ('left','center'),'Unsupported layout/alignment')
+            d.require(layout in ('focus','stack') and align in ('left','center','right'),'Unsupported layout/alignment')
             d.require(motion in MOTION_SECONDS,'Unknown beat motion')
             handoff = beat.get('handoff','cut')
             d.require(handoff in ('cut','fade') and (i<6 or handoff=='cut'),'Invalid handoff')
             phrases = phrases_for(beat,d)
             modes=[p.get('motion',motion) for p in phrases]
-            d.require(layout!='stack' or 'rise' not in modes,'Rise requires focus layout')
+            d.require(layout!='stack' or not any(m in KINETIC for m in modes),'Rise requires focus layout; sweep and scale also require focus')
+            custom=any(any(k in p for k in ('align','vertical','measure')) for p in phrases)
+            d.require(layout=='focus' or not custom,'Phrase composition overrides require focus layout')
             seconds,windows = schedule(phrases,beat.get('seconds','auto'),motion)
             reserve=RISE if 'rise' in modes[1:] else 0
             text_top,text_height=t,height
             artwork=None
             if 'art' in beat:
-                placement,shapes=compile_art(beat['art'],windows,palette,width,d)
-                art_y=t if placement=='top' else t+height-ART_HEIGHT
-                text_height-=ART_HEIGHT+GAP
+                ah=art_height(beat['art'],height,d)
+                placement,shapes=compile_art(beat['art'],windows,palette,width,d,height=ah)
+                art_y=t if placement=='top' else t+height-ah
+                text_height-=ah+GAP
                 if placement=='top':
-                    text_top+=ART_HEIGHT+GAP
+                    text_top+=ah+GAP
                 artwork={'name':'Artwork','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed',
-                         'transform':{'x':l,'y':art_y},'size':[width,ART_HEIGHT],'children':shapes}
-            rows,heights,block = fit(phrases,fonts,palette,width,text_height-reserve,layout,engine)
+                         'transform':{'x':l,'y':art_y},'size':[width,ah],'children':shapes}
+            horizontal=SWEEP if 'sweep' in modes[1:] else 0
+            usable_width=width-2*horizontal
+            if custom:
+                fitted=[fit([p],fonts,palette,usable_width*p.get('measure',1),text_height-reserve,'focus',engine) for p in phrases]
+                rows=[a[0][0] for a in fitted]
+                heights=[a[1][0] for a in fitted]
+                block=text_height-reserve
+            else:
+                rows,heights,block=fit(phrases,fonts,palette,usable_width,text_height-reserve,layout,engine)
             children, manifest, y = [], [], 0
             for j,(group,ph,(start,end,fade),group_height) in enumerate(zip(rows,phrases,windows,heights)):
                 if layout=='focus':
-                    y=(block-group_height)/2
+                    y=(block-group_height)*ph.get('vertical',vertical) if custom else (block-group_height)/2
                 first=len(children)
                 mode=modes[j]
                 # Animate rows in reading order within the same .65s phrase budget.
@@ -254,7 +273,10 @@ def compile_plan(plan, engine, d):
                     row_start=start+offset
                     row_fade=fade-offset
                     preceding+=row_words
-                    layer['transform']={'x':(width-layer['size'][0])/2 if align=='center' else 0,'y':y}
+                    alignment=ph.get('align',align)
+                    free=usable_width-layer['size'][0]
+                    x=horizontal+({'left':0,'center':.5,'right':1}[alignment])*free
+                    layer['transform']={'x':x,'y':y}
                     span_end=end if layout=='focus' else seconds
                     layer['spans']=[{'start':row_start,'end':span_end,'effects':[{'kind':'fadeIn','duration':row_fade,'granularity':'word' if mode=='word' else 'whole','stagger':.65}] if fade else []}]
                     if mode=='rise' and fade:
@@ -262,11 +284,21 @@ def compile_plan(plan, engine, d):
                             {'property':'y','time':start,'value':{'number':{'_0':y+RISE}},'easing':{'easeOut':{}}},
                             {'property':'y','time':start+fade,'value':{'number':{'_0':y}},'easing':{'easeOut':{}}}
                         ]
+                    if mode=='sweep' and fade:
+                        delta=SWEEP if alignment=='right' else -SWEEP
+                        layer['keyframes']=[
+                            {'property':'x','time':start,'value':{'number':{'_0':x+delta}},'easing':{'easeOut':{}}},
+                            {'property':'x','time':start+fade,'value':{'number':{'_0':x}},'easing':{'easeOut':{}}}]
+                    if mode=='scale' and fade:
+                        layer['transform'].update(anchorX=0,anchorY=0)
+                        layer['keyframes']=[
+                            {'property':axis,'time':when,'value':{'number':{'_0':value}},'easing':{'easeOut':{}}}
+                            for axis in ('scaleX','scaleY') for when,value in ((start,.86),(start+fade,1))]
                     children.append(layer)
                     y+=layer['size'][1]+16
                 manifest.append({'first':first,'count':len(group),'copy':ph['text'],'start':start,'end':end,'fade':fade})
                 y+=14
-            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed','transform':{'x':l,'y':text_top+(text_height-block-reserve)*vertical},'size':[width,block+reserve],'children':children}
+            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed','transform':{'x':l,'y':text_top if custom else text_top+(text_height-block-reserve)*vertical},'size':[width,block+reserve],'children':children}
             scene={'name':f'Beat {i+1}','width':w,'height':h,'fps':60,'duration':seconds,'startPause':0,'endPause':0,'background':palette['background'],'layers':[narrative]+([artwork] if artwork else [])}
             if handoff=='fade':
                 scene['transition']={'kind':'fade','duration':.25,'overlap':False}
@@ -334,7 +366,7 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
         d.require(len(layers)==len(prior),f'Beat {i}: text layer count changed')
         rects=[]
         for layer,src in zip(layers,prior):
-            d.require(layer['kind']=='text' and set(layer['transform'])<={'x','y'},'Unsupported text transform')
+            d.require(layer['kind']=='text' and set(layer['transform'])<={'x','y','anchorX','anchorY'} and all(layer['transform'].get(k,0)==0 for k in ('anchorX','anchorY')),'Unsupported text transform')
             d.require(visible_layer(layer),f'Beat {i}: hidden or altered text')
             d.require(not any(layer.get(k) for k in ('pulses','motions','behaviors','children')),'Unexpected animated geometry')
             d.require(layer['text']==src['text'] and layer['fontName']==src['fontName'] and close(layer['fontSize'],src['fontSize']),f'Beat {i}: text or font changed')
@@ -349,9 +381,16 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             refkeys=src.get('keyframes',[])
             d.require(len(keys)==len(refkeys),'Unexpected keyframes')
             for key,refkey in zip(keys,refkeys):
-                d.require(key['property']=='y' and not key.get('wait',0) and close(key['time'],refkey['time']) and key['easing']==refkey['easing'] and close(key['value']['number']['_0'],refkey['value']['number']['_0']),'Unexpected rise keyframe')
-                ky=group['transform']['y']+key['value']['number']['_0']
-                d.require(t-1e-6<=ky and ky+ah<=h-b+1e-6,'Rise exceeds safe bounds')
+                d.require(key['property']==refkey['property'] and key['property'] in ('x','y','scaleX','scaleY') and not key.get('wait',0) and close(key['time'],refkey['time']) and key['easing']==refkey['easing'] and close(key['value']['number']['_0'],refkey['value']['number']['_0']),'Unexpected rise keyframe or kinetic keyframe')
+                value=key['value']['number']['_0']
+                if key['property']=='y':
+                    ky=group['transform']['y']+value
+                    d.require(t-1e-6<=ky and ky+ah<=h-b+1e-6,'Rise exceeds safe bounds')
+                elif key['property']=='x':
+                    kx=group['transform']['x']+value
+                    d.require(l-1e-6<=kx and kx+aw<=w-r+1e-6,'Sweep exceeds safe bounds')
+                else:
+                    d.require(.86-1e-6<=value<=1 and layer['transform'].get('anchorX')==layer['transform'].get('anchorY')==0,'Scale exceeds bounded envelope')
             spans=layer.get('spans',[])
             d.require(len(spans)==1,'Expected one text visibility span')
             s,ref=spans[0],src['spans'][0]

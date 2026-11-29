@@ -29,16 +29,24 @@
         "phrases": [
           {
             "text": "Imagine a desk lamp with one broken switch.",
-            "role": "display"
+            "role": "display",
+            "align": "left",
+            "vertical": 0.18
           },
           {
             "text": "The bulb works, the cable works,",
-            "role": "body"
+            "role": "body",
+            "align": "right",
+            "vertical": 0.66,
+            "motion": "sweep"
           },
           {
             "text": "and the shade is still perfectly good.",
             "role": "body",
-            "color": "accent"
+            "color": "accent",
+            "align": "center",
+            "measure": 0.85,
+            "motion": "scale"
           }
         ],
         "art": {
@@ -78,16 +86,26 @@
                 {
                   "at": 1,
                   "x": 0.61,
-                  "y": 0.23
+                  "y": 0.23,
+                  "scale": [
+                    0.75,
+                    1.35
+                  ],
+                  "opacity": 0.45
                 },
                 {
                   "at": 2,
                   "x": 0.42,
-                  "y": 0.23
+                  "y": 0.23,
+                  "scale": [
+                    1.15,
+                    0.8
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "height": 0.36
         }
       },
       {

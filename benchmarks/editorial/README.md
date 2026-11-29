@@ -16,6 +16,8 @@ python3 editorial_check.py draft.json
 ```
 A pass means the required shape, approximate word budget and planned runtime were checked. It does not establish legibility after animation, factual accuracy, originality, commercial success, or good writing. Actual creative-plan and native QA remain required.
 
+For the optional local randomized reviewer packet, see [BLIND_REVIEW.md](BLIND_REVIEW.md).
+
 ## Blind review rubric
 Use 0 = fails, 1 = adequate but specific weakness, 2 = strong, for each: hook specificity and honest promise; depth and concrete examples; progression without repetition; nuance/evidence; natural voice; earned ending; caption adds value; instruction compliance and pacing. Cite a passage and explain each judgment. Flag fatal issues separately (invented evidence, unsupported high-stakes claims, misleading hook, unreadable pacing). No aggregate score can override a fatal issue. Do not call these validated engagement predictions. Record preference A/B/tie and reasons; unknown remains unknown. Track structural pass rate separately. Keep actual results local and private.
 

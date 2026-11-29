@@ -1,6 +1,4 @@
 """Native per-word typography: sparse direction, measured independent motion slots."""
-import math
-
 DURATIONS={'cut':0.,'fade':.32,'pop':.42,'rise':.38,'sweep':.40,
            'pulse':0.,'drift':.25,'draw':.65}
 PEAK=1.12

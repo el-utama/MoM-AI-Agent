@@ -43,6 +43,21 @@ python3 director.py build examples/production_v2.json .local/output/new-video.mv
 - Example: `{"text":"a small repair","role":"display","runs":[{"text":"a small"},{"text":"repair","highlight":"marker"}]}`. Native text retains actual wording. No duplicate overlays, no uppercase transformation. Contrast is checked against the backing or conservative full gradient color envelope; all authored fields are checked after native-format read-back.
 - Select a focal word and treatment, not every word. Use hero/body scale and weight contrast, marker on a genuine turning point, glyph gradient for a short focal line, and quieter supporting type. Do not create a pill on every row. See [motion art direction](../knowledge/design/motion-art-direction.md) and [visual-design package](../examples/visual_design_package.json).
 
+### Word-level choreography (new production default)
+
+Set `plan.word_layers:true` in every new package. The compiler automatically turns **every whitespace-delimited token** into a separate editable native text layer, in script order, including punctuation attached to its word. Existing V2 packages without this field retain the old row/run layout for reproducibility. A phrase may define `word_motion` (cut/fade/pop/rise/sweep/pulse/drift/draw) and sparse `words` overrides:
+
+```json
+{"text":"the point of failure","role":"display","word_motion":"fade","words":[{"at":1,"motion":"pop","color":"accent","delay":0.1},{"at":3,"role":"hero","motion":"pulse","color":"accent"}]}
+```
+
+- Index `at` is zero-based per phrase, unique and in range. Overrides support role, color, highlight, motion, delay (seconds 0–.6). All unspecified words still have separate layers with independent spans. No need to repeat the entire script as a word array. Semantic lines and existing inline runs provide inherited styles and line hints; words may reflow across measured rows. Mixed sizes use an approximate glyph-box bottom alignment, not a native baseline measurement.
+- Opening defaults to cut; explicit overrides or word_motion can animate selected or all words, with reading time reserved. Legacy motion maps word→fade and scale→pop for subsequent phrases; other supported modes map directly. Default stagger up to .25s for fade/pop/rise/sweep/draw. Each word has its own visibility start and effect duration; compiler budgets the longest entrance before stable reading. Pulse is a separate mid-phrase scale movement without hiding the word.
+- Native pop .72→1.12→1 (.42s), rise 24px (.38s), sweep 24px (.40s), pulse 1→1.12→1 mid-phrase, drift 48px over the phrase (.25s fade), fade .32s, draw .65s, cut 0s. These are bounded presets, not arbitrary per-word coordinate authoring. Native editability permits further manual work. Both stack and focus support per-word motion slots; focus-only composition overrides remain focus-only. Draw requires unbacked text. Marker a single word when justified; multiword markers produce individual boxes, so use accent instead for a multiword emphasis.
+- Compiler measures each word, reflows by motion envelope, preserves exact copy, verifies one token per layer, verifies all simultaneous swept envelopes and stable reading windows. QA reports independent_word_layers. Native typography alignment, rhythm and visual quality still require export review.
+
+Study: `python produce.py examples/word_choreography_package.json .local/output/word-study`. Same copy and duration as previous motion study. No AI calls.
+
 ## V1 compatibility (explicit lines and reveal times)
 The agent writes JSON; director.py compiles it using the pinned official engine. See examples/relationship.json for a working plan. This is a documented contract, not a separately enforced JSON Schema.
 

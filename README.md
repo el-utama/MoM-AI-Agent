@@ -30,6 +30,10 @@ Local AI developer checkout: `local-ai/development`. Production checkout: review
 
 [Complete Hermes handbook](docs/HERMES.md): installation, providers, separate Production/Developer profiles and workspaces, short session commands, local outputs, research handoff, benchmark isolation, recovery and troubleshooting. No Hermes-specific runtime dependency is required by MoM. Optional [Hermes SOUL.md templates and Windows installer](docs/HERMES.md#41-install-the-role-specific-soulmd-optional-recommended-for-dedicated-profiles) provide role identities without duplicating repository policy.
 
+## Independent word choreography
+
+Every new external template uses `word_layers:true`: one native editable text layer per word, sparse per-word role, color, highlight, motion and timing overrides, measured safe motion slots and strict copy read-back. Older packages remain reproducible. Run `python produce.py examples/word_choreography_package.json .local/output/word-study` for the same 68-second script as the previous export. Native visual acceptance is still required.
+
 ## Motion study after native feedback
 
 The previous native export was rejected for small typography and static composition. Run `python produce.py examples/motion_study_package.json .local/output/motion-study` for the same script with larger type, animated gradient angle, sustained drift and selective native drawOn. Compare actual export before considering this visually accepted. No external AI calls.

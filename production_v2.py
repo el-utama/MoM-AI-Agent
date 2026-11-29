@@ -419,6 +419,7 @@ def compile_plan(plan, engine, d):
                     span_end=end if layout=='focus' else seconds
                     if word_layers:
                         token=layer.pop('_word')
+                        layer['name']=f"Word {j+1:02d}.{token['at']+1:02d} · {token['text']}"
                         wc.animate(layer,token,x,ly,start,end,span_end)
                         children.append(layer)
                         y+=advance

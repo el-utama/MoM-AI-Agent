@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Independent word objects (2026-11-29)
+User clarified EVERY word must be an independent native layer, not only highlighted keywords. Added plan.word_layers:true as the new package template default, preserving old packages. Automatic tokenization, sparse word overrides, measured word-motion slots and per-word spans/keyframes; pop/pulse/rise/sweep/drift/draw/fade/cut. Exact word count/copy and swept collision checks. New same-copy 68s study; native playback still pending. No additional local AI calls. Do not claim professional visual acceptance from test success.
+
 ## Motion study after rejected export (2026-11-29)
 User rejected the visual-design native MP4. Do not call the current design artistically accepted. Added opt-in animated native fillGradient angle, measured type_scale, sustained drift and selective drawOn; created same-copy A/B motion study and tests. The original study remains available. Native interpolation, readability and visual quality require actual export review. No model intelligence changes.
 

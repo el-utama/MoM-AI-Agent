@@ -236,3 +236,65 @@ class PackageTests(unittest.TestCase):
         plan['beats'][0]['gradient']=None
         with self.assertRaisesRegex(ValueError,'Living background'):
             v.compile_plan(plan,engine,d)
+
+    def test_every_word_independent_roundtrip(self):
+        source=d.ROOT/'examples/word_choreography_package.json'
+        plan=d.load_json(source)['plan']
+        previous=d.load_json(d.ROOT/'examples/motion_study_package.json')['plan']
+        self.assertEqual(v.plan_copy(plan),v.plan_copy(previous))
+        with tempfile.TemporaryDirectory() as td:
+            out=Path(td)/'word'
+            report=produce.produce(source,out)
+            self.assertEqual(report['planned_seconds'],68)
+            self.assertEqual(report['script_integrity'],'approved script matched')
+            self.assertEqual(report['matched_art_boundaries'],[[2,3]])
+            doc=json.loads(d.call('read',out/'video.mvm','--all'))
+            for scene,copy,beat in zip(doc['scenes'],v.plan_copy(plan),report['beats']):
+                layers=v.foreground(scene)[0]['children']
+                self.assertEqual([a['text'] for a in layers],copy.split())
+                self.assertEqual(len({a['id'] for a in layers}),len(layers))
+                self.assertEqual(len({a['name'] for a in layers}),len(layers))
+                self.assertEqual(beat['independent_word_layers'],len(copy.split()))
+                self.assertTrue(all(len(a['spans'])==1 for a in layers))
+            first=v.foreground(doc['scenes'][0])[0]['children']
+            self.assertEqual(first[4]['text'],'repair')
+            self.assertTrue(first[4]['keyframes'])
+            self.assertFalse(first[0].get('keyframes'))
+            self.assertNotEqual(first[4]['spans'][0]['start'],first[0]['spans'][0]['start'])
+            self.assertTrue(first[6]['keyframes'])
+
+    def test_word_override_rejects_bad_indices_and_time(self):
+        for change in ('duplicate','range','delay','disabled','budget'):
+            plan=d.load_json(d.ROOT/'examples/word_choreography_package.json')['plan']
+            ph=plan['beats'][0]['phrases'][0]
+            if change=='duplicate': ph['words'].append({'at':4,'motion':'fade'})
+            elif change=='range': ph['words'][0]['at']=999
+            elif change=='delay': ph['words'][0]['delay']=2
+            elif change=='disabled': plan['word_layers']=False
+            else: ph['words'][0].update(motion='draw',delay=.6)
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                v.compile_plan(plan,d.upstream(),d)
+
+    def test_word_readback_rejects_changed_motion_and_copy(self):
+        plan=d.load_json(d.ROOT/'examples/word_choreography_package.json')['plan']
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        for change in ('position','scale','copy','delay'):
+            bad=copy.deepcopy(scenes)
+            word=v.foreground(bad[0])[0]['children'][4]
+            if change=='position': word['transform']['x']+=999
+            elif change=='scale': word['keyframes'][1]['value']['number']['_0']=2
+            elif change=='copy': word['text']='repair repair'
+            else: word['spans'][0]['start']+=.1
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                v.audit({'scenes':bad},scenes,manifest,v.plan_copy(plan),d.profile(plan),engine,d)
+
+    def test_all_words_including_unstyled_and_repeated(self):
+        plan=d.load_json(d.ROOT/'examples/word_choreography_package.json')['plan']
+        beat=plan['beats'][0]
+        beat['copy']='Go go go.'
+        beat['phrases']=[{'text':'Go go go.','word_motion':'cut'}]
+        scenes,_=v.compile_plan(plan,d.upstream(),d)
+        layers=v.foreground(scenes[0])[0]['children']
+        self.assertEqual([a['text'] for a in layers],['Go','go','go.'])
+        self.assertEqual(len({a['name'] for a in layers}),3)

@@ -14,11 +14,15 @@ English is the default for the agent and generated narrative, unless the user re
 Open the repository in your AI client and say: **Read AGENTS.md and help me get started.** If your goal is not specified, the agent should offer Production (1) or Developer (2) before doing other work. You can also state a concrete goal immediately; the agent routes it without another question.
 
 - Production: "Create a 70-second English script and caption about [topic]." Read only production resources; no source changes or regression suite.
-- Developer: **"Resume development"** (or **"Lanjutkan pengembangan"**). Runs the [saved development handoff](docs/DEVELOPMENT.md#3-continue-development-in-a-fresh-ai-session), including testing and a verified Git release when available. For a specific task, state it instead; release operations require authorization.
+- Developer: **"Resume development"** (or **"Lanjutkan pengembangan"**). Runs the [saved development handoff](docs/DEVELOPMENT.md#3-continue-development-in-a-fresh-ai-session), including testing and submission for review when running in the local AI lane. For a specific task, state it instead; release operations require authorization.
 
 No need to copy a long prompt or retain an old AI chat. On a new client, make sure it reads AGENTS.md from the current checkout; then use the short continuation command. If it does not automatically load project rules, say `Read AGENTS.md. Resume development.`
 
 These are workflow roles, not separate accounts or permission systems. A client that does not automatically load AGENTS.md should be told to read it explicitly. Avatar use remains optional; avatar development is paused.
+
+## Local AI development and validation
+
+Local AI developer checkout: `local-ai/development`. Production checkout: reviewed `main`. Local agents submit PRs and stop; the independent validator checks the exact submitted revision. In a validator session, say **Validate local AI** / **Validasi AI lokal**. See the [branch and validation workflow](docs/DEVELOPMENT.md#local-ai-submission-and-independent-validation). A merge commit preserves the long-lived submission branch; no auto-merge or direct main pushes from local AI.
 
 ## Hermes Agent
 

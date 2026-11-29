@@ -22,16 +22,7 @@ Use a fresh session for each row (except the continuation row). Verify the first
 
 ### Hermes developer workspace and production evidence
 
-Use the separate profile and checkout described in [GETTING_STARTED.md](GETTING_STARTED.md#hermes-agent--recommended-setup). If you already created the developer clone:
-
-```sh
-cd ~/Documents/MoM-AI-Agent-dev
-git status --short
-git pull --ff-only
-hermes -p mom-developer chat
-```
-
-First prompt: `Resume development` (or `Read AGENTS.md. Resume development.` if project rules are not loaded). This invokes the saved handoff in section 3.
+Set up the Developer profile and clone using the [Hermes operating handbook](HERMES.md#4-configure-hermes-profiles-once). For the daily command sequence, see [Developer workflow](HERMES.md#7-daily-developer-workflow). In a fresh session, use `Resume development` to invoke the saved handoff in section 3. For independent editorial testing in Hermes, see [benchmark operation](HERMES.md#9-run-a-real-editorial-benchmark-in-hermes).
 
 Keep normal development Git operations confined to this checkout. The production agent updates from reviewed main, not the developer's unmerged branch. Do not overwrite production outputs when updating or deleting an experimental checkout. Each clone has its own ignored .local directory and pinned engine setup; use the existing setup guide for video or integration testing. Separate profiles/working trees reduce context and branch collisions but are not a security sandbox.
 

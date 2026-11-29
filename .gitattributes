@@ -1,0 +1,2 @@
+# Preserve exact upstream SHA-256 bytes on Windows and macOS.
+references/movematic/** -text

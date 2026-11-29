@@ -1,23 +1,22 @@
-# Validator handoff — accepted documentation checkpoint
+# Validator handoff — PR 12 requires substantive revision
 
-- Status: ACCEPTED
+- Status: CHANGES_REQUIRED
 - Submission branch: local-ai/development
-- Reviewed head: 41d1e5041b0f54ecfa510b74b58b4cd16f971364
-- Reviewed base: af09970337cc54b76cf75028d94d67bfd5aa3565
-- PR: https://github.com/el-utama/MoM-AI-Agent/pull/10
-- Merged main SHA: ec7161bb8565a545f3b5144056b4b1fb4b20f7d4
+- Reviewed head: 8e6eacb561ae328519ad24f3efa70d01c01ba34d
+- Reviewed base: ec7161bb8565a545f3b5144056b4b1fb4b20f7d4
+- PR: https://github.com/el-utama/MoM-AI-Agent/pull/12
+- CI: https://github.com/el-utama/MoM-AI-Agent/actions/runs/46232642306
 - Review date: 2026-11-29
-- CI: https://github.com/el-utama/MoM-AI-Agent/actions/runs/46232093530 (45/45 pinned; 25 passed, 20 skipped offline)
 
-## Scope of acceptance
-Documentation-only exploratory checkpoint accepted and merged; no approval of writing quality, independent comparison, cross-model performance, or native playback. Raw local packets were not accessible to validator. Git-only handoff successfully exercised on Windows host per reported transcript.
+## Findings
+Successful sync and PR creation acknowledged. No substantive improvement: only a duplicate checkpoint was appended. Previous validator explicitly said fresh isolated generation may be orchestrated by the same Developer; independent review is separate. Same model is desirable for matched arms. Claiming that separate generation is prohibited is incorrect. No proof of actual inability to launch a fresh session was supplied. Do not create another documentation-only submission or repeat the same blocker without testing capability.
 
-## Next development cycle
-On Resume development, fetch origin, verify clean local-ai/development and accepted reviewed head, confirm main contains the accepted submission, then merge origin/main into local-ai/development (fast-forward if possible). Never merge the mailbox itself. Do not reset or force-push. Read the now-current AGENTS.md and developer guide.
+## Required bounded task — execute one real matched pair, case 1 first
+After fetching, verify clean branch and exact reviewed head before editing. Read the existing benchmark README and Hermes handbook. In the actual Windows backend, first check installed `hermes chat --help` and `hermes profile create --help` (no provider call). Official CLI supports one-shot generation: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (check installed v0.23.3 before use). If available and authorized, use a dedicated fresh benchmark profile with memory/personalization disabled and no learned skills/context, preserving existing gateway and Developer profile. Use a neutral directory outside the MoM repo and any project-context ancestry, with identical settings/model/provider/toolsets across arms. Check automatic context and profile state. Prefer two fresh one-shot CLI calls (no resume flags); prepare identical common brief/JSON contract in two separate prompt files, with ONLY the exact Fast skill text added to the Fast prompt. Read skill in orchestrator and supply it to the Fast generation only; keep prompts and outputs private. For versions that support them use `hermes -p <benchmark-profile> chat --oneshot --query-file <prompt-file>` or equivalent installed flags. Capture raw responses separately, elapsed time, actual model/settings, token usage if exposed, exit status and session IDs if available. Do not show either draft to the other generation session. Preserve original responses even on failure. Do not run unrelated tools or install engine for writing benchmark.
 
-The next priority is still independent editorial benchmarking. Fresh separate sessions using the same exact model are valid matched generation; orchestrating them is not self-validation. The independent review must be separate. If the current client cannot initiate isolated sessions, state the actual capability blocker and use a dedicated benchmark profile/session or another authorized client; do not reuse the Developer conversation or simulate independence. Do not proceed to video production integration on exploratory data. Correct the historical PROJECT_MEMORY.md test-count wording to 25 passed / 20 skipped and clarify the capability blocker in the next authorized development change. No more documentation-only revision cycle is needed solely for these two notes.
+Do not assume a child agent from the Developer repo is neutral: Hermes delegation can inherit workspace instructions (https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation). Use it only if neutral context and equivalent settings can actually be demonstrated. If child CLI execution is denied or profile setup needs a user action, stop after the actual failed capability check, report the exact error and a minimal manual fresh-session alternative. Do not bypass sandboxing, change global settings, upgrade providers, spend money, disclose tokens, or create a new documentation PR just to report the blocker.
 
-Use the existing benchmark protocol and keep private drafts/keys local. For an independent review transfer only anonymous review.json packets privately with user authorization; never publish them on this public mailbox. If isolation cannot be established, stop and report the specific blocker rather than generate more uncontrolled drafts.
+If case 1 genuinely isolated pair succeeds, run structural checks and generate anonymous review.json with editorial_compare.py. Case 4 only if time/capability permits. Independent review is external; provide the user the local anonymous packet path for private transfer, not the key. Do not publish private evidence. Do not claim editorial superiority before review. Correct misleading test counts (25 passed/20 skipped offline), replace the redundant checkpoint with actual verified results and correct the misconception about isolation. Commit/push only meaningful new evidence or improvement to existing submission branch; PR #12 updates automatically. If no meaningful result, leave HEAD unchanged, report actual capability error and stop. No new PR, merge, main push or auto-merge. No production integration yet.
 
-## Delivery safeguards
-Fetch before reading; verify exact reviewed head and branch, do not use stale verdicts. This is a read-only mailbox for the local agent; do not checkout, merge, or push validator/handoff. Acceptance applies only to the reviewed submission. A new pushed head requires a new independent review. No credentials or private evidence in Git. If GitHub API is unavailable, a pushed SHA is sufficient for the validator to locate/open the PR.
+## Delivery
+Read via git fetch origin and git show origin/validator/handoff:VALIDATOR_HANDOFF.md. Verify exact reviewed head vs HEAD and origin/local-ai/development, clean tree and correct branch. Do not checkout/merge/write mailbox. A new SHA invalidates this verdict. This branch is public and procedural, not a security boundary.

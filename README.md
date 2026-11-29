@@ -4,14 +4,19 @@ Unofficial local-first workflow: one creative prompt -> AI-authored plan -> edit
 
 English is the default for the agent and generated narrative, unless the user requests another language. The historical Indonesian example is retained as a regression fixture, not a language default. The AI agent owns creative decisions and review; the user verifies native playback and may express preferences.
 
-## Choose your path
+## Start here — choose the AI agent's role
 
 | Using MoM | Developing MoM |
 | --- | --- |
 | [User guide](docs/GETTING_STARTED.md) | [Developer guide](docs/DEVELOPMENT.md) |
 | Clone, update, setup, writing, video and editing prompts | Architecture, tests, experiments, historical prompts and development handoff |
 
-For daily content creation, follow the user guide. No development history or benchmark is required. For code changes and continuation, follow the developer guide and PROJECT_MEMORY.md.
+Open the repository in your AI client and say: **Read AGENTS.md and help me get started.** If your goal is not specified, the agent should offer Production (1) or Developer (2) before doing other work. You can also state a concrete goal immediately; the agent routes it without another question.
+
+- Production: "Create a 70-second English script and caption about [topic]." Read only production resources; no source changes or regression suite.
+- Developer: "Continue developing MoM from the latest verified state; audit and fix [issue]." Read the developer guide and PROJECT_MEMORY.md; test relevant changes. Commit/push/merge only as authorized.
+
+These are workflow roles, not separate accounts or permission systems. A client that does not automatically load AGENTS.md should be told to read it explicitly. Avatar use remains optional; avatar development is paused.
 
 ## Current scope
 Seven internal beats, preferably 65–75 planned seconds for monetization-oriented work (supported range 21–90; each beat 3–15 seconds or automatic content-aware timing), TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable multi-color text, fade/word reveals and optional animated underline. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.

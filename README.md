@@ -28,3 +28,6 @@ Open the new .mvm in MoveMatic, preview, then export MP4. The CLI does not itsel
 Seven internal beats, preferably 65–75 planned seconds for monetization-oriented work (supported range 21–90; each beat 3–15 seconds or automatic content-aware timing), TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable multi-color text, fade/word reveals and optional animated underline. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.
 
 Read AGENTS.md and PROJECT_MEMORY.md for rules and evidence.
+
+## Free-model editorial testing
+See [the editorial benchmark](benchmarks/editorial/README.md) for a local A/B protocol, held-out briefs and `python3 editorial_check.py draft.json`. This checks structure, not creativity. No provider calls are made. Exact free-model compatibility is not yet measured.

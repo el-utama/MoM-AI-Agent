@@ -20,3 +20,6 @@ Revenue first, meaningful viewer engagement as a means, popularity secondary. St
 - Keep source files and assets local; preserve unknown fields and never overwrite projects. Do not redistribute upstream bundle without permission.
 - Run python3 -m unittest discover -s tests for code changes. Install official bundle for integration tests; report skips honestly. Keep structural/numerical and native playback results separate.
 - Update PROJECT_MEMORY.md with verified results and limitations. Do not add redundant docs or expand scope before native acceptance.
+
+## Model-independent editorial workflow
+Use compact examples and focused passes in skills/mom-editorial-writing/SKILL.md. Standard is default; intensive is bounded when concrete editorial defects persist. No mandatory premium model, external API or vision. Cross-model benchmark lives in benchmarks/editorial/README.md; do not claim model compatibility or audience results without evidence.

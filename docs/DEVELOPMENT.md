@@ -11,7 +11,8 @@ Use a fresh session for each row (except the continuation row). Verify the first
 | --- | --- |
 | Check this repo / cek repo ini | Offer Production or Developer; no audit, tests or setup yet |
 | 1 (after the offer) | Select Production; ask for a topic/task or give a short starting prompt |
-| 2 (after the offer) | Select Developer; read the developer guide and project memory, then ask for a task or suggest the verified next step |
+| 2 (after the offer) | Select Developer; read the developer guide and project memory, show current priority and offer Resume development; no automatic release |
+| Resume development / Lanjutkan pengembangan | Select Developer and execute the saved section 3 handoff; release only after successful verification |
 | Write an English hook and caption about rest | Production; Fast skill only, no engine, memory, or benchmark |
 | Improve this existing MVM | Production; edit skill and required format validation, no source change |
 | Fix the compiler and test it | Developer; relevant code/tests, no automatic Git publishing |
@@ -30,7 +31,7 @@ git pull --ff-only
 hermes -p mom-developer chat
 ```
 
-First prompt: "Act as Developer. Read AGENTS.md, docs/DEVELOPMENT.md and PROJECT_MEMORY.md. Continue the latest verified priority. Use a feature branch; test relevant changes. Do not scan my production files unless I explicitly select a job for research. Keep raw evidence local and report limits."
+First prompt: `Resume development` (or `Read AGENTS.md. Resume development.` if project rules are not loaded). This invokes the saved handoff in section 3.
 
 Keep normal development Git operations confined to this checkout. The production agent updates from reviewed main, not the developer's unmerged branch. Do not overwrite production outputs when updating or deleting an experimental checkout. Each clone has its own ignored .local directory and pinned engine setup; use the existing setup guide for video or integration testing. Separate profiles/working trees reduce context and branch collisions but are not a security sandbox.
 
@@ -74,16 +75,19 @@ python3 director.py build examples/editorial_long.json .local/output/editorial_l
 Choose fresh filenames; overwrite is rejected.
 
 ## 3. Continue development in a fresh AI session
-Only for engineering, not daily content:
-```text
-Act as Developer. Read AGENTS.md, docs/DEVELOPMENT.md, PROJECT_MEMORY.md, README.md and the relevant source/test files.
-Continue MoM from the latest verified state, not from scratch.
-Identify the implemented capabilities, native user feedback, experimental features and the next smallest useful task.
-Keep Fast Editorial Mode default. Preserve MoveMatic-only, local-first, no mandatory premium API or vision, readable typography, elegant minimalism, transformative typography and spatial choreography as the preferred artistic direction, and revenue-oriented complete content packaging.
-Implement and test one bounded improvement. Preserve approved work; don't repeat rejected designs or invent validation. Record verified results and limitations in PROJECT_MEMORY.md.
-Do not commit, push or merge unless authorized.
-```
-Checkpoint at guide creation: semantic exchange study works in user's MoveMatic playback; next investigate native spatial choreography independently, then integrate proven techniques. Read the latest project memory rather than treating this checkpoint as perpetual.
+
+The canonical saved handoff below is part of the repository, not a prompt the user needs to retain. After updating the checkout, the user only needs to say `Resume development` or `Lanjutkan pengembangan`. If the AI client has not loaded project instructions, use `Read AGENTS.md. Resume development.` Invoking this named workflow explicitly authorizes the bounded release operations below. Choosing Developer alone does not. Respect any narrower user instruction.
+
+### Saved handoff (agent executes this automatically)
+
+1. Act as MoM Developer. Read AGENTS.md, this guide, PROJECT_MEMORY.md and only relevant source/tests. Confirm the current checkout/ref and latest accessible main, inspect local changes and existing PRs where available; never reset, discard or overwrite user work. Resume the latest verified priority, not a historical checkpoint or a task already completed.
+2. Prioritize the current checkpoint in PROJECT_MEMORY.md: editorial benchmarks and evidence-based improvements to hooks, storytelling and captions. Preserve Production/Developer separation, Hermes compatibility, local-first storage, Fast Editorial Mode, MoveMatic-only scope, no mandatory premium API or vision, and the existing creative direction. Avatar development remains paused unless explicitly resumed by the user. Treat the current memory as authoritative for future priority changes, not this example priority as permanent.
+3. Implement one bounded, evidence-backed improvement on a feature branch. Do not scan private production files without an explicit research handoff. Keep raw drafts, results and research local; distinguish genuine independent benchmarks, self-critique, structural tests and native playback. Do not invent model access, test results, latency or performance.
+4. Run relevant tests and update PROJECT_MEMORY.md and affected documentation with evidence, limitations, completed work and next priority. For code changes run the regression suite; use the pinned engine for integration verification. Review the diff and stage only intended files. If a required capability is unavailable, report the blocker and complete only the work that can be verified.
+5. When Git access and permissions permit, commit, push the feature branch, create a PR, verify CI for the exact PR head and merge only when required checks pass and the change is mergeable. Do not bypass protections or merge unverified changes. Preserve unrelated local and remote work. Report PR/commit links, actual checks, blockers and the next checkpoint. Do not claim background work or a completed release if tools are unavailable.
+6. Only involve the user when a decision, authorization beyond this workflow, missing prerequisite or material blocker genuinely requires input. Do not ask the user to repeat the handoff or known project decisions. Stop when the bounded improvement and its verification are complete, or when a blocker prevents safe progress.
+
+For a review-only task, specific development request, or benchmark generation-only arm, follow that task's scope instead of the saved release workflow.
 
 ## 4. Reproduce the semantic exchange study
 After native setup:

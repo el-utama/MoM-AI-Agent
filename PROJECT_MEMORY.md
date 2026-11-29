@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Kinetic composition follow-up (2026-11-29)
+User requested continued development, preserving external creative direction and local deterministic production. Added focus-only per-phrase alignment/vertical/measure, right alignment, bounded sweep and scale entrances, configurable art region height, synchronized translation/scale/opacity pose tracks. Art anchors fixed at top-left; audit checks synchronized clocks and convex endpoint bounds. No new model calls, no creative intelligence work. Native appearance and user-side token savings remain unverified; cross-scene shared layers, arbitrary paths, rotation and gradients remain unsupported.
+
 ## External editorial / local production split (2026-11-29)
 User requested pausing local creative-intelligence work and avoiding expensive drafting loops. Default video route is now a user-approved package from ChatGPT/Gemini/other capable AI using templates/EXTERNAL_EDITORIAL.md; local agent reads repository skill directly and invokes produce.py, or user runs it without an agent. Package is preserved, approved copy frozen and verified; plain-text visual planning and explicit local writing remain supported. Added bounded native graphic shapes with phrase-linked translation in separate art region to address text-card appearance. No claim of aesthetic improvement or token savings without native trials. Arbitrary artwork and continuous cross-scene choreography still pending; no user assets committed.
 

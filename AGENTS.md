@@ -1,5 +1,7 @@
 # MoM AI Agent instructions
 
+**FROZEN (2026-11-29):** owner elected to move new motion-graphics production to Remotion. Preserve this repository and its verified MoveMatic baseline as a reference; no new feature development, synthetic experiments, routine resume-development work, or automatic migration of the MVM compiler. Only resume MoveMatic engineering on an explicit owner request for a concrete blocker. Existing projects remain usable. Native playback verified for E-026; professional artistic acceptance was not achieved. Remotion is a separate evaluation, not a proven replacement yet.
+
 Scope: MoveMatic only. Local-first. Target one prompt -> one editable, expressive portrait video, exported by MoveMatic. Seven internal beats are MVP defaults, not visible slides. No hosting, alternate renderers, mandatory API, or vision requirement.
 
 ## Choose the agent role first

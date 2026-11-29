@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Tracked official bundle (2026-11-29)
+The owner uploaded the five official files under references/movematic. Prefer this directory, preserve SHA-256 pins and disable checkout line-ending conversion for those files. CI verifies the tracked bytes and exercises the full regression suite without downloading another bundle. Legacy local install remains supported when the tracked directory is absent. Redistribution licensing has not been independently verified.
+
 ## Production V2 — measured layout and progressive phrases (2026-11-29)
 User reported poor typography, early reveals, excessive token usage and repeated model recovery loops. V1 required full rereading after the last reveal. V2 text-only compact plans use measured wrapping, font floors, sequential phrase reading windows, focus replacement or progressive stack, independent frozen script and official CLI read-back integrity. The bounded compiler contract replaces routine full upstream-reference reads; raw editing and legacy/avatar work still require the pinned reference. Legacy V1 remains supported. Native playback, visual quality and token savings are not yet verified. Official reference attachment was not available; tracked lookup guide and verified reference command added, not a redistributed upstream file. Next: native preview of a synthetic V2 build, then one real production trial; further art direction capabilities depend on observed results.
 

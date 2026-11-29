@@ -2,6 +2,7 @@
 import math
 import re
 from timing import runtime_status
+from native_art import ART_HEIGHT, GAP, compile_art, audit_art
 
 FLOORS = {'hero': 88, 'display': 72, 'body': 42}
 STARTS = {'hero': 144, 'display': 104, 'body': 60}
@@ -212,7 +213,7 @@ def compile_plan(plan, engine, d):
     scenes, manifests = [], []
     for i,beat in enumerate(beats):
         try:
-            d.require_known_fields(beat,f'plan.beats[{i}]',{'copy','phrases','seconds','layout','align','vertical','motion','handoff'})
+            d.require_known_fields(beat,f'plan.beats[{i}]',{'copy','phrases','seconds','layout','align','vertical','motion','handoff','art'})
             layout = beat.get('layout','focus')
             align = beat.get('align','left')
             motion = beat.get('motion','cut' if layout=='focus' else 'fade')
@@ -226,7 +227,17 @@ def compile_plan(plan, engine, d):
             d.require(layout!='stack' or 'rise' not in modes,'Rise requires focus layout')
             seconds,windows = schedule(phrases,beat.get('seconds','auto'),motion)
             reserve=RISE if 'rise' in modes[1:] else 0
-            rows,heights,block = fit(phrases,fonts,palette,width,height-reserve,layout,engine)
+            text_top,text_height=t,height
+            artwork=None
+            if 'art' in beat:
+                placement,shapes=compile_art(beat['art'],windows,palette,width,d)
+                art_y=t if placement=='top' else t+height-ART_HEIGHT
+                text_height-=ART_HEIGHT+GAP
+                if placement=='top':
+                    text_top+=ART_HEIGHT+GAP
+                artwork={'name':'Artwork','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed',
+                         'transform':{'x':l,'y':art_y},'size':[width,ART_HEIGHT],'children':shapes}
+            rows,heights,block = fit(phrases,fonts,palette,width,text_height-reserve,layout,engine)
             children, manifest, y = [], [], 0
             for j,(group,ph,(start,end,fade),group_height) in enumerate(zip(rows,phrases,windows,heights)):
                 if layout=='focus':
@@ -255,8 +266,8 @@ def compile_plan(plan, engine, d):
                     y+=layer['size'][1]+16
                 manifest.append({'first':first,'count':len(group),'copy':ph['text'],'start':start,'end':end,'fade':fade})
                 y+=14
-            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed','transform':{'x':l,'y':t+(height-block-reserve)*vertical},'size':[width,block+reserve],'children':children}
-            scene={'name':f'Beat {i+1}','width':w,'height':h,'fps':60,'duration':seconds,'startPause':0,'endPause':0,'background':palette['background'],'layers':[narrative]}
+            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed','transform':{'x':l,'y':text_top+(text_height-block-reserve)*vertical},'size':[width,block+reserve],'children':children}
+            scene={'name':f'Beat {i+1}','width':w,'height':h,'fps':60,'duration':seconds,'startPause':0,'endPause':0,'background':palette['background'],'layers':[narrative]+([artwork] if artwork else [])}
             if handoff=='fade':
                 scene['transition']={'kind':'fade','duration':.25,'overlap':False}
             scenes.append(scene)
@@ -302,12 +313,22 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
     for i,(scene,original,manifest) in enumerate(zip(scenes,planned,manifests),1):
         seconds=scene['duration']
         d.require((scene['width'],scene['height'])==(w,h) and close(seconds,original['duration']),f'Beat {i}: canvas or duration changed')
-        d.require(len(scene['layers'])==1 and scene['layers'][0]['kind']=='group',f'Beat {i}: unexpected group')
+        d.require(len(scene['layers'])==len(original['layers']) and len(scene['layers']) in (1,2) and scene['layers'][0]['kind']=='group',f'Beat {i}: unexpected group')
         d.require(scene.get('autoLayout','freeform')=='freeform' and not scene.get('layoutOverrides') and not scene.get('backgroundGradient') and not scene.get('sharedLayerIDs'),f'Beat {i}: unsupported scene layout')
         d.require(scene.get('transition')==original.get('transition'),f'Beat {i}: transition changed')
         group=scene['layers'][0]
         d.require(group.get('groupLayout')=='freeform' and set(group['transform'])<={'x','y'} and group.get('groupSizeMode')=='fixed','Unsupported group transform')
         d.require(visible_layer(group,group=True),f'Beat {i}: hidden or altered group')
+        art_report={'shapes':0,'moving_shapes':0}
+        if len(scene['layers'])==2:
+            art=scene['layers'][1]
+            art_report=audit_art(art,original['layers'][1],d,authored_matches)
+            ax,ay=art['transform']['x'],art['transform']['y']
+            aw,ah=art['size']
+            gx,gy=group['transform']['x'],group['transform']['y']
+            gw,gh=group['size']
+            d.require(l<=ax and ax+aw<=w-r+1e-6 and t<=ay and ay+ah<=h-b+1e-6,'Artwork unsafe bounds')
+            d.require(gy+gh<=ay+1e-6 or ay+ah<=gy+1e-6,'Artwork overlaps narrative zone')
         layers=group['children']
         prior=original['layers'][0]['children']
         d.require(len(layers)==len(prior),f'Beat {i}: text layer count changed')
@@ -356,6 +377,6 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             words=len(ph['copy'].split())
             d.require(available+1e-6>=words/3 and all(a['spans'][0]['end']+1e-6>=ph['end'] for a in group_rows),f'Beat {i}: insufficient phrase reading window')
             windows.append({'start':round(ph['start'],3),'readable_from':round(ready,3),'read_until':round(ph['end'],3),'words':words,'words_per_second':round(words/available,3)})
-        report.append({'beat':i,'seconds':seconds,'words':len(copy.split()),'text_layers':len(layers),'animated_text_layers':sum(bool(a.get('keyframes') or a['spans'][0].get('effects')) for a in layers),'phrases':windows,'last_reveal':round(manifest[-1]['start'],3),'final_hold_seconds':round(seconds-manifest[-1]['start'],3)})
+        report.append({'beat':i,'seconds':seconds,'words':len(copy.split()),'text_layers':len(layers),'artwork':art_report,'animated_text_layers':sum(bool(a.get('keyframes') or a['spans'][0].get('effects')) for a in layers),'phrases':windows,'last_reveal':round(manifest[-1]['start'],3),'final_hold_seconds':round(seconds-manifest[-1]['start'],3)})
     check_copy(actual,expected)
     return report

@@ -3,8 +3,21 @@ import argparse
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 
 import director as d
+
+
+def unique_object(pairs):
+    result={}
+    for key,value in pairs:
+        d.require(key not in result,f'Duplicate JSON key: {key}')
+        result[key]=value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError(f'Invalid JSON constant: {value}')
 
 
 def check_package(package):
@@ -28,7 +41,7 @@ def check_package(package):
 def produce(source, output):
     d.require(not output.exists(),'Use a new job directory')
     raw=source.read_bytes()
-    package=json.loads(raw.decode('utf-8-sig'))
+    package=json.loads(raw.decode('utf-8-sig'),object_pairs_hook=unique_object,parse_constant=reject_constant)
     plan,publishing,approved=check_package(package)
     # Build before creating a deliverable directory. A rejected plan leaves
     # no misleading partial job; never overwrite an existing directory.
@@ -66,8 +79,8 @@ def main():
     p.add_argument('new_job_dir',type=Path)
     a=p.parse_args()
     try:
-        print(json.dumps(produce(a.package,a.new_job_dir),ensure_ascii=False,indent=2))
-    except (ValueError,KeyError,TypeError,OSError) as exc:
+        print(json.dumps(produce(a.package,a.new_job_dir),indent=2))
+    except (ValueError,KeyError,TypeError,OSError,subprocess.TimeoutExpired) as exc:
         p.exit(1,f'Error: {exc}\n')
 
 

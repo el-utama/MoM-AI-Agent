@@ -22,6 +22,7 @@ class PackageTests(unittest.TestCase):
             report=produce.produce(src,output)
             self.assertEqual(report['script_integrity'],'approved script matched')
             self.assertEqual(report['beats'][1]['artwork']['moving_shapes'],1)
+            self.assertEqual(report['matched_art_boundaries'],[[1,2],[2,3]])
             self.assertEqual(set(x.name for x in output.iterdir()),
                              {'package.json','approved.json','plan.json','script.md','publishing.md','qa.json','video.mvm'})
             self.assertEqual((output/'package.json').read_bytes(),src.read_bytes())
@@ -109,3 +110,41 @@ class PackageTests(unittest.TestCase):
                 for pose in beat['art']['shapes'][1]['poses']: pose['opacity']=0
             with self.subTest(mutation=mutation),self.assertRaises(ValueError):
                 v.compile_plan(plan,d.upstream(),d)
+
+    def test_match_cut_rejects_pose_mismatch(self):
+        plan=self.fixture()['plan']
+        plan['beats'][2]['art']['shapes'][1]['poses'][0]['x']+=.02
+        with self.assertRaisesRegex(ValueError,'match_next'):
+            v.compile_plan(plan,d.upstream(),d)
+
+    def test_match_cut_rejects_fade_and_missing_art(self):
+        for mode in ('fade','missing','final'):
+            plan=self.fixture()['plan']
+            if mode=='fade': plan['beats'][1]['handoff']='fade'
+            elif mode=='missing': del plan['beats'][2]['art']
+            else:
+                plan['beats'][-1]['art']=copy.deepcopy(plan['beats'][0]['art'])
+            with self.subTest(mode=mode),self.assertRaisesRegex(ValueError,'match_next'):
+                v.compile_plan(plan,d.upstream(),d)
+
+    def test_invalid_json_leaves_no_output(self):
+        for text in ('{"plan":{},"plan":{}}','{"plan":NaN}'):
+            with tempfile.TemporaryDirectory() as td:
+                root=Path(td)
+                source=root/'package.json'
+                source.write_text(text,encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    produce.produce(source,root/'job')
+                self.assertFalse((root/'job').exists())
+
+    def test_utf8_official_cli_readback(self):
+        from unittest.mock import patch
+        import os
+        with tempfile.TemporaryDirectory() as td,patch.dict(os.environ,{'PYTHONIOENCODING':'ascii'}):
+            src=Path(td)/'pack.json'
+            package=self.fixture()
+            package['publishing']['caption']='Café — déjà vu.'
+            src.write_text(json.dumps(package,ensure_ascii=False),encoding='utf-8')
+            output=Path(td)/'job'
+            produce.produce(src,output)
+            self.assertIn('Café — déjà vu.',(output/'publishing.md').read_text(encoding='utf-8'))

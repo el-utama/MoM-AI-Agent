@@ -20,7 +20,47 @@
             "role": "display",
             "color": "accent"
           }
-        ]
+        ],
+        "art": {
+          "placement": "bottom",
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "size": [
+                0.22,
+                0.48
+              ],
+              "color": "text",
+              "opacity": 0.7,
+              "radius": 0.12,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.13,
+                  "y": 0.23
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.22,
+                0.48
+              ],
+              "color": "accent",
+              "radius": 0.12,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.42,
+                  "y": 0.23
+                }
+              ]
+            }
+          ],
+          "height": 0.36,
+          "match_next": true
+        }
       },
       {
         "copy": "Imagine a desk lamp with one broken switch. The bulb works, the cable works, and the shade is still perfectly good.",
@@ -105,13 +145,14 @@
               ]
             }
           ],
-          "height": 0.36
+          "height": 0.36,
+          "match_next": true
         }
       },
       {
         "copy": "If the switch is replaceable, the problem stays small. If the housing is sealed, one failed part can become a much bigger job.",
         "seconds": 11,
-        "layout": "stack",
+        "layout": "focus",
         "motion": "fade",
         "phrases": [
           {
@@ -127,7 +168,69 @@
             "role": "body",
             "color": "accent"
           }
-        ]
+        ],
+        "art": {
+          "placement": "bottom",
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "size": [
+                0.22,
+                0.48
+              ],
+              "color": "text",
+              "opacity": 0.7,
+              "radius": 0.12,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.13,
+                  "y": 0.23
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.22,
+                0.48
+              ],
+              "color": "accent",
+              "radius": 0.12,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.42,
+                  "y": 0.23,
+                  "scale": [
+                    1.15,
+                    0.8
+                  ]
+                },
+                {
+                  "at": 1,
+                  "x": 0.52,
+                  "y": 0.23,
+                  "scale": [
+                    1.05,
+                    1.05
+                  ]
+                },
+                {
+                  "at": 2,
+                  "x": 0.66,
+                  "y": 0.23,
+                  "scale": [
+                    0.65,
+                    0.65
+                  ],
+                  "opacity": 0.35
+                }
+              ]
+            }
+          ],
+          "height": 0.36
+        }
       },
       {
         "copy": "That is one reason repairability matters. It is not just a question of how long a product lasts, but what happens when something fails.",

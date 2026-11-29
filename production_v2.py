@@ -2,7 +2,7 @@
 import math
 import re
 from timing import runtime_status
-from native_art import ART_HEIGHT, GAP, art_height, compile_art, audit_art
+from native_art import ART_HEIGHT, GAP, art_height, compile_art, audit_art, verify_match_cuts
 
 FLOORS = {'hero': 88, 'display': 72, 'body': 42}
 STARTS = {'hero': 144, 'display': 104, 'body': 60}
@@ -307,6 +307,7 @@ def compile_plan(plan, engine, d):
         except (ValueError,KeyError,TypeError) as exc:
             raise ValueError(f'Beat {i+1}: {exc}') from exc
     runtime_status(sum(s['duration']+s.get('transition',{}).get('duration',0) for s in scenes))
+    verify_match_cuts(scenes,plan,d,authored_matches)
     return scenes,manifests
 
 

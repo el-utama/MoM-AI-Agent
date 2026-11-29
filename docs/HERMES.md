@@ -286,7 +286,46 @@ Use [the existing benchmark protocol](../benchmarks/editorial/README.md) and [bl
 - Use the same exact model/provider, reasoning settings, language, brief, output contract and tool availability. Use fresh sessions and a neutral baseline folder without MoM instructions. A dedicated fresh profile for evaluation is recommended; do not reuse a profile containing prior MoM drafts or learned rules. Turn off memory personalization/external memory if needed and keep memory/skill writes unapproved. Check host context, seeded skills and settings are equivalent across arms except the intended skill instructions.
 - Baseline: provide the case and common output contract directly, without exposing MoM skills, examples, other drafts or project memory. Do not run the saved development continuation. Fast: in the developer clone, provide exactly the same brief/contract plus the Fast arm's restricted skill read. Use separate fresh sessions, no automatic review agent. Never place the other draft in the agent's context. Record any extra context or failed runs; if isolation cannot be established, label the result exploratory.
 - Capture the final raw JSON files without silent repairs. Record actual wall time and token usage where exposed. If a model cannot produce valid JSON or tools fail, retain the failure. Do not infer unavailable metrics.
-- Validate and create an anonymous A/B packet:
+### First benchmark run (copy/paste setup)
+
+Use case 1 or 4 and read the exact case and common output contract from the benchmark README yourself. Create a fresh benchmark profile once, if it does not already exist. For a previously used profile, check that it has no learned MoM content and no external memory provider. If isolation cannot be guaranteed, use a new profile instead.
+
+```sh
+hermes profile create mom-benchmark --no-skills
+hermes -p mom-benchmark model
+hermes -p mom-benchmark config set terminal.backend local
+hermes -p mom-benchmark config set memory.memory_enabled false
+hermes -p mom-benchmark config set memory.user_profile_enabled false
+hermes -p mom-benchmark config set memory.write_approval true
+hermes -p mom-benchmark config set skills.write_approval true
+mkdir -p "$HOME/Documents/MoM-neutral"
+hermes -p mom-benchmark config set terminal.cwd "$HOME/Documents/MoM-neutral"
+cd "$HOME/Documents/MoM-neutral"
+hermes -p mom-benchmark chat
+```
+
+In the baseline session supply the case, audience and common JSON contract as plain text. Ask for the strongest possible draft; save the exact response to baseline.json in that neutral folder. Do not mention MoM or read its files during generation. Save the shared brief separately, without any arm-specific instructions. Exit the session.
+
+For the Fast arm set the same profile to the developer checkout and start a new session:
+
+```sh
+hermes -p mom-benchmark config set terminal.cwd "$HOME/Documents/MoM-AI-Agent-dev"
+cd "$HOME/Documents/MoM-AI-Agent-dev"
+hermes -p mom-benchmark chat
+```
+
+Supply the identical brief and contract, plus: "Fast benchmark generation only. Read skills/mom-fast-editorial/SKILL.md. No other benchmark draft, project history, or engine setup. Save the final JSON under .local/benchmark/fast.json." This is a narrow diagnostic task, not Resume development. Record mandatory host instructions that were loaded. If the client leaks other draft information or auto-loads extra learned guidance, report that as a confounder. Do not use the same conversation for both arms.
+
+Before comparison, keep the exact raw files in the developer checkout (choose a new run directory if names already exist):
+
+```sh
+cd "$HOME/Documents/MoM-AI-Agent-dev"
+mkdir -p .local/benchmark
+cp -n "$HOME/Documents/MoM-neutral/baseline.json" .local/benchmark/baseline.json
+cp -n "$HOME/Documents/MoM-neutral/brief.txt" .local/benchmark/brief.txt
+```
+
+Check all three input files exist and are from this run, not a previous attempt. Then validate and create an anonymous A/B packet:
 
 ```sh
 cd "$HOME/Documents/MoM-AI-Agent-dev"
@@ -349,7 +388,7 @@ Accept the installation only after actually checking:
 - Correct named profile and tool workspace in each role; no conflicting instruction override.
 - Generic repo check offers both roles; direct writing task enters Production without a redundant question.
 - Production writing creates only requested deliverables under .local/output and leaves Git status unchanged; no developer history, engine installation or tests loaded for writing.
-- Developer can read the current checkpoint and identify the real next priority; role selection alone does not release. Resume development uses local-ai/development, tests and a PR submission; independent validator alone approves/merges.
+- Developer can read the current checkpoint and identify the real next priority; role selection alone does not release. Validate that the submission branch is local-ai/development, not main. Resume development uses local-ai/development, tests and a PR submission; independent validator alone approves/merges.
 - Full video (when needed) opens and plays in MoveMatic before export. Existing artifacts remain intact.
 - Both roles can restart in fresh sessions. A selected research handoff stays local and no private data appears in staged changes.
 

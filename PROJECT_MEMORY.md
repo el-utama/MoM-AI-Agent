@@ -70,3 +70,13 @@ User requested at least ten reusable optional avatars, including expressive chib
 
 ## Unified video build entry point (2026-11-29)
 The public `director.py build` command dispatches to the avatar adapter when the plan includes an `avatar` field. An invalid avatar value fails in that flow; omitting the field selects the existing text-only compiler. The standalone adapter CLI remains available. The suite passed 18 tests and skipped 20 that require the pinned archive. A simulated MoveMatic CLI build exercised both paths and preserved Mika's rig across all seven example scenes. Official lint and native playback were not verified in this run.
+
+## Modular production skills (2026-11-29)
+All 38 tests on PR #1 passed with the pinned MoveMatic archive. The user opened the Mika sample in MoveMatic and gave negative visual feedback. Further avatar polish is paused.
+
+- Keep avatar optional. Use a dedicated avatar skill for character choice, poses, and expression cues when a production calls for an avatar.
+- Give typography its own skill for font choice, hierarchy, text treatment, and readability.
+- Keep composition and placement in a separate layout skill. Keep safe zones in a dedicated skill with profiles per platform and format.
+- Let the director coordinate the relevant skills. Reuse the guidance already in `skills/`, `rules/`, and `knowledge/`. Each skill should have a clear responsibility and be possible to check and correct independently.
+
+This is a development direction for later work. No skill split or production changes are part of this entry.

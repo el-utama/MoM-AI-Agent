@@ -28,6 +28,14 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def require_known_fields(data, location, allowed):
+    require(isinstance(data, dict), f'{location} must be an object')
+    unknown = data.keys() - allowed
+    if unknown:
+        fields = ', '.join(f'{location}.{key}' for key in sorted(unknown, key=str))
+        raise ValueError(f'Unsupported plan fields: {fields}')
+
+
 def check_bytes(data, name):
     require(hashlib.sha256(data).hexdigest() == PINS[name], f'Unexpected upstream version: {name}')
 
@@ -90,18 +98,23 @@ def profile(plan):
 
 
 def compile_plan(plan, engine):
+    require_known_fields(plan, 'plan', {'platform', 'style', 'palette', 'beats', 'avatar'})
     p = profile(plan)
     w, h = p['width'], p['height']
     left, top, right, bottom = p['margins_px']
     width, height = w-left-right, h-top-bottom
     fonts = load_json(ROOT / 'knowledge/design/typography.json')[plan['style']]
-    palette = {k: color(plan['palette'][k]) for k in ('background', 'text', 'accent')}
+    palette_roles = ('background', 'text', 'accent')
+    require_known_fields(plan['palette'], 'plan.palette', set(palette_roles))
+    palette = {role: color(plan['palette'][role]) for role in palette_roles}
     bg = palette['background']
     require(all(contrast(bg, palette[k]) >= 4.5 for k in ('text', 'accent')), 'Text contrast below 4.5:1')
     beats = plan['beats']
     require(isinstance(beats, list) and len(beats) == 7, 'Exactly seven internal beats for this MVP')
     scenes = []
     for i, beat in enumerate(beats):
+        beat_path = f'plan.beats[{i}]'
+        require_known_fields(beat, beat_path, {'seconds', 'align', 'vertical', 'lines', 'handoff'})
         seconds = beat_seconds(beat)
         align = beat.get('align', 'left')
         require(align in ('left', 'center'), 'Unsupported alignment')
@@ -111,6 +124,8 @@ def compile_plan(plan, engine):
         children, y, last_end = [], 0, 0
         words = 0
         for j, line in enumerate(lines):
+            line_path = f'{beat_path}.lines[{j}]'
+            require_known_fields(line, line_path, {'role', 'reveal', 'effect', 'runs', 'underline'})
             role = line['role']
             require(role in ('display', 'body'), 'Unknown text role')
             font = fonts[role]
@@ -125,7 +140,8 @@ def compile_plan(plan, engine):
             require(reveal+fade < seconds, 'Effect exceeds beat duration')
             runs = line['runs']
             require(1 <= len(runs) <= 8, 'Use one to eight runs per line')
-            for run in runs:
+            for k, run in enumerate(runs):
+                require_known_fields(run, f'{line_path}.runs[{k}]', {'text', 'color'})
                 text = run['text']
                 require(isinstance(text, str) and text.strip() == text and text and '\n' not in text, 'Runs must be nonempty trimmed single lines')
                 require(run.get('color', 'text') in ('text', 'accent'), 'Unknown text color role')
@@ -230,6 +246,10 @@ def audit(doc, p, engine):
 
 
 def build(plan, output):
+    if 'avatar' in plan:
+        from avatar_video import build as build_avatar_video
+        return build_avatar_video(plan, output)
+
     require(not output.exists() and output.suffix == '.mvm', 'Use a new .mvm output path')
     engine = upstream()
     scenes = compile_plan(plan,engine)

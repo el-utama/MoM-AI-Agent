@@ -139,6 +139,33 @@ Both roles need file and terminal capabilities to operate on local files. Enable
 
 Optional: if profiles need different external Git/SSH/CLI identities, Hermes supports `terminal.home_mode: profile` on supported releases. It requires initializing those CLI credentials within the profile's tool home; do not enable it blindly. It is still not a sandbox. With the ordinary host setup, Git credentials are generally shared by the OS account.
 
+### 4.1 Install the role-specific SOUL.md (optional, recommended for dedicated profiles)
+
+MoM supplies short, reviewed identity templates in [profiles/hermes](../profiles/hermes). SOUL.md is loaded from the selected Hermes profile home as the agent identity at session start; the repository template is not loaded automatically. Keep project commands and workflow in AGENTS.md, not the persona. A persona is guidance, not a permission boundary or proof of model capability. See [official personality guidance](https://hermes-agent.nousresearch.com/docs/user-guide/features/personality).
+
+| Role | Template | Purpose |
+| --- | --- | --- |
+| Developer | developer/SOUL.md | Evidence, initiative, concise verified engineering |
+| Production | production/SOUL.md | Original writing and deliberate creative direction |
+| Benchmark | benchmark/SOUL.md | Neutral identity, identical for both arms |
+
+For Windows native Hermes, run on the Windows gateway host from the reviewed repository checkout (not the Mac client). Only install into an existing profile. Stop the affected active conversation and review the source template first:
+
+```powershell
+# Preview (no changes):
+.\profiles\hermes\Install-Soul.ps1 -Role developer
+# Explicitly install and back up an existing SOUL.md:
+.\profiles\hermes\Install-Soul.ps1 -Role developer -Apply
+```
+
+Repeat with `-Role production` only after mom-production exists. The default profiles directory is `%LOCALAPPDATA%\hermes\profiles`; if `hermes profile show <name>` reports another location, pass its parent directory as `-ProfilesRoot`. A dedicated benchmark profile may use `-Role benchmark -ProfileName mom-benchmark-case1`; the profile must already exist. The installer refuses unrelated names, does not create profiles, does not read credentials, and changes only SOUL.md (with a uniquely named backup next to it). Identical content is a no-op. It does not restart or alter gateways, model settings, memory, skills or workspaces. Do not bypass a host execution policy; if script execution is disallowed, use the manual copy method below.
+
+On macOS/Linux, or when the script is unavailable, locate the actual profile path using `hermes profile show mom-developer`. Review the existing SOUL.md, copy it to a new uniquely named backup in that profile home if it exists, then copy the corresponding template into that same home as SOUL.md. Do not overwrite an existing backup. To restore on any platform, review the saved backup and copy it over SOUL.md after preserving the current version. Never commit a real profile home or its backups.
+
+Start a fresh chat in the affected profile and use /context if supported to check the loaded identity. Check the actual project context and role routing separately; do not ask the model to claim compliance as the sole test. No gateway restart is normally needed for a new session; if the installed version caches context, verify using its documented session controls rather than disrupting unrelated gateways.
+
+For benchmarks, use the neutral template in both arms with the same profile/settings, no learned memory or skill leakage and isolated actual workspaces. SOUL.md alone does not isolate sessions. Do not install the production or developer persona in a neutral baseline.
+
 ## 5. Check project context before real work
 
 Run from the root of the intended clone. Hermes discovers project context from the working directory. Local .hermes.md, HERMES.md and AGENTS.override.md can supersede AGENTS.md; do not create competing copies. SOUL.md is profile identity, not MoM's engineering policy. Remove or reconcile conflicting local instructions deliberately; do not overwrite a user's unrelated customizations.

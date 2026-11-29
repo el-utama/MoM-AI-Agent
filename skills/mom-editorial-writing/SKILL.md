@@ -1,0 +1,26 @@
+---
+name: mom-editorial-writing
+description: Develop original, substantive short-form video narratives and critique them before MoveMatic visual authoring; no vision or external AI service required.
+---
+# Writing-first workflow
+English by default. Follow the requested language, audience, subject and tone. The user supplies a topic or brief, not a mandatory hook, plot or artistic judgment.
+
+1. Establish the central thesis in one sentence, the intended audience, the viewer's reason to care and the insight or payoff. For factual subjects verify material claims with reliable sources when available; if unavailable, qualify uncertainty. For relationship/psychological content, distinguish observed behavior from inferred motives; do not diagnose strangers or present speculation as fact.
+2. Develop two genuinely different narrative angles and at least three distinct opening approaches. Select the one that promises a specific worthwhile payoff, sounds natural, and does not depend on misleading suspense or exaggerated certainty. Do not display alternatives unless requested.
+3. Write a complete coherent draft before planning visuals. Each internal beat must have a distinct narrative function. Use a headline and meaningful supporting copy when the topic warrants it: the supporting copy should illustrate, explain, complicate or advance the headline rather than repeat it. Prefer tangible actions, concrete examples, contrasts, and original insight over generic aphorisms. Develop tension or understanding progressively; use a reframing only if earned. End with a payoff, implication, authentic dilemma or question, not a compulsory CTA. Seven beats are a production default, not a universal writing formula.
+4. Critique and revise the draft against the editorial gate below. For long copy, estimate reading time per beat and total stable display time using the project reading heuristic (up to 3 words/sec, slower for dense material). Time needed is a lower-bound estimate, not a guarantee. Do not shorten the user's supplied text without permission, hide copy, shrink text below readability limits, or rush motion to fit the compiler. For original writing, reconcile runtime and depth by editing redundancy first; when needed report that longer runtime or a richer supported layout is required. Keep full editorial draft distinct from any condensed on-screen adaptation.
+5. Hand the selected narrative, emphasis candidates and timing requirements to the master director. Visual design should support the meaning of the words. Never add visible scene labels/counters.
+
+# Editorial quality gate
+For each criterion record pass/revise and a concrete textual reason; revise weak passages before authoring. This is qualitative self-review, not a validated performance score.
+
+- Hook: clear and specific, creates a relevant unresolved tension or promise without misleading the viewer.
+- Substance: each beat contributes new information, observation, or emotional development; no redundant quote cards.
+- Specificity: meaningful detail, concrete situations or credible evidence where appropriate.
+- Progression: logical or emotional links between beats; the script reads naturally as one continuous piece.
+- Nuance: calibrated claims, no invented facts, diagnoses, or unwarranted absolutes.
+- Voice: natural idiomatic language, precise verbs, varied sentence rhythm; avoid clichés, filler and formulaic AI phrasing.
+- Payoff: opening promise resolved; ending follows from the content.
+- Delivery: realistic reading budget, meaningful line breaks and emphasis, no content sacrificed silently for layout.
+
+Do not call writing good simply because it passes a technical validator. No claims of measured retention without actual analytics. The agent is responsible for editorial judgment; user review is optional. If source material is provided, retain its meaning and explicit constraints. A positive relationship example is a preference reference for depth, not a mandatory template or permission to publish the user's copy.

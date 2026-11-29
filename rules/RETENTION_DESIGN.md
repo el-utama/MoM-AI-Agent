@@ -8,7 +8,7 @@ User requirement: seven scenes are internal authoring units, not visible slides.
 - Use progressive reveals, semantic highlights, meaningful timing, and selective contrast shifts. Carry a question or idea naturally into its resolution; do not manufacture misleading suspense.
 - Plan outgoing and incoming states together: retained objects, position, scale, color, opacity and timing. Match background and anchor states at joins unless a deliberate cut serves the story. Verify shared-layer and transition semantics using the official reference and native tests; never assume cross-scene persistence.
 - Avoid repetitive entrance/outro patterns, unnecessary fades to blank, template-like cards and compulsory CTA. A deliberate cut can work better than an elaborate transition.
-- Preserve readability and safe zones through motion. Leave sufficient stable reading time. Do not optimize retention by hiding essential information or rushing copy.
+- Preserve readability and safe zones through motion. Leave sufficient stable reading time per semantic phrase; a complete reread after the final reveal is not necessary in V2. Use focus replacement or progressive stack when motivated by the story. Do not optimize retention by hiding essential information or rushing copy.
 - End naturally; optional loop continuity only when suitable. No guarantee of audience retention without real performance data.
 
 ## Non-vision QA

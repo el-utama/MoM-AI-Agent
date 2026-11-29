@@ -11,6 +11,7 @@ import sys
 import tempfile
 import zipfile
 from timing import beat_seconds, runtime_status
+import production_v2 as v2
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = ROOT / '.local/movematic'
@@ -245,14 +246,25 @@ def audit(doc, p, engine):
     return report
 
 
-def build(plan, output):
-    if 'avatar' in plan:
+def build(plan, output, approved=None):
+    modern = plan.get('version') == 2
+    if 'version' in plan and not modern:
+        raise ValueError('Unsupported plan version')
+    if 'avatar' in plan and not modern:
         from avatar_video import build as build_avatar_video
+        if approved is not None:
+            v2.check_copy(v2.plan_copy(plan), v2.approved_beats(approved))
         return build_avatar_video(plan, output)
 
     require(not output.exists() and output.suffix == '.mvm', 'Use a new .mvm output path')
     engine = upstream()
-    scenes = compile_plan(plan,engine)
+    if modern:
+        require(approved is not None, 'V2 requires --script APPROVED.json (seven frozen beat texts)')
+        scenes, manifests = v2.compile_plan(plan,engine,sys.modules[__name__])
+    else:
+        scenes = compile_plan(plan,engine)
+    expected = v2.approved_beats(approved) if approved is not None else v2.plan_copy(plan)
+    v2.check_copy(v2.plan_copy(plan),expected)
     p = profile(plan)
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp); seed=tmp/'seed.mvm'; result=tmp/'result.mvm'; ops=tmp/'ops.json'
@@ -263,11 +275,16 @@ def build(plan, output):
         lint=call('validate',result,'--lint')
         require('warning ' not in lint.lower(), lint)
         doc=json.loads(call('read',result,'--all'))
-        report=audit(doc,p,engine)
+        if modern:
+            report=v2.audit(doc,scenes,manifests,expected,p,engine,sys.modules[__name__])
+        else:
+            report=audit(doc,p,engine)
+            actual=[' '.join(a['text'] for a in scene['layers'][0]['children'] if a['kind']=='text') for scene in doc['scenes']]
+            v2.check_copy(actual,expected)
         with output.open('xb') as f:
             f.write(result.read_bytes())
     duration = sum(s['duration']+s.get('transition',{}).get('duration',0) for s in scenes)
-    return {'runtime_status':runtime_status(duration),'output':str(output),'style':plan['style'],'profile':plan['platform'],'margin_evidence':p['margin_evidence'],'planned_seconds':duration,'official_lint':'valid (no warnings)','beats':report,'font_installation':'unverified on target Mac','native_preview':'required, not performed'}
+    return {'runtime_status':runtime_status(duration),'output':str(output),'style':plan['style'],'profile':plan['platform'],'margin_evidence':p['margin_evidence'],'planned_seconds':duration,'official_lint':'valid (no warnings)','beats':report,'plan_version':2 if modern else 1,'script_integrity':'approved script matched' if approved is not None else 'plan copy matched (no external approved script supplied)','font_installation':'unverified on target Mac','native_preview':'required, not performed'}
 
 
 def main():
@@ -275,12 +292,19 @@ def main():
     sub=parser.add_subparsers(dest='command',required=True)
     i=sub.add_parser('install'); i.add_argument('zip',type=Path)
     sub.add_parser('preflight')
+    sub.add_parser('reference', help='Locate and verify the installed official reference')
     b=sub.add_parser('build'); b.add_argument('plan',type=Path); b.add_argument('output',type=Path)
+    b.add_argument('--script',type=Path,help='Frozen approved script JSON; required for V2')
     a=parser.parse_args()
     try:
         if a.command == 'install': install(a.zip); print('Installed pinned local official bundle')
         elif a.command == 'preflight': upstream(); print('Pinned official bundle verified')
-        else: print(json.dumps(build(load_json(a.plan),a.output),indent=2))
+        elif a.command == 'reference':
+            path=ENGINE/'reference/movematic.md'
+            require(path.is_file(), 'Official reference not installed. Use director.py install with the pinned official ZIP; see docs/MOVEMATIC_REFERENCE.md')
+            check_bytes(path.read_bytes(),'reference/movematic.md')
+            print(path)
+        else: print(json.dumps(build(load_json(a.plan),a.output,load_json(a.script) if a.script else None),indent=2))
     except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile,subprocess.TimeoutExpired) as e:
         parser.exit(1,f'Error: {e}\n')
 

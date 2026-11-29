@@ -1,8 +1,26 @@
 # Developer guide — engineering and reproducibility
 This is for development, audits, tests and experimental motion studies only. For daily content creation, use [GETTING_STARTED.md](GETTING_STARTED.md).
 
+## 0. Select Developer
+For a generic repository check with no concrete goal, the agent first offers the Production/Developer choice in AGENTS.md. Choose **2 — Developer** for engineering, audit, testing or benchmark work, or state the task directly. Developer is a workflow, not additional permissions. No commit, push, merge, destructive action or publishing merely because the role was selected. Explicit writing-only benchmarks follow their restricted protocol; no engine install is necessary.
+
+### Routing acceptance scenarios
+Use a fresh session for each row (except the continuation row). Verify the first response and actual tool/file-read trace, not just an assertion of compliance. These are manual client acceptance cases; unit tests and CI cannot establish that an LLM follows them.
+
+| User input | Expected action |
+| --- | --- |
+| Check this repo / cek repo ini | Offer Production or Developer; no audit, tests or setup yet |
+| 1 (after the offer) | Select Production; ask for a topic/task or give a short starting prompt |
+| 2 (after the offer) | Select Developer; read the developer guide and project memory, then ask for a task or suggest the verified next step |
+| Write an English hook and caption about rest | Production; Fast skill only, no engine, memory, or benchmark |
+| Improve this existing MVM | Production; edit skill and required format validation, no source change |
+| Fix the compiler and test it | Developer; relevant code/tests, no automatic Git publishing |
+| Run Fast benchmark case 4, generation only | Developer diagnostic; restricted Fast arm reads, no memory, baseline draft, or engine |
+| Continue in Production; now fix the source bug | Switch to Developer, state transition and use the development path |
+| Audit MoM first, then make a new video | Developer then Production; explicitly transition |
+
 ## 1. Setup and architecture
-Follow the user guide sections 1–3 and 5 for cloning, updating and pinned engine installation. Do not duplicate installation instructions here.
+Follow the user guide sections 1–3 and 5 (setup instructions only) for cloning, updating and pinned engine installation. Do not duplicate installation instructions here.
 Read AGENTS.md and PROJECT_MEMORY.md for constraints, evidence, limitations and the current next step.
 - director.py: general creative-plan compiler and bounded layout/reading-time QA.
 - timing.py: per-beat duration and runtime policy.
@@ -32,12 +50,12 @@ Choose fresh filenames; overwrite is rejected.
 ## 3. Continue development in a fresh AI session
 Only for engineering, not daily content:
 ```text
-Read AGENTS.md, PROJECT_MEMORY.md, README.md and the relevant source/test files.
+Act as Developer. Read AGENTS.md, docs/DEVELOPMENT.md, PROJECT_MEMORY.md, README.md and the relevant source/test files.
 Continue MoM from the latest verified state, not from scratch.
 Identify the implemented capabilities, native user feedback, experimental features and the next smallest useful task.
 Keep Fast Editorial Mode default. Preserve MoveMatic-only, local-first, no mandatory premium API or vision, readable typography, elegant minimalism, transformative typography and spatial choreography as the preferred artistic direction, and revenue-oriented complete content packaging.
 Implement and test one bounded improvement. Preserve approved work; don't repeat rejected designs or invent validation. Record verified results and limitations in PROJECT_MEMORY.md.
-Do not commit or push unless explicitly asked.
+Do not commit, push or merge unless authorized.
 ```
 Checkpoint at guide creation: semantic exchange study works in user's MoveMatic playback; next investigate native spatial choreography independently, then integrate proven techniques. Read the latest project memory rather than treating this checkpoint as perpetual.
 

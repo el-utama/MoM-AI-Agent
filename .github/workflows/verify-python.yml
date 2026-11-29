@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, feat/editorial-blind-benchmark]
+    branches: [main, local-ai/development]
 permissions:
   contents: read
 jobs:

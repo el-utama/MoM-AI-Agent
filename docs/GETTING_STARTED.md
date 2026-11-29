@@ -29,34 +29,7 @@ If OpenCode is installed, run `opencode` from the repository root and select you
 
 ### Hermes Agent — recommended setup
 
-Use the local terminal backend on the machine holding the repository. Start from its root; Hermes discovers project context from the working directory. Check that no local `.hermes.md`, `HERMES.md` or `AGENTS.override.md` overrides the project's instructions. Do not start MoM with rules ignored. Use the existing model/provider that you have configured; no specific premium model is required.
-
-For occasional use, start `hermes chat` in the repository and choose Production or Developer when the goal is ambiguous. For regular use, two separate Hermes profiles and two independent checkouts are recommended (create each only once):
-
-```sh
-hermes profile create mom-production
-hermes profile create mom-developer
-hermes profile list
-cd ~/Documents
-# Keep the existing MoM-AI-Agent clone for production.
-git clone https://github.com/el-utama/MoM-AI-Agent.git MoM-AI-Agent-dev
-```
-
-Configure the model for each profile if needed with `hermes -p mom-production model` and `hermes -p mom-developer model`. Do not clone an existing Hermes profile's learned memory just to create the two roles. Check the startup profile and working directory before proceeding. If using a remote backend or messaging gateway, set the correct workspace in that profile's `terminal.cwd` instead of assuming the local Mac path is available.
-
-Production terminal:
-```sh
-cd ~/Documents/MoM-AI-Agent
-git status --short
-git pull --ff-only
-hermes -p mom-production chat
-```
-
-First prompt: "Act as Production for MoM. Read AGENTS.md. Use the Fast Editorial skill for writing. Save new deliverables under .local/output/; do not change the repository or your persistent skills from routine jobs."
-
-For Developer setup and controlled use of production evidence, see [DEVELOPMENT.md](DEVELOPMENT.md#hermes-developer-workspace-and-production-evidence). Profiles separate Hermes state, not filesystem privileges. Do not run two concurrent agents using the same Hermes profile or working tree. Restart sessions after Git updates. Avoid stale imported copies of MoM skills: the current checkout is the canonical source.
-
-Hermes can learn across sessions. To review proposed memory and skill changes rather than allowing automatic writes, set `memory.write_approval: true` and `skills.write_approval: true` in each profile configuration where supported. These gates cover the corresponding Hermes tools, not arbitrary file writes; do not store unpublished scripts, analytics or credentials in persistent memory. For details see [Hermes context files](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files), [profiles](https://hermes-agent.nousresearch.com/docs/user-guide/profiles), and [configuration](https://hermes-agent.nousresearch.com/docs/user-guide/configuration). Commands follow the official documentation; actual Hermes client/model behavior has not been tested here.
+Follow the dedicated [Hermes operating handbook](HERMES.md) for installation, model configuration, two profiles and checkouts, actual workspace setup, role acceptance, daily operation, benchmarking and troubleshooting. For routine production the agent should not load the full Hermes handbook.
 
 ### Where production files go
 

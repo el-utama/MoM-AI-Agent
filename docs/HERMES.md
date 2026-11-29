@@ -207,7 +207,7 @@ Type one short concrete request (these are examples, not mandatory prompts):
 | Approved script | Create a native MVM from this approved script; no rewriting, no avatar. |
 | Existing edit | Improve the typography in .local/output/my-job/video.mvm; preserve the approved script. |
 
-External editorial handoff is the video default: copy [the template](../templates/EXTERNAL_EDITORIAL.md) into a capable AI and pass its approved JSON to Hermes. Fast Editorial is explicit local writing opt-in. For writing-only work, no engine installation, benchmark, regression suite or production research archive is needed. For video/edit, use [the one-time MoveMatic installation and production guide](GETTING_STARTED.md#5-one-time-video-setup) in this checkout. The tracked official bundle is included in current clones; run `python3 director.py preflight`. Do not bypass pin checks. Both clones verify their own tracked files.
+New video packages use `word_layers:true` (one native layer per word); preserve old approved packages as supplied. External editorial handoff is the video default: copy [the template](../templates/EXTERNAL_EDITORIAL.md) into a capable AI and pass its approved JSON to Hermes. Fast Editorial is explicit local writing opt-in. For writing-only work, no engine installation, benchmark, regression suite or production research archive is needed. For video/edit, use [the one-time MoveMatic installation and production guide](GETTING_STARTED.md#5-one-time-video-setup) in this checkout. The tracked official bundle is included in current clones; run `python3 director.py preflight`. Do not bypass pin checks. Both clones verify their own tracked files.
 
 Production deliverables use a fresh job directory:
 
@@ -234,6 +234,8 @@ git check-ignore -v .local/output/2026-11-29-busy/script.md
 Expected: no new tracked changes from a routine job; the ignore check names .local/. Git does not back up local outputs. If a file is already tracked, adding an ignore rule will not untrack it. Do not force-add ignored data, and do not indiscriminately clean ignored files.
 
 ## 7. Daily Developer workflow
+
+Before any experiment, read [the canonical register](EXPERIMENTS.md) and relevant prior records; assign an ID and document hypothesis, exact revisions, reproduction, evidence and all failures. Update the record before submission and preserve independent validation. Routine Production does not load experiment history.
 
 Use the dedicated developer clone and persistent branch. On first setup, from a clean checkout:
 

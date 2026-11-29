@@ -31,3 +31,6 @@ The previous visual-design export was rejected: larger-scale type and sustained 
 
 ## 7. Every word as a native object
 New packages use word_layers:true. Each word is independently editable, not a paragraph layer with a simulated word fade. Use sparse zero-based phrase-index overrides (words) for semantic weight, contrast, stagger, pop or mid-phrase pulse. Keep function words readable but subordinate; separate important words with intentional size/color, not indiscriminate motion. Reserve pop space, avoid tiny scattered words and broken sentence rhythm. One marker on a single token is usually enough. See examples/word_choreography_package.json for the same-copy native study. Mixed-size baseline is estimated; inspect the export. Do not claim artistic improvement from layer count alone.
+
+### Native review checkpoint
+The all-word study E-024 compiled correctly and was inspected in export, but reading order, optical spacing, semantic hierarchy and composition remain deficient. Do not use it as an accepted visual model. Developer experiments must follow docs/EXPERIMENTS.md; production agents should keep word independence, preserve sentence rhythm, and avoid assuming that more motion is better. No automatic reading-order correction is claimed by this documentation.

@@ -58,7 +58,7 @@ Include a strong hook, substantive storytelling, title, meaningful caption, and 
 Target 65–75 seconds for monetization-oriented work, with an opening that develops immediately.
 Writing only. No video generation, repository modifications, subagents, benchmark reports, or unnecessary file reads.
 ```
-Replace topic/language/duration as appropriate. Verify factual claims. Fast is default, not a speed or quality guarantee.
+Replace topic/language/duration as appropriate. Verify factual claims. Fast is the explicit local-writing opt-in, not a speed or quality guarantee.
 
 ## 5. One-time video setup
 
@@ -72,6 +72,8 @@ python3 director.py reference
 No separate ZIP download or install is required in current clones. Stop on a hash mismatch; never bypass pins. See [official reference](MOVEMATIC_REFERENCE.md) for details and legacy setup. Install MoveMatic itself for native playback/export.
 
 ## 6. Build the approved external package
+
+New external templates generate `word_layers:true`: every word is an independent native text object. Older approved packages without the field remain reproducible. Do not silently change an approved package. Numerical QA does not certify visual quality; the latest word study is a development candidate, not an accepted visual standard. Production need not read development experiment records.
 
 From the repository root:
 

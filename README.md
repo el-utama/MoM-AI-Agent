@@ -30,6 +30,10 @@ Local AI developer checkout: `local-ai/development`. Production checkout: review
 
 [Complete Hermes handbook](docs/HERMES.md): installation, providers, separate Production/Developer profiles and workspaces, short session commands, local outputs, research handoff, benchmark isolation, recovery and troubleshooting. No Hermes-specific runtime dependency is required by MoM. Optional [Hermes SOUL.md templates and Windows installer](docs/HERMES.md#41-install-the-role-specific-soulmd-optional-recommended-for-dedicated-profiles) provide role identities without duplicating repository policy.
 
+## Experiment accountability
+
+[Canonical experiment register](docs/EXPERIMENTS.md) · [Record template](templates/EXPERIMENT_RECORD.md). Every experiment, including failures and rejected native exports, must be documented before developer handoff. The current E-024 checkpoint verifies all-word architecture, not artistic acceptance. Developers review relevant prior evidence before trying a new approach; ordinary production stays lightweight.
+
 ## Independent word choreography
 
 Every new external template uses `word_layers:true`: one native editable text layer per word, sparse per-word role, color, highlight, motion and timing overrides, measured safe motion slots and strict copy read-back. Older packages remain reproducible. Run `python produce.py examples/word_choreography_package.json .local/output/word-study` for the same 68-second script as the previous export. Native visual acceptance is still required.
@@ -44,7 +48,7 @@ The previous native export was rejected for small typography and static composit
 
 ## Production-ready baseline
 
-Run `python produce.py examples/external_package.json .local/output/release-check` for a complete offline smoke job using the pinned engine. Open the resulting video.mvm in MoveMatic to confirm real playback, typography and visual quality before publishing. Optional verified artwork match cuts connect selected scenes; full shared-layer choreography remains outside the supported scope. Freeze this baseline for daily production; further visual features are optional enhancements, not prerequisites.
+Run `python produce.py examples/external_package.json .local/output/release-check` for a complete offline smoke job using the pinned engine. Open the resulting video.mvm in MoveMatic to confirm real playback, typography and visual quality before publishing. Optional verified artwork match cuts connect selected scenes; full shared-layer choreography remains outside the supported scope. This is a technical smoke baseline, not an artistically accepted template. See E-022–024 in the experiment register for later rejected visual candidates.
 
 ## Current scope
 Seven internal beats, preferably 65–75 planned seconds for monetization-oriented work (supported range 21–90; each beat 3–15 seconds or automatic content-aware timing), TikTok/crosspost 9:16, solid/gradient palettes, context-based measured font pairs, native marker/inline and glyph-gradient emphasis, editable semantic typography with hero/display/body hierarchy, focus/stack layouts, phrase-level cut/fade/word/rise/sweep/scale motion and focus-only per-phrase composition, optional narrative-linked native rectangle/ellipse artwork with bounded translation/scale/opacity, and approved-script read-back. Legacy V1 retains animated underlines and avatar support. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.

@@ -80,3 +80,6 @@ All 38 tests on PR #1 passed with the pinned MoveMatic archive. The user opened 
 - Let the director coordinate the relevant skills. Reuse the guidance already in `skills/`, `rules/`, and `knowledge/`. Each skill should have a clear responsibility and be possible to check and correct independently.
 
 This is a development direction for later work. No skill split or production changes are part of this entry.
+
+## Report unsupported production plan fields (2026-11-29)
+A confirmed build accepted plans containing `backgroundGradient` and `motion`, then produced the same scene data and passed official lint. The compiler now reports unrecognized fields in the plan, palette, beats, lines and text runs before writing the output. The regression test covers all five levels using the public build entry point. The four checked-in production plan fixtures conform to the allowed fields. Python regressions for this follow-up are pending a fresh run with the pinned MoveMatic archive.

@@ -3,6 +3,7 @@ name: mom-fast-editorial
 description: Default low-overhead writing and publishing workflow for one MoM video.
 ---
 # Fast editorial production
+This is a repository-based skill: read it directly, not from the client registry. For a fresh draft use the current brief only; do not inspect previous output or search client skills. Verify the sum of the actual beat durations before reporting total runtime.
 English unless requested otherwise. Revenue first; earn meaningful attention with original writing. No mandatory premium model, vision, reviewer agent or external API.
 
 ## One focused writing pass

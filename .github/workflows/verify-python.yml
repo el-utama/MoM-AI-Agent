@@ -16,14 +16,7 @@ jobs:
           git init --quiet
           git fetch --quiet --depth=1 "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
           git checkout --quiet --detach FETCH_HEAD
-      - name: Run offline regression tests
+      - name: Verify tracked official bundle
+        run: python3 director.py preflight
+      - name: Run regression tests with the tracked bundle
         run: python3 -m unittest discover -s tests -v
-      - name: Verify with the pinned MoveMatic bundle
-        run: |
-          archive="${RUNNER_TEMP}/movematic-skill.zip"
-          curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
-            --connect-timeout 10 --max-time 30 \
-            -o "$archive" https://bendansby.com/apps/movematic/movematic-skill.zip
-          python3 director.py install "$archive"
-          python3 director.py preflight
-          python3 -m unittest discover -s tests -v

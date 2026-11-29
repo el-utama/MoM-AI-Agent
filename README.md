@@ -1,4 +1,6 @@
-# MoM AI Agent
+# MoM AI Agent 
+
+[Official MoveMatic reference and pinned bundle](docs/MOVEMATIC_REFERENCE.md) — included in the repository; no separate ZIP installation in current clones.
 
 Unofficial local-first workflow: one creative prompt -> AI-authored plan -> editable MoveMatic project. The AI client is the creative director; Python handles measured layout and generation. No provider API or vision is required for a candidate.
 

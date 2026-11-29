@@ -58,15 +58,15 @@ Writing only. No video generation, repository modifications, subagents, benchmar
 Replace topic/language/duration as appropriate. Verify factual claims. Fast is default, not a speed or quality guarantee.
 
 ## 5. One-time video setup
-Download the official pinned skill archive (source in knowledge/SOURCES.md):
-https://bendansby.com/apps/movematic/movematic-skill.zip
 
-If saved in Downloads with this filename:
+The pinned official skill bundle is tracked under `references/movematic/`. After cloning or updating, run:
+
 ```sh
-python3 director.py install "$HOME/Downloads/movematic-skill.zip"
 python3 director.py preflight
+python3 director.py reference
 ```
-Use actual archive path. If installed already, only run preflight. If hashes mismatch, stop and investigate; upstream updates may require reviewing and updating pins. Never bypass the hashes or overwrite the local bundle. Install MoveMatic itself for native playback/export. For developer tests, see [the development guide](DEVELOPMENT.md). Do not run the regression suite for everyday writing.
+
+No separate ZIP download or install is required in current clones. Stop on a hash mismatch; never bypass pins. See [official reference](MOVEMATIC_REFERENCE.md) for details and legacy setup. Install MoveMatic itself for native playback/export.
 
 ## 6. Full content package
 Recommended production prompt:

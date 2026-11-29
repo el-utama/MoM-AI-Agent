@@ -206,7 +206,7 @@ Type one short concrete request (these are examples, not mandatory prompts):
 | Full video | Create a complete TikTok video about rest and productivity, 70 seconds, no avatar. |
 | Existing edit | Improve the typography in .local/output/my-job/video.mvm; preserve the approved script. |
 
-Fast Editorial is default. For writing-only work, no engine installation, benchmark, regression suite or production research archive is needed. For video/edit, use [the one-time MoveMatic installation and production guide](GETTING_STARTED.md#5-one-time-video-setup) in this checkout. Download the official pinned ZIP to a known local location, then run `python3 director.py install "$HOME/Downloads/movematic-skill.zip"` (only if not already installed) and `python3 director.py preflight`. Do not bypass archive pin checks. The Developer clone needs its own pinned local setup when running integration tests.
+Fast Editorial is default. For writing-only work, no engine installation, benchmark, regression suite or production research archive is needed. For video/edit, use [the one-time MoveMatic installation and production guide](GETTING_STARTED.md#5-one-time-video-setup) in this checkout. The tracked official bundle is included in current clones; run `python3 director.py preflight`. Do not bypass pin checks. Both clones verify their own tracked files.
 
 Production deliverables use a fresh job directory:
 
@@ -426,7 +426,7 @@ On this host git commit/push worked, but Hermes reported gh child-process access
 | Model keeps reading all files | Verify Fast-only task scope and unused tools/skills; inspect prompt overhead; start fresh |
 | Unexpected token usage | Check selected model, context and toolsets; use hermes prompt-size and hermes insights where supported; do not treat token count estimates as measured data |
 | Output visible in Git | Check path is under .local/, whether file was already tracked and git check-ignore; do not git add or clean blindly |
-| Python preflight fails | Verify Python, archive path, pinned digest and current clone; stop on hash mismatch |
+| Python preflight fails | Verify Python, tracked bundle, pinned digest and current clone; stop on hash mismatch |
 | Native playback differs | Open in MoveMatic; record exact symptom and project; lint is not visual validation |
 | Developer cannot push/merge | Verify GitHub authentication, permissions and PR/CI state; never bypass required checks |
 | Lost chat, interrupted process | Review existing local artifacts and Git state; start new session with saved continuation as needed |

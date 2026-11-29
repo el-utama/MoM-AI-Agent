@@ -230,6 +230,10 @@ def audit(doc, p, engine):
 
 
 def build(plan, output):
+    if 'avatar' in plan:
+        from avatar_video import build as build_avatar_video
+        return build_avatar_video(plan, output)
+
     require(not output.exists() and output.suffix == '.mvm', 'Use a new .mvm output path')
     engine = upstream()
     scenes = compile_plan(plan,engine)

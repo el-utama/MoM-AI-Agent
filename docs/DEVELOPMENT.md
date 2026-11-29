@@ -125,6 +125,6 @@ Ten reusable source-controlled rigs (avatar.py/cast.py; assets/avatars/catalog.j
 ```sh
 mkdir -p .local/output
 python3 cast.py .local/output/avatar_showcase.mvm
-python3 avatar_video.py examples/avatar_video.json .local/output/avatar_video.mvm
+python3 director.py build examples/avatar_video.json .local/output/avatar_video.mvm
 ``
 The adapter reserves a lower art region, moves text above it, rejects incompatible text geometry rather than shrinking silently, samples approximate affine avatar bounds and checks exact scene boundary state; official lint/read-back. Does not prove native appearance or arbitrary limb collisions. Ten-scene showcase and Mika seven-scene demo built locally. 36 local regression tests passed in reconstructed checkout with pinned bundle, including 6 new tests; source blobs matched local hashes. User has not confirmed native playback of cast/demo. No automatic image generation, mandatory avatar or source publication of private reference images. User guide describes optional usage; detailed test evidence stays here.

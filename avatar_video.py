@@ -9,7 +9,10 @@ import director as d
 
 
 def compose(plan, engine):
-    spec=plan['avatar'];name=spec['character'];cues=spec['cues']
+    spec = plan['avatar']
+    d.require(isinstance(spec, dict), 'Avatar must be an object with character and cues')
+    name = spec['character']
+    cues = spec['cues']
     d.require(name in ['orbit',*c.CAST] and len(cues)==7,'Choose a character and seven cue tracks')
     scenes=d.compile_plan(plan,engine);p=d.profile(plan)
     l,t,r,b=p['margins_px'];w,h=p['width'],p['height'];art_top=h-b-390

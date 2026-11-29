@@ -2,9 +2,25 @@ import copy
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 import director as d
 
 class DesignTests(unittest.TestCase):
+    def test_build_routes_avatar_plan(self):
+        plan = d.load_json(d.ROOT / 'examples/avatar_video.json')
+        output = Path('avatar.mvm')
+        with patch('avatar_video.build', return_value={'character': 'mika'}) as build_avatar:
+            self.assertEqual(d.build(plan, output), {'character': 'mika'})
+        build_avatar.assert_called_once_with(plan, output)
+
+    def test_build_rejects_null_avatar(self):
+        plan = {'avatar': None}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(d, 'upstream'):
+            output = Path(tmp) / 'invalid.mvm'
+            with self.assertRaisesRegex(ValueError, 'Avatar must be an object'):
+                d.build(plan, output)
+            self.assertFalse(output.exists())
+
     def test_contrast(self):
         self.assertAlmostEqual(d.contrast(d.color('#000000'), d.color('#FFFFFF')), 21)
     def test_profiles(self):

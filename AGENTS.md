@@ -2,6 +2,9 @@
 
 Scope: MoveMatic only. Local-first. Target one prompt -> one editable, expressive portrait video, exported by MoveMatic. Seven internal beats are MVP defaults, not visible slides. No hosting, alternate renderers, mandatory API, or vision requirement.
 
+## Language policy
+English is the default for agent communication, generated narrative/on-screen copy, creative plans, documentation and QA reports. Honor an explicitly requested output language; preserve user-supplied quotations and copy rather than silently translating them. The agent is responsible for creative review; the user need not be an art director. Follow the typography and visual QA rules before delivery.
+
 ## Single entry point
 - Read PROJECT_MEMORY.md for evidence and current next step, not alternate instructions.
 - For creation, follow skills/mom-director/SKILL.md. For editing existing files, follow skills/movematic-edit/SKILL.md.

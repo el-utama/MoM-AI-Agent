@@ -23,3 +23,6 @@ Revenue first, meaningful viewer engagement as a means, popularity secondary. St
 
 ## Model-independent editorial workflow
 Fast is the everyday default: read skills/mom-fast-editorial/SKILL.md, one integrated draft/critique, at most one targeted revision, no reviewer subagents, repo scans, test-suite runs, or benchmark reporting for routine writing. Standard and intensive remain opt-in detailed modes; benchmarks preserve their own protocol. No mandatory premium model, external API or vision. Cross-model benchmark lives in benchmarks/editorial/README.md; do not claim model compatibility or audience results without evidence.
+
+## Documentation separation
+Keep docs/GETTING_STARTED.md for current user-facing setup and production prompts only. Keep docs/DEVELOPMENT.md for engineering, historical test prompts, experimental commands and handoff; PROJECT_MEMORY.md records chronological evidence and decisions. README.md links to both paths. Routine content sessions should not read the developer guide, benchmark protocol or project history unless a specific unresolved issue requires it. Update the relevant documentation when its workflow changes.

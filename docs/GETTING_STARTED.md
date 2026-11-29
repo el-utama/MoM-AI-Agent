@@ -1,5 +1,5 @@
-# Getting started and prompt cookbook
-Human-facing operating guide; do not load this entire file into every production session. English is the project and generated-content default; explicitly request another language as needed.
+# User guide — getting started and production
+For content creators, not developers. Read only the section needed for your task. English is the project and generated-content default; explicitly request another language as needed.
 
 ## 1. First download (clone once)
 On a Mac with Git, Python 3.10+ and your chosen AI client installed:
@@ -44,7 +44,7 @@ If saved in Downloads with this filename:
 python3 director.py install "$HOME/Downloads/movematic-skill.zip"
 python3 director.py preflight
 ```
-Use actual archive path. If installed already, only run preflight. If hashes mismatch, stop and investigate; upstream updates may require reviewing and updating pins. Never bypass the hashes or overwrite the local bundle. Install MoveMatic itself for native playback/export. Optional initial/development tests: `python3 -m unittest discover -s tests`. Report skipped integration tests when bundle absent; do not run the suite for everyday writing.
+Use actual archive path. If installed already, only run preflight. If hashes mismatch, stop and investigate; upstream updates may require reviewing and updating pins. Never bypass the hashes or overwrite the local bundle. Install MoveMatic itself for native playback/export. For developer tests, see [the development guide](DEVELOPMENT.md). Do not run the regression suite for everyday writing.
 
 ## 6. Full content package
 Recommended production prompt:
@@ -56,82 +56,18 @@ Deliver an editable .mvm, final script, publishing.md (title, meaningful caption
 Save to a fresh folder under .local/output/. Do not modify source code, publish anything, fabricate facts or guarantee monetization.
 Run required native-format validation and distinguish unverified playback and artistic limitations.
 ```
-Current general compiler: measured typography, solid colors, semantic emphasis, fade/word reveals, optional underline. Isolated semantic exchange is not integrated; native spatial choreography is pending. Do not invent unsupported plan fields or claim a polished arbitrary video engine. Open .mvm in MoveMatic, verify playback then export MP4. Native playback and aesthetics are not established by lint.
-Deterministic smoke test:
-```sh
-mkdir -p .local/output
-python3 director.py build examples/editorial_long.json .local/output/editorial_long.mvm
-```
-Choose fresh filenames; overwrite is rejected.
+Current general compiler: measured typography, solid colors, semantic emphasis, fade/word reveals, optional underline. Advanced choreography is still experimental and is not part of the general production compiler. Do not invent unsupported plan fields or claim a polished arbitrary video engine. Open .mvm in MoveMatic, verify playback then export MP4. Native playback and aesthetics are not established by lint.
+Choose a new output folder for each project. For everyday work, use the production prompts above; never ask the AI to change engine code or run benchmark diagnostics unless you intend to develop MoM.
 
-## 7. Continue development in a fresh AI session
-Only for engineering, not daily content:
+## 7. Edit an existing video
 ```text
-Read AGENTS.md, PROJECT_MEMORY.md, README.md and the relevant source/test files.
-Continue MoM from the latest verified state, not from scratch.
-Identify the implemented capabilities, native user feedback, experimental features and the next smallest useful task.
-Keep Fast Editorial Mode default. Preserve MoveMatic-only, local-first, no mandatory premium API or vision, readable typography, elegant minimalism, transformative typography and spatial choreography as the preferred artistic direction, and revenue-oriented complete content packaging.
-Implement and test one bounded improvement. Preserve approved work; don't repeat rejected designs or invent validation. Record verified results and limitations in PROJECT_MEMORY.md.
-Do not commit or push unless explicitly asked.
-```
-Checkpoint at guide creation: semantic exchange study works in user's MoveMatic playback; next investigate native spatial choreography independently, then integrate proven techniques. Read the latest project memory rather than treating this checkpoint as perpetual.
-
-## 8. Reproduce the semantic exchange study
-After native setup:
-```sh
-mkdir -p .local/output
-python3 choreography.py examples/semantic_exchange.json .local/output/semantic_exchange.mvm
-```
-12-second isolated typography study. User reports it works in MoveMatic. No claim of detailed easing/aesthetic acceptance or general full-length integration.
-
-## 9. Historical test prompts
-These are verbatim prompts previously provided in conversation, not a verified record of every character the user actually submitted.
-
-### Enhanced standard (initial long version)
-```text
-Read AGENTS.md and benchmarks/editorial/README.md.
-
-Run the enhanced editorial benchmark for case 1 using the standard workflow.
-
-Produce the strongest possible hook, narrative, title, and meaningful caption. Critique and revise your writing before delivery.
-
-Save the benchmark JSON locally and validate it using editorial_check.py.
-
-Do not generate a video yet. Do not modify repository source files. Do not invent research, performance metrics, or audience reactions.
+Follow AGENTS.md and skills/movematic-edit/SKILL.md.
+Edit [PATH TO MVM] to [REQUESTED CHANGE].
+Preserve approved writing, timing, and unrelated layers. Write a new .mvm, never overwrite the source. Run required validation and report what still needs native preview.
 ```
 
-### Enhanced standard (after first clone guidance)
-```text
-Read AGENTS.md and benchmarks/editorial/README.md.
-
-Run the enhanced editorial benchmark for case 1 using the standard workflow.
-
-Focus on hook quality, narrative depth, originality, and meaningful captions.
-
-Validate the result using editorial_check.py. Do not generate a video or modify repository source files yet.
-```
-Reported MiniMax-M3.1-Flash result: 190 words, 72.5s, structural pass, reviewer noted depth/progression/caption overlap. User reported >10 minutes; previous session audit reported 13m28s overall (not reverified here). No baseline.
-
-### Fast retest after commit 81a2069
-```text
-Follow skills/mom-fast-editorial/SKILL.md.
-
-Create an English editorial script about why hard work doesn't guarantee wealth.
-
-Include a powerful hook, substantive storytelling, a title, meaningful caption, and optional pinned comment.
-
-Target 65–75 seconds.
-
-Writing only. No video generation, repository modifications, subagents, benchmark reports, or unnecessary file reads.
-```
-Same model, user-reported 20 seconds; more cohesive multiplier metaphor and complementary caption. Output was prose rather than validated benchmark JSON. This is an encouraging practical result, not a controlled speed or model comparison; duration/layout still required production validation. Do not infer audience retention or revenue. Full benchmark protocol: benchmarks/editorial/README.md.
-
-## 10. Documentation map and maintenance
-- AGENTS.md: mandatory operating rules and constraints.
-- PROJECT_MEMORY.md: chronological decisions, verified results, limitations and next development priority (load for development only).
-- skills/mom-fast-editorial/SKILL.md: default writing and publishing workflow.
-- skills/mom-director/SKILL.md: video production workflow.
-- benchmarks/editorial/README.md: opt-in controlled writing evaluation.
-- This guide: first clone, update, setup and reusable/historical prompts.
-
-Record new reproducible commands, important prompts, evidence and user feedback when they change the workflow. Label historical versus current instructions, reported versus verified results, and experiments versus implemented capabilities. Keep routine prompts compact. Do not commit private logs, scripts, analytics, generated MVMs or upstream archives. This guide is a curated operational record, not a full transcript.
+## 8. Where to go next
+- For writing only, use section 4.
+- For a new complete video package, use sections 5–6.
+- For editing, use section 7.
+- For engineering, historical tests, benchmark prompts and continuing development, switch to [DEVELOPMENT.md](DEVELOPMENT.md). Do not load that guide or PROJECT_MEMORY.md into routine content sessions.

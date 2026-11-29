@@ -1,0 +1,102 @@
+# Developer guide — engineering and reproducibility
+This is for development, audits, tests and experimental motion studies only. For daily content creation, use [GETTING_STARTED.md](GETTING_STARTED.md).
+
+## 1. Setup and architecture
+Follow the user guide sections 1–3 and 5 for cloning, updating and pinned engine installation. Do not duplicate installation instructions here.
+Read AGENTS.md and PROJECT_MEMORY.md for constraints, evidence, limitations and the current next step.
+- director.py: general creative-plan compiler and bounded layout/reading-time QA.
+- timing.py: per-beat duration and runtime policy.
+- editorial_check.py: benchmark-only structural checks.
+- choreography.py: standalone native semantic exchange experiment, not integrated into director.py.
+- [CREATIVE_PLAN.md](CREATIVE_PLAN.md): supported plan contract.
+- [MVM_FORMAT.md](MVM_FORMAT.md) and ../knowledge/OFFICIAL_ENGINE.md: format and engine provenance.
+- ../tests/: regression suite.
+- ../benchmarks/editorial/README.md: detailed A/B protocol.
+Use the official pinned reference and schema as the format authority. Preserve native editability. No alternate renderer, hosting, mandatory paid API, or vision requirement.
+
+## 2. Tests and validation
+Run after code changes:
+```sh
+python3 director.py preflight
+python3 -m unittest discover -s tests
+```
+Install the pinned archive before integration tests; report skips and failures. Separate technical validation from native playback and artistic judgment. Never claim tests ran unless they did.
+Deterministic smoke test:
+```sh
+mkdir -p .local/output
+python3 director.py build examples/editorial_long.json .local/output/editorial_long.mvm
+```
+Choose fresh filenames; overwrite is rejected.
+
+## 3. Continue development in a fresh AI session
+Only for engineering, not daily content:
+```text
+Read AGENTS.md, PROJECT_MEMORY.md, README.md and the relevant source/test files.
+Continue MoM from the latest verified state, not from scratch.
+Identify the implemented capabilities, native user feedback, experimental features and the next smallest useful task.
+Keep Fast Editorial Mode default. Preserve MoveMatic-only, local-first, no mandatory premium API or vision, readable typography, elegant minimalism, transformative typography and spatial choreography as the preferred artistic direction, and revenue-oriented complete content packaging.
+Implement and test one bounded improvement. Preserve approved work; don't repeat rejected designs or invent validation. Record verified results and limitations in PROJECT_MEMORY.md.
+Do not commit or push unless explicitly asked.
+```
+Checkpoint at guide creation: semantic exchange study works in user's MoveMatic playback; next investigate native spatial choreography independently, then integrate proven techniques. Read the latest project memory rather than treating this checkpoint as perpetual.
+
+## 4. Reproduce the semantic exchange study
+After native setup:
+```sh
+mkdir -p .local/output
+python3 choreography.py examples/semantic_exchange.json .local/output/semantic_exchange.mvm
+```
+12-second isolated typography study. User reports it works in MoveMatic. No claim of detailed easing/aesthetic acceptance or general full-length integration.
+
+## 5. Historical test prompts
+These are verbatim prompts previously provided in conversation, not a verified record of every character the user actually submitted.
+
+### Enhanced standard (initial long version)
+```text
+Read AGENTS.md and benchmarks/editorial/README.md.
+
+Run the enhanced editorial benchmark for case 1 using the standard workflow.
+
+Produce the strongest possible hook, narrative, title, and meaningful caption. Critique and revise your writing before delivery.
+
+Save the benchmark JSON locally and validate it using editorial_check.py.
+
+Do not generate a video yet. Do not modify repository source files. Do not invent research, performance metrics, or audience reactions.
+```
+
+### Enhanced standard (after first clone guidance)
+```text
+Read AGENTS.md and benchmarks/editorial/README.md.
+
+Run the enhanced editorial benchmark for case 1 using the standard workflow.
+
+Focus on hook quality, narrative depth, originality, and meaningful captions.
+
+Validate the result using editorial_check.py. Do not generate a video or modify repository source files yet.
+```
+Reported MiniMax-M3.1-Flash result: 190 words, 72.5s, structural pass, reviewer noted depth/progression/caption overlap. User reported >10 minutes; previous session audit reported 13m28s overall (not reverified here). No baseline.
+
+### Fast retest after commit 81a2069
+```text
+Follow skills/mom-fast-editorial/SKILL.md.
+
+Create an English editorial script about why hard work doesn't guarantee wealth.
+
+Include a powerful hook, substantive storytelling, a title, meaningful caption, and optional pinned comment.
+
+Target 65–75 seconds.
+
+Writing only. No video generation, repository modifications, subagents, benchmark reports, or unnecessary file reads.
+```
+Same model, user-reported 20 seconds; more cohesive multiplier metaphor and complementary caption. Output was prose rather than validated benchmark JSON. This is an encouraging practical result, not a controlled speed or model comparison; duration/layout still required production validation. Do not infer audience retention or revenue. Full benchmark protocol: benchmarks/editorial/README.md.
+
+## 6. Documentation map and maintenance
+- AGENTS.md: mandatory operating rules and constraints.
+- PROJECT_MEMORY.md: chronological decisions, verified results, limitations and next development priority (load for development only).
+- skills/mom-fast-editorial/SKILL.md: default writing and publishing workflow.
+- skills/mom-director/SKILL.md: video production workflow.
+- benchmarks/editorial/README.md: opt-in controlled writing evaluation.
+- [GETTING_STARTED.md](GETTING_STARTED.md): usage, first clone, updates, installation and current production prompts.
+- This guide: development handoff, smoke tests, experiments, historical prompts and benchmark evidence.
+
+Record new reproducible commands, important development/test prompts, evidence and user feedback here or in PROJECT_MEMORY.md when they change the workflow. Update GETTING_STARTED.md only when user-facing setup or production changes. Never mix historical tests or development handoff prompts into the user guide. Label historical versus current instructions, reported versus verified results, and experiments versus implemented capabilities. Keep routine prompts compact. Do not commit private logs, scripts, analytics, generated MVMs or upstream archives. This guide is a curated operational record, not a full transcript.

@@ -1,8 +1,8 @@
 # Visual acceptance rules
 Project defaults, not MoveMatic specifications:
-- Vertical 1080x1920, seven scenes, target 30–45 seconds unless user specifies otherwise.
+- Vertical 1080x1920 and seven internal beats are MVP defaults. Runtime follows the writing, reading budget and target platform; 30–45 seconds is a current compiler limitation, not a universal creative target. Durations may vary by beat.
 - Preserve approved design; avoid center-origin assumptions or blind layout duplication.
-- Check text wrapping, clipping, contrast, font availability, alignment, safe margins against actual TikTok UI, reading time and consistency.
+- Check text wrapping, clipping, effective contrast (including moving/gradient backgrounds), font availability, alignment, safe margins against actual TikTok UI, reading time and consistency. Review any shadow, blur or scrim for a concrete purpose; do not count an unmeasured effect as a contrast pass. See knowledge/design/social-typography.md.
 - Preview each scene at entry, midpoint and exit; review transitions and full runtime.
 - Do not equate valid JSON or Finder thumbnail with correct native playback.
 - Report unverified aspects explicitly; do not declare a video ready until native preview passes.

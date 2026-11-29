@@ -62,7 +62,7 @@ git -C "$HOME/Documents/MoM-AI-Agent-dev" remote -v
 git -C "$HOME/Documents/MoM-AI-Agent-dev" status --short --branch
 ```
 
-Expected: origin is the MoM repository and there are no unexpected tracked/untracked files. Production should use reviewed main. Developer uses main as its base and feature branches for changes. If an existing clone has edits or a feature branch, do not reset or blindly pull; resolve the state deliberately before proceeding. See [general setup](GETTING_STARTED.md).
+Expected: origin is the MoM repository and there are no unexpected tracked/untracked files. Production should use reviewed main. Developer uses the persistent remote local-ai/development submission branch. If an existing clone has edits or a feature branch, do not reset or blindly pull; resolve the state deliberately before proceeding. See [general setup](GETTING_STARTED.md).
 
 ## 4. Configure Hermes profiles once
 
@@ -207,16 +207,41 @@ Expected: no new tracked changes from a routine job; the ignore check names .loc
 
 ## 7. Daily Developer workflow
 
+Use the dedicated developer clone and persistent branch. On first setup, from a clean checkout:
+
 ```sh
 cd "$HOME/Documents/MoM-AI-Agent-dev"
 git status --short --branch
 git fetch origin
+# First use only, if the local branch does not exist:
+git switch --track origin/local-ai/development
+# On later sessions: git switch local-ai/development
+git pull --ff-only origin local-ai/development
+```
+
+If a branch already exists locally, switch to it rather than creating it again. If the remote branch is missing, stop and contact the maintainer; do not create a replacement from stale history. If changes or divergence exist, preserve them. Before a new submission (not during active review), sync accepted main into the lane with `git merge origin/main` if necessary; stop on conflicts and resolve deliberately. Never force-push.
+
+```sh
 hermes -p mom-developer chat
 ```
 
-Type **Resume development** (or **Lanjutkan pengembangan**). The full handoff lives in [DEVELOPMENT.md section 3](DEVELOPMENT.md#3-continue-development-in-a-fresh-ai-session); no long prompt or previous session required. This explicitly authorizes the bounded release workflow, unlike selecting role 2 alone.
+Type **Resume development** (or **Lanjutkan pengembangan**). The saved handoff lives in [DEVELOPMENT.md section 3](DEVELOPMENT.md#3-continue-development-in-a-fresh-ai-session). In the local AI lane this authorizes implementation, testing and submission, not release. Hermes reads the current checkpoint, implements one bounded improvement, tests, updates documentation, commits and pushes to local-ai/development, creates or updates a PR to main, and stops. It must not merge, auto-merge, push to main, or delete the submission branch.
 
-The agent checks the current branch, main and open PRs, reads PROJECT_MEMORY.md, chooses an evidence-backed bounded task, works on a feature branch, tests, updates documentation, commits, opens a PR, verifies CI for the exact head and merges only when verified. It must stop/report blockers instead of bypassing protection. A specific request such as "Audit the caption skill, don't change anything" has a narrower scope and is not a release authorization.
+The actual local AI submission commands, after verifying the current branch and reviewing intended changes, are:
+
+```sh
+git branch --show-current
+git status --short
+git diff
+# Stage only named files that belong to the change, not all local files.
+git diff --cached
+# After committing the reviewed changes:
+git push origin local-ai/development
+# If no open PR already exists (GitHub CLI):
+gh pr create --base main --head local-ai/development
+```
+
+Use GitHub CLI or another authorized connector for PR creation. If a PR already exists, update its description and report its link/head instead of duplicating it. Give the PR link and exact head SHA to the user. In an independent ChatGPT session connected to the repo, say **Validate local AI** (or **Validasi AI lokal**). The validator follows [the independent review checklist](DEVELOPMENT.md#local-ai-submission-and-independent-validation), reviews the diff/evidence/CI, returns defects or merges the verified PR with a merge commit. A green CI run is not itself editorial approval. Do not submit new unrelated changes while review is in progress.
 
 For developer Git access, check from the same shell/agent backend:
 
@@ -225,11 +250,10 @@ git remote -v
 git ls-remote origin HEAD
 git config user.name
 git config user.email
-# Optional if you use GitHub CLI:
 gh auth status
 ```
 
-Read access is not proof of push permission. Set the desired Git identity and authenticate Git/PR tooling using normal GitHub mechanisms if required; never send tokens in chat. If gh is not installed, use an available authorized GitHub connector or install it through its official instructions. Do not try a write as a credential test without permission. CI and PR actions require real GitHub access. Production should never receive unmerged developer work: once a release is verified, start fresh Production session after updating its clean main.
+The last command is optional and requires GitHub CLI. Read access is not proof of push permission. Set the desired Git identity and authenticate using normal GitHub mechanisms; never send tokens in chat. Shared OS credentials and local profiles do not enforce branch restrictions. Ask the maintainer about branch protection or a separate restricted account if actual access isolation is needed. Production updates reviewed main only after validation; the developer lane syncs main on the next clean cycle.
 
 ## 8. Production evidence and research
 
@@ -325,7 +349,7 @@ Accept the installation only after actually checking:
 - Correct named profile and tool workspace in each role; no conflicting instruction override.
 - Generic repo check offers both roles; direct writing task enters Production without a redundant question.
 - Production writing creates only requested deliverables under .local/output and leaves Git status unchanged; no developer history, engine installation or tests loaded for writing.
-- Developer can read the current checkpoint and identify the real next priority; role selection alone does not release. Resume development uses feature branch, tests and verified PR operations when authorized.
+- Developer can read the current checkpoint and identify the real next priority; role selection alone does not release. Resume development uses local-ai/development, tests and a PR submission; independent validator alone approves/merges.
 - Full video (when needed) opens and plays in MoveMatic before export. Existing artifacts remain intact.
 - Both roles can restart in fresh sessions. A selected research handoff stays local and no private data appears in staged changes.
 

@@ -6,7 +6,7 @@ Scope: MoveMatic only. Local-first. Target one prompt -> one editable, expressiv
 English is the default for agent communication, generated narrative/on-screen copy, creative plans, documentation and QA reports. Honor an explicitly requested output language; preserve user-supplied quotations and copy rather than silently translating them. The agent is responsible for creative review; the user need not be an art director. Follow the typography and visual QA rules before delivery.
 
 ## Writing first
-Editorial quality is the highest creative priority. For new content, complete skills/mom-editorial-writing/SKILL.md before selecting fonts, layout, artwork or motion. A technically valid project cannot compensate for weak writing. The agent owns editorial decisions and critique; the user need not provide hooks or review artistry.
+Editorial quality is the highest creative priority. For new content, complete skills/mom-editorial-writing/SKILL.md before selecting fonts, layout, artwork or motion. A technically valid project cannot compensate for weak writing. The agent owns editorial decisions and critique; the user need not provide hooks or review artistry. Writing determines timing; timing determines motion. Allocate each beat independently according to readable content and narrative rhythm; equal durations are not a requirement. Treat user suggestions (e.g. shadows) as design hypotheses unless explicitly required; respectfully explain and choose a better-supported alternative when warranted. Separate evidence, creative judgment and preference.
 
 ## Single entry point
 - Read PROJECT_MEMORY.md for evidence and current next step, not alternate instructions.

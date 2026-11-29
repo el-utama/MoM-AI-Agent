@@ -36,7 +36,7 @@ Local AI developer checkout: `local-ai/development`. Production checkout: review
 
 ## Final typography excerpt (E-026)
 
-Run `python typography_study.py .local/output/typography-final` for a 14-second native excerpt using the actual production compiler. New packages use `word_layers:true` and `word_layout:"editorial"` (ordered reveals, compact spacing, line alignment and animated underline). Legacy packages remain reproducible. Native visual acceptance pending; see [experiment register](docs/EXPERIMENTS.md).
+Run `python typography_study.py .local/output/typography-final` for a 14-second native excerpt using the actual production compiler. New packages use `word_layers:true` and `word_layout:"editorial"` (ordered reveals, compact spacing, line alignment and animated underline). Legacy packages remain reproducible. Native excerpt playback verified from the user's export; remaining composition limitations are documented in [E-026](docs/EXPERIMENTS.md#e-026--targeted-typography-closeout). Technical engine baseline frozen; this excerpt is not an artistically accepted reference.
 
 ## Independent word choreography
 

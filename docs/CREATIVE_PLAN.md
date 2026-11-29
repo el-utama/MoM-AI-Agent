@@ -1,6 +1,6 @@
 # Creative plan — V2 default for text-led production
 
-Use `python3 director.py preflight` once per video job. Normal production writes the approved copy to a separate new JSON file first, then a compact art-direction plan. The compiler handles measured wrapping, phrase scheduling, and read-back verification against the frozen copy. Do not manually calculate pixels, line sizes or reveal seconds.
+For the default external workflow use [the copy-paste template](../templates/EXTERNAL_EDITORIAL.md) and `python3 produce.py PACKAGE NEW_JOB_DIR`. The compiler verifies the engine itself, so do not run separate preflight for this command. For manual V2 plans use `python3 director.py preflight` once if setup is uncertain. Normal production writes the approved copy to a separate new JSON file first, then a compact art-direction plan. The compiler handles measured wrapping, phrase scheduling, and read-back verification against the frozen copy. Do not manually calculate pixels, line sizes or reveal seconds.
 
 ```sh
 python3 director.py build plan.json video.mvm --script approved.json
@@ -16,13 +16,25 @@ V2 plan:
 - **focus** (default) replaces each phrase with a readable window. Choose cut, fade, word (native staggered word fade, .65s total, staggered rows in reading order), or rise (24px upward movement with fade, .45s). Rise is focus-only to avoid overlapping retained text. This allows reuse of the same visual region at different times. **stack** progressively accumulates phrases; cut, whole-phrase fade (.35s), or word. The opening phrase remains static and readable at entry in every mode. Use intentional variety across the story, not a compulsory alternation.
 - Auto timing budgets 2.5 words/sec plus entrance fades, quarter-second rounding, minimum 3s. Explicit durations distribute reading time across phrases, cap at 3 words/sec after fades. First phrase visible at entry; later phrases arrive after the preceding phrase has a reading window. Each phrase is read once, not all words again after last reveal. Total 21–90s including nonoverlapping transitions; 65–75s preferred when justified. If it cannot fit, extend within supported limits or request an approved split; never silently condense.
 - The actual official CLI read-back is checked for measured bounds, simultaneous collisions, contrast, authored scene fields, opaque visible text/group state, expected font/text, phrase visibility and reading windows, and exact approved copy. The report includes last reveal, animated text layer count and per-phrase reading windows. Rise uses native y keyframes, verifies both endpoints and monotonic easing; no native render is implied. No native render is implied.
-- Current V2 supports text-only focus/stack, semantic lines, hero scale, cuts, fades, word-stagger and bounded rise; not arbitrary artwork, arbitrary motion paths, images, gradients, avatar tracks or arbitrary geometry. Avatar and existing explicit line/reveal plans continue on V1 below. Do not invent raw format fields. See [official reference lookup](MOVEMATIC_REFERENCE.md).
+- Current V2 supports focus/stack with optional bounded native geometric art, semantic lines, hero scale, cuts, fades, word-stagger and bounded rise; not arbitrary artwork, arbitrary motion paths, images, gradients, avatar tracks or arbitrary geometry. Avatar and existing explicit line/reveal plans continue on V1 below. Do not invent raw format fields. See [official reference lookup](MOVEMATIC_REFERENCE.md).
 
 Working synthetic example: [plan](../examples/production_v2.json), [frozen script](../examples/production_v2_script.json). Use the schema, not its topic or artistic direction as a template.
 
 ```sh
 python3 director.py build examples/production_v2.json .local/output/new-video.mvm --script examples/production_v2_script.json
 ```
+
+### Native graphic art (optional per beat)
+
+`art` reserves a separate 320px top or bottom region plus 48px gap. The compiler automatically adjusts the narrative region; focus layout is recommended for denser copy. The artwork is editable, not rasterized. Example shape:
+
+```json
+{"placement":"bottom","shapes":[{"kind":"rectangle","size":[0.2,0.32],"color":"accent","opacity":1,"radius":0.1,"poses":[{"at":0,"x":0.15,"y":0.35},{"at":1,"x":0.58,"y":0.35}]}]}
+```
+
+- 1–6 rectangles/ellipses; normalized size and top-left positions, each dimension .04–1, x+width and y+height <=1.
+- Color text/accent; opacity .15–1; optional rectangle radius 0–.5 of shorter dimension. Poses start at phrase 0 and strictly increase, using valid zero-based phrase indices. Constant size, native x/y keyframes with monotonic easing at phrase changes (up to .45s). Shapes may deliberately overlap each other; they cannot overlap narrative. Safe swept bounds and authored read-back are checked. No automatic visual interpretation of shape meaning, custom path, gradient, scale animation or cross-scene sharing.
+- Choose a meaningful evolving relationship rather than fill blank space with decoration. Omit art when typography alone is stronger. Numerical QA does not establish native artwork aesthetics.
 
 ## V1 compatibility (explicit lines and reveal times)
 The agent writes JSON; director.py compiles it using the pinned official engine. See examples/relationship.json for a working plan. This is a documented contract, not a separately enforced JSON Schema.

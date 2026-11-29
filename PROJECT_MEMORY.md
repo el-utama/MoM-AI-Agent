@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## External editorial / local production split (2026-11-29)
+User requested pausing local creative-intelligence work and avoiding expensive drafting loops. Default video route is now a user-approved package from ChatGPT/Gemini/other capable AI using templates/EXTERNAL_EDITORIAL.md; local agent reads repository skill directly and invokes produce.py, or user runs it without an agent. Package is preserved, approved copy frozen and verified; plain-text visual planning and explicit local writing remain supported. Added bounded native graphic shapes with phrase-linked translation in separate art region to address text-card appearance. No claim of aesthetic improvement or token savings without native trials. Arbitrary artwork and continuous cross-scene choreography still pending; no user assets committed.
+
 ## Production audit follow-up (2026-11-29)
 Source audit found common focus font shrink, simultaneous word animation on all rows, missing visibility/scene-property verification, avatar read-back copy gap, and stale editing/reference instructions. Fixed independent focus fitting, per-phrase motion and ordered row entrances, authored field and visibility checks, avatar copy read-back, early approved-copy validation and outdated current guides. Native render, font availability, agent instruction compliance and actual usage remain unverified. The older sections below are chronological history, not current priorities. Arbitrary artwork and cross-scene choreography remain experimental.
 

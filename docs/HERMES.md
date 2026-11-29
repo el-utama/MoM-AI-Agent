@@ -201,12 +201,13 @@ Type one short concrete request (these are examples, not mandatory prompts):
 
 | Task | Example request |
 | --- | --- |
-| Writing only | Write a 70-second English script and caption about why being busy is not progress. |
+| Default production | Build my approved external package at [path] using produce.py. |
+| Explicit local writing | Write a 70-second English script and caption about why being busy is not progress. |
 | Hook alternatives | Give me three original hooks for a video about repairability. Choose the strongest. |
-| Full video | Create a complete TikTok video about rest and productivity, 70 seconds, no avatar. |
+| Approved script | Create a native MVM from this approved script; no rewriting, no avatar. |
 | Existing edit | Improve the typography in .local/output/my-job/video.mvm; preserve the approved script. |
 
-Fast Editorial is default. For writing-only work, no engine installation, benchmark, regression suite or production research archive is needed. For video/edit, use [the one-time MoveMatic installation and production guide](GETTING_STARTED.md#5-one-time-video-setup) in this checkout. The tracked official bundle is included in current clones; run `python3 director.py preflight`. Do not bypass pin checks. Both clones verify their own tracked files.
+External editorial handoff is the video default: copy [the template](../templates/EXTERNAL_EDITORIAL.md) into a capable AI and pass its approved JSON to Hermes. Fast Editorial is explicit local writing opt-in. For writing-only work, no engine installation, benchmark, regression suite or production research archive is needed. For video/edit, use [the one-time MoveMatic installation and production guide](GETTING_STARTED.md#5-one-time-video-setup) in this checkout. The tracked official bundle is included in current clones; run `python3 director.py preflight`. Do not bypass pin checks. Both clones verify their own tracked files.
 
 Production deliverables use a fresh job directory:
 

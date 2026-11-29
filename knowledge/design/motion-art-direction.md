@@ -25,3 +25,6 @@ Run `python produce.py examples/visual_design_package.json .local/output/visual-
 
 ## 5. What not to do
 Do not default to a solid background, Georgia/Avenir, centered paragraphs, same animation on every scene, neon decoration, or rounded cards for all text. Do not require every scene to have artwork, marker or gradient text. Don't invent raw gradientField, shadow, SVG, rotation or other unsupported compact fields. Do not claim a beautiful render without seeing it. Preserve approved copy and use the direct package workflow.
+
+## 6. Motion study after rejected native export
+The previous visual-design export was rejected: larger-scale type and sustained movement matter more than adding static decorations. See `examples/motion_study_package.json`, same words and scene durations as the older study. Increase `type_scale` for short focal lines, use `living_background:true` with a meaningful gradient, vary focus positions, and use `drift` for controlled movement during reading and `draw` selectively for a focal text reveal. Background keyframes animate the gradient angle; they are not a native gradientField or proof of visible movement. A/B compare the native exports, especially first impression, sustained movement, readability, and transitions. Do not equate numerical success with artistic acceptance.

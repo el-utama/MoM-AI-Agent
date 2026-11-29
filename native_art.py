@@ -139,9 +139,11 @@ def verify_match_cuts(scenes, plan, d, matches):
         location=f'Beat {i+1}: match_next'
         d.require(i+1<len(scenes),location+' cannot be used on final beat')
         a,b=scenes[i:i+2]
-        d.require(len(a['layers'])==len(b['layers'])==2,location+' requires art in both scenes')
+        aa=[x for x in a['layers'] if x.get('name')=='Artwork']
+        bb=[x for x in b['layers'] if x.get('name')=='Artwork']
+        d.require(len(aa)==len(bb)==1,location+' requires art in both scenes')
         d.require(not a.get('transition'),location+' requires a cut, not a fade')
-        before,after=boundary_signature(a['layers'][1],True),boundary_signature(b['layers'][1],False)
+        before,after=boundary_signature(aa[0],True),boundary_signature(bb[0],False)
         d.require(any(x['opacity']>0 for x in before),location+' requires a visible motif')
         d.require(matches(before,after),location+' requires identical end/start artwork poses, colors, sizes and order')
         verified.append([i+1,i+2])

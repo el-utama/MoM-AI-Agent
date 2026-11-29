@@ -198,3 +198,41 @@ class PackageTests(unittest.TestCase):
         plan['beats'][0]['phrases'][0]['lines'][1]['runs'][1]['text']='replacement'
         with self.assertRaisesRegex(ValueError,'integrity'):
             v.compile_plan(plan,d.upstream(),d)
+
+    def test_motion_study_roundtrip(self):
+        source=d.ROOT/'examples/motion_study_package.json'
+        plan=d.load_json(source)['plan']
+        original=d.load_json(d.ROOT/'examples/visual_design_package.json')['plan']
+        self.assertEqual(v.plan_copy(plan),v.plan_copy(original))
+        with tempfile.TemporaryDirectory() as td:
+            out=Path(td)/'motion'
+            report=produce.produce(source,out)
+            self.assertEqual(report['planned_seconds'],68)
+            self.assertEqual(report['script_integrity'],'approved script matched')
+            self.assertEqual(report['matched_art_boundaries'],[[2,3]])
+            self.assertTrue(all(b['visual_design']['background']=='animated_gradient' for b in report['beats']))
+            doc=json.loads(d.call('read',out/'video.mvm','--all'))
+            first=doc['scenes'][0]
+            self.assertEqual(first['layers'][0]['name'],'Atmosphere')
+            self.assertEqual(first['layers'][0]['keyframes'][-1]['time'],3)
+            self.assertGreater(max(a['fontSize'] for a in first['layers'][1]['children']),144)
+            self.assertTrue(all(a.get('keyframes') for a in first['layers'][1]['children']))
+            self.assertTrue(any(e['kind']=='drawOn' for scene in doc['scenes'] for a in v.foreground(scene)[0]['children'] for span in a['spans'] for e in span['effects']))
+
+    def test_motion_study_rejects_corruption(self):
+        plan=d.load_json(d.ROOT/'examples/motion_study_package.json')['plan']
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        for change in ('angle','hidden','drift'):
+            bad=copy.deepcopy(scenes)
+            if change=='angle':
+                bad[0]['layers'][0]['keyframes'][1]['value']['gradient']['_0']['end']=d.color('#FFFFFF')
+            elif change=='hidden':
+                bad[0]['layers'][0]['isHidden']=True
+            else:
+                bad[0]['layers'][1]['children'][0]['keyframes'][0]['value']['number']['_0']+=1000
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                v.audit({'scenes':bad},scenes,manifest,v.plan_copy(plan),d.profile(plan),engine,d)
+        plan['beats'][0]['gradient']=None
+        with self.assertRaisesRegex(ValueError,'Living background'):
+            v.compile_plan(plan,engine,d)

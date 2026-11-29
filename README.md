@@ -30,6 +30,10 @@ Local AI developer checkout: `local-ai/development`. Production checkout: review
 
 [Complete Hermes handbook](docs/HERMES.md): installation, providers, separate Production/Developer profiles and workspaces, short session commands, local outputs, research handoff, benchmark isolation, recovery and troubleshooting. No Hermes-specific runtime dependency is required by MoM. Optional [Hermes SOUL.md templates and Windows installer](docs/HERMES.md#41-install-the-role-specific-soulmd-optional-recommended-for-dedicated-profiles) provide role identities without duplicating repository policy.
 
+## Motion study after native feedback
+
+The previous native export was rejected for small typography and static composition. Run `python produce.py examples/motion_study_package.json .local/output/motion-study` for the same script with larger type, animated gradient angle, sustained drift and selective native drawOn. Compare actual export before considering this visually accepted. No external AI calls.
+
 ## Visual design demonstration
 
 [Visual design package](examples/visual_design_package.json) is an authored native-format design study: background gradients, inline marker highlights, contrasting hierarchy, glyph gradients and a semantic lamp motif. Compile with `python produce.py examples/visual_design_package.json .local/output/visual-design-check`. [Motion art direction](knowledge/design/motion-art-direction.md) teaches the external and visual-only agents how to construct compositions; native visual acceptance remains separate.

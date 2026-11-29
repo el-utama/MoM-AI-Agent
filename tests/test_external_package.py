@@ -148,3 +148,53 @@ class PackageTests(unittest.TestCase):
             output=Path(td)/'job'
             produce.produce(src,output)
             self.assertIn('Café — déjà vu.',(output/'publishing.md').read_text(encoding='utf-8'))
+
+    def test_visual_design_native_roundtrip(self):
+        source=d.ROOT/'examples/visual_design_package.json'
+        with tempfile.TemporaryDirectory() as td:
+            out=Path(td)/'design'
+            report=produce.produce(source,out)
+            self.assertEqual(report['script_integrity'],'approved script matched')
+            self.assertEqual(report['matched_art_boundaries'],[[2,3]])
+            self.assertTrue(all(b['visual_design']['background']=='gradient' for b in report['beats']))
+            self.assertGreater(sum(b['visual_design']['marker_layers'] for b in report['beats']),3)
+            self.assertGreater(sum(b['visual_design']['gradient_text_layers'] for b in report['beats']),1)
+            self.assertTrue(all(b['visual_design']['minimum_contrast']>=4.5 for b in report['beats']))
+            doc=json.loads(d.call('read',out/'video.mvm','--all'))
+            first=doc['scenes'][0]['layers'][0]['children']
+            a=next(x for x in first if x['text']=='a small')
+            mark=next(x for x in first if x['text']=='repair')
+            self.assertEqual(a['fontSize'],mark['fontSize'])
+            self.assertEqual(a['fontName'],mark['fontName'])
+            self.assertAlmostEqual(a['transform']['y'],mark['transform']['y']+mark['textPadY'])
+            self.assertLess(a['transform']['x']+a['size'][0],mark['transform']['x'])
+            self.assertEqual(mark['fill']['a'],1)
+            self.assertGreater(mark['textPadX'],0)
+
+    def test_visual_design_rejects_contrast_and_corruption(self):
+        plan=d.load_json(d.ROOT/'examples/visual_design_package.json')['plan']
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        for change in ('gradient','marker','padding','glyph','copy'):
+            bad=copy.deepcopy(scenes)
+            scene=bad[0]
+            children=scene['layers'][0]['children']
+            mark=next(a for a in children if a['text']=='repair')
+            if change=='gradient': scene['backgroundGradient']['end']=d.color('#FFFFFF')
+            elif change=='marker': mark['fill']['a']=0
+            elif change=='padding': mark['textPadX']=0
+            elif change=='glyph':
+                layer=next(a for a in children if a.get('textColorGradient'))
+                layer['textColorGradient']['end']=d.color('#000000')
+            else: mark['text']='repairs'
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                v.audit({'scenes':bad},scenes,manifest,v.plan_copy(plan),d.profile(plan),engine,d)
+        plan['gradient']['end']='#FFFFFF'
+        with self.assertRaisesRegex(ValueError,'contrast'):
+            v.compile_plan(plan,engine,d)
+
+    def test_inline_runs_preserve_copy(self):
+        plan=d.load_json(d.ROOT/'examples/visual_design_package.json')['plan']
+        plan['beats'][0]['phrases'][0]['lines'][1]['runs'][1]['text']='replacement'
+        with self.assertRaisesRegex(ValueError,'integrity'):
+            v.compile_plan(plan,d.upstream(),d)

@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Visual design capability and teaching (2026-11-29)
+User rejected plain backgrounds and insufficient typography emphasis despite structural QA. Re-read official Typography & composition, Layer and Gradient sections. V2 adds native background gradients, opaque padded marker backing, glyph gradients, measured same-face inline runs and conservative gradient contrast envelope; approved text preserved. Added actual compilable visual-design study and practical teaching guide, updated external standalone prompt and visual-only skill. Native MoveMatic appearance remains unverified; do not claim rendered design approval from CI. No local editorial intelligence work.
+
 ## Production baseline closeout (2026-11-29)
 User requested a quick finish rather than indefinite feature expansion. Added optional verified artwork match cuts, strict JSON duplicate/nonfinite rejection, explicit UTF-8 CLI subprocess encoding, a three-scene linked art smoke package and regressions. Current release boundary is editable deterministic MVM generation with numerical QA; native playback/visual acceptance must be checked by user, and no advanced shared layers, gradients, custom vector paths or local writing improvement is required for daily use. No upstream reference changes.
 

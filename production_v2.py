@@ -199,9 +199,14 @@ def rich_row(part,font,size,palette,width,engine):
     return layers
 
 
+def row_gap(layer):
+    return 10 if layer.get('_word',{}).get('editorial') else 16
+
+
 def row_height(layer):
     inline=layer.get('_inline')
-    return (inline[3]+16 if inline[4] else 0) if inline else layer['size'][1]+16
+    gap=row_gap(layer)
+    return (inline[3]+gap if inline[4] else 0) if inline else layer['size'][1]+gap
 
 
 def wrap(text, font, size, ink, width, engine, max_lines=4, highlight='none', palette=None):
@@ -273,7 +278,7 @@ def fit(phrases, fonts, palette, width, height, layout, engine, type_scale=1):
             rows.append(group)
         if len(rows) != len(phrases):
             continue
-        heights = [sum(row_height(r) for r in g)-16 for g in rows]
+        heights = [sum(row_height(r) for r in g)-row_gap(g[-1]) for g in rows]
         block = sum(heights)+30*(len(rows)-1) if layout == 'stack' else max(heights)
         if block <= height:
             return rows, heights, block

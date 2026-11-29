@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Active checkpoint — E-026 targeted typography closeout (2026-11-29)
+User approved one bounded final development stage, not more feature expansion. Editorial word layout retains every word and corrects numerical reveal order, compact spacing, inherited connector hierarchy, line alignment and native animated underline. Isolated 14s study uses original beats 1/6. See docs/EXPERIMENTS.md for actual evidence and verdict. Visual acceptance pending; no avatar/3D/model/background expansion. Normal production still seven beats.
+
 ## Active checkpoint — experiment accountability (2026-11-29)
 User explicitly requires every experiment to be documented so mistakes are not repeated. Canonical register: docs/EXPERIMENTS.md; template: templates/EXPERIMENT_RECORD.md. Read relevant records before new experiments, record failures and actual native feedback, preserve baselines, separate technical/native/visual status. E-022 and E-023 visual studies were not accepted; E-024 user Windows QA confirms 142 independently editable word layers, 71 animated text layers, 68s, 7 animated gradients and valid lint. Prior export review identified out-of-order words, extreme type scale, fragmented layout, excess spacing, connector-word emphasis and empty closing. Word architecture must remain; visual quality not accepted. Next development experiment should target those concrete problems, not reintroduce paragraph layers or add effects without hypothesis. Existing raw uploads may be expired; historical review observations are recorded, not freshly inspected. Documentation only; no engine changes. Older entries below are historical, not current priorities.
 

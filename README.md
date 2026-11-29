@@ -34,6 +34,10 @@ Local AI developer checkout: `local-ai/development`. Production checkout: review
 
 [Canonical experiment register](docs/EXPERIMENTS.md) · [Record template](templates/EXPERIMENT_RECORD.md). Every experiment, including failures and rejected native exports, must be documented before developer handoff. The current E-024 checkpoint verifies all-word architecture, not artistic acceptance. Developers review relevant prior evidence before trying a new approach; ordinary production stays lightweight.
 
+## Final typography excerpt (E-026)
+
+Run `python typography_study.py .local/output/typography-final` for a 14-second native excerpt using the actual production compiler. New packages use `word_layers:true` and `word_layout:"editorial"` (ordered reveals, compact spacing, line alignment and animated underline). Legacy packages remain reproducible. Native visual acceptance pending; see [experiment register](docs/EXPERIMENTS.md).
+
 ## Independent word choreography
 
 Every new external template uses `word_layers:true`: one native editable text layer per word, sparse per-word role, color, highlight, motion and timing overrides, measured safe motion slots and strict copy read-back. Older packages remain reproducible. Run `python produce.py examples/word_choreography_package.json .local/output/word-study` for the same 68-second script as the previous export. Native visual acceptance is still required.

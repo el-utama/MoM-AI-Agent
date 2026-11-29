@@ -298,3 +298,46 @@ class PackageTests(unittest.TestCase):
         layers=v.foreground(scenes[0])[0]['children']
         self.assertEqual([a['text'] for a in layers],['Go','go','go.'])
         self.assertEqual(len({a['name'] for a in layers}),3)
+
+    def test_editorial_word_study_native_roundtrip(self):
+        import typography_study
+        with tempfile.TemporaryDirectory() as td:
+            out=Path(td)/'study'
+            report=typography_study.build(out)
+            self.assertEqual(report['planned_seconds'],14)
+            self.assertEqual(report['source_beats'],[1,6])
+            self.assertEqual(sum(b['independent_word_layers'] for b in report['beats']),29)
+            self.assertEqual(sum(b['animated_underlines'] for b in report['beats']),2)
+            self.assertTrue(all(b['ordered_word_reveal'] for b in report['beats']))
+            self.assertEqual(report['visual_acceptance'],'pending')
+            doc=json.loads(d.call('read',out/'video.mvm','--all'))
+            self.assertEqual(len(doc['scenes']),2)
+            first=v.foreground(doc['scenes'][0])[0]['children']
+            self.assertEqual([a['text'] for a in first],"Why does a small repair feel impossible?".split())
+            self.assertGreaterEqual(first[5]['spans'][0]['start'],first[4]['spans'][0]['start']+.42-1e-6)
+            with self.assertRaises(ValueError):
+                typography_study.build(out)
+
+    def test_editorial_full_package_and_read_order(self):
+        plan=d.load_json(d.ROOT/'examples/editorial_word_package.json')['plan']
+        old=d.load_json(d.ROOT/'examples/word_choreography_package.json')['plan']
+        self.assertEqual(v.plan_copy(plan),v.plan_copy(old))
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'full.mvm'
+            report=d.build(plan,path,{'beats':v.plan_copy(plan)})
+            self.assertEqual(report['planned_seconds'],68)
+            self.assertTrue(all(b['ordered_word_reveal'] for b in report['beats']))
+            self.assertEqual(sum(b['independent_word_layers'] for b in report['beats']),142)
+        engine=d.upstream()
+        scenes,manifest=v.compile_plan(plan,engine,d)
+        for change in ('early_word','underline','hidden'):
+            bad=copy.deepcopy(scenes)
+            fg=v.foreground(bad[0])
+            if change=='early_word':
+                fg[0]['children'][5]['spans'][0]['start']=0
+            elif change=='underline':
+                fg[-1]['children'][0]['transform']['y']-=500
+            else:
+                fg[-1]['children'][0]['isHidden']=True
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                v.audit({'scenes':bad},scenes,manifest,v.plan_copy(plan),d.profile(plan),engine,d,editorial=True)

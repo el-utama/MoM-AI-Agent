@@ -285,7 +285,7 @@ def build(plan, output, approved=None):
         doc=json.loads(call('read',result,'--all'))
         matched_boundaries=[]
         if modern:
-            report=v2.audit(doc,scenes,manifests,expected,p,engine,sys.modules[__name__])
+            report=v2.audit(doc,scenes,manifests,expected,p,engine,sys.modules[__name__],editorial=plan.get('word_layout')=='editorial')
             matched_boundaries=v2.verify_match_cuts(doc['scenes'],plan,sys.modules[__name__],v2.authored_matches)
         else:
             report=audit(doc,p,engine)

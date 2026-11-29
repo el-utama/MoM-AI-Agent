@@ -45,7 +45,7 @@ python3 director.py build examples/production_v2.json .local/output/new-video.mv
 
 ### Word-level choreography (new production default)
 
-Set `plan.word_layers:true` in every new package. The compiler automatically turns **every whitespace-delimited token** into a separate editable native text layer, in script order, including punctuation attached to its word. Existing V2 packages without this field retain the old row/run layout for reproducibility. A phrase may define `word_motion` (cut/fade/pop/rise/sweep/pulse/drift/draw) and sparse `words` overrides:
+Set `plan.word_layers:true` and `plan.word_layout:"editorial"` in every new package. The compiler automatically turns **every whitespace-delimited token** into a separate editable native text layer, in script order, including punctuation attached to its word. Existing V2 packages without this field retain the old row/run layout for reproducibility. A phrase may define `word_motion` (cut/fade/pop/rise/sweep/pulse/drift/draw) and sparse `words` overrides:
 
 ```json
 {"text":"the point of failure","role":"display","word_motion":"fade","words":[{"at":1,"motion":"pop","color":"accent","delay":0.1},{"at":3,"role":"hero","motion":"pulse","color":"accent"}]}
@@ -58,6 +58,14 @@ Set `plan.word_layers:true` in every new package. The compiler automatically tur
 
 Study: `python produce.py examples/word_choreography_package.json .local/output/word-study`. Same copy and duration as previous motion study. No AI calls.
 
+### Editorial word layout — E-026
+Opt-in `word_layout:"editorial"` requires word_layers:true. New templates select it. Omission preserves historical layout/timing. The compiler adjusts requested per-word delay upward as necessary to ensure both reveal onset and fully settled entrance time are nondecreasing in phrase order; it reserves the resulting entrance budget before stable reading. This is a numerical timing guarantee, not a guarantee of identical perceived glyph visibility under every native effect.
+- Native editorial pop grows .72→1, avoiding the extra overshoot slot. Pulse still reserves its 1.12 peak. Rows prioritize fewer breaks; compact nominal gaps and 10px row spacing replace the legacy 16px gap. English connector words inheriting hero automatically use display/text/no highlight; explicit indexed overrides take precedence. Bottom-aligned measured glyph boxes are still approximate, not native optical baselines.
+- Optional semantic line align left/center/right overrides phrase alignment. Word layers stay independent; intentional layout is limited to measured rows and safe slots, not arbitrary freeform coordinates.
+- Word override highlight:"underline" creates a separate editable rectangle in the Emphasis group with a native scaleX 0→1 animation for up to .28s after that word settles. Use cut/fade/pop/rise/sweep/draw, not pulse/drift. Slot reserves bar thickness and gap. Copy and text layer count exclude the underline; native read-back checks geometry, swept collision, and authored keyframes.
+- QA reports ordered_word_reveal and animated_underlines. Native preview still required.
+- E-026 short native study: `python typography_study.py .local/output/typography-final` extracts original beats 1 and 6 (14s) from examples/editorial_word_package.json, using the real compiler/audit and official CLI. Normal production remains seven beats; no shortened package exception in produce.py. See docs/EXPERIMENTS.md before repeating.
+ 
 ## V1 compatibility (explicit lines and reveal times)
 The agent writes JSON; director.py compiles it using the pinned official engine. See examples/relationship.json for a working plan. This is a documented contract, not a separately enforced JSON Schema.
 

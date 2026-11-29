@@ -5,6 +5,9 @@ Scope: MoveMatic only. Local-first. Target one prompt -> one editable, expressiv
 ## Language policy
 English is the default for agent communication, generated narrative/on-screen copy, creative plans, documentation and QA reports. Honor an explicitly requested output language; preserve user-supplied quotations and copy rather than silently translating them. The agent is responsible for creative review; the user need not be an art director. Follow the typography and visual QA rules before delivery.
 
+## Writing first
+Editorial quality is the highest creative priority. For new content, complete skills/mom-editorial-writing/SKILL.md before selecting fonts, layout, artwork or motion. A technically valid project cannot compensate for weak writing. The agent owns editorial decisions and critique; the user need not provide hooks or review artistry.
+
 ## Single entry point
 - Read PROJECT_MEMORY.md for evidence and current next step, not alternate instructions.
 - For creation, follow skills/mom-director/SKILL.md. For editing existing files, follow skills/movematic-edit/SKILL.md.

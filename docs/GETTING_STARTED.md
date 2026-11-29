@@ -73,7 +73,7 @@ No separate ZIP download or install is required in current clones. Stop on a has
 
 ## 6. Build the approved external package
 
-New external templates generate `word_layers:true`: every word is an independent native text object. Older approved packages without the field remain reproducible. Do not silently change an approved package. Numerical QA does not certify visual quality; the latest word study is a development candidate, not an accepted visual standard. Production need not read development experiment records.
+New external templates generate `word_layers:true` and `word_layout:"editorial"`: every word is an independent native text object. Older approved packages without the field remain reproducible. Do not silently change an approved package. Numerical QA does not certify visual quality; the E-026 14-second typography study is a development candidate, not an accepted visual standard. Production need not read development experiment records.
 
 From the repository root:
 

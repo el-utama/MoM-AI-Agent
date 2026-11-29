@@ -1,0 +1,482 @@
+{
+  "plan": {
+    "version": 2,
+    "platform": "tiktok_vertical",
+    "style": "informative",
+    "palette": {
+      "background": "#11192B",
+      "text": "#F4F1E9",
+      "accent": "#FFD470"
+    },
+    "beats": [
+      {
+        "copy": "Why does a small repair feel impossible?",
+        "seconds": 3,
+        "layout": "focus",
+        "align": "left",
+        "phrases": [
+          {
+            "text": "Why does a small repair feel impossible?",
+            "role": "display",
+            "lines": [
+              {
+                "text": "Why does",
+                "role": "body"
+              },
+              {
+                "text": "a small repair",
+                "role": "display",
+                "runs": [
+                  {
+                    "text": "a small"
+                  },
+                  {
+                    "text": "repair",
+                    "highlight": "marker"
+                  }
+                ]
+              },
+              {
+                "text": "feel impossible?",
+                "role": "hero",
+                "highlight": "gradient"
+              }
+            ]
+          }
+        ],
+        "vertical": 0.25
+      },
+      {
+        "copy": "Imagine a desk lamp with one broken switch. The bulb works, the cable works, and the shade is still perfectly good.",
+        "seconds": 10,
+        "layout": "focus",
+        "phrases": [
+          {
+            "text": "Imagine a desk lamp with one broken switch.",
+            "role": "display",
+            "align": "left",
+            "vertical": 0.18,
+            "lines": [
+              {
+                "text": "Imagine a desk lamp",
+                "role": "display"
+              },
+              {
+                "text": "with one broken switch.",
+                "role": "body",
+                "runs": [
+                  {
+                    "text": "with one"
+                  },
+                  {
+                    "text": "broken switch.",
+                    "highlight": "marker"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "The bulb works, the cable works,",
+            "role": "body",
+            "align": "right",
+            "vertical": 0.66,
+            "motion": "sweep"
+          },
+          {
+            "text": "and the shade is still perfectly good.",
+            "role": "display",
+            "color": "accent",
+            "align": "center",
+            "measure": 0.85,
+            "motion": "scale",
+            "highlight": "gradient"
+          }
+        ],
+        "art": {
+          "placement": "bottom",
+          "height": 0.38,
+          "match_next": true,
+          "shapes": [
+            {
+              "kind": "ellipse",
+              "size": [
+                0.5,
+                0.33
+              ],
+              "color": "text",
+              "opacity": 0.86,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.25,
+                  "y": 0.04
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.045,
+                0.48
+              ],
+              "color": "text",
+              "opacity": 0.55,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.4775,
+                  "y": 0.28
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.4,
+                0.1
+              ],
+              "color": "text",
+              "opacity": 0.72,
+              "radius": 0.25,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.3,
+                  "y": 0.8
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.085,
+                0.12
+              ],
+              "color": "accent",
+              "radius": 0.18,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.4575,
+                  "y": 0.62
+                },
+                {
+                  "at": 1,
+                  "x": 0.66,
+                  "y": 0.62
+                },
+                {
+                  "at": 2,
+                  "x": 0.66,
+                  "y": 0.62
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "copy": "If the switch is replaceable, the problem stays small. If the housing is sealed, one failed part can become a much bigger job.",
+        "seconds": 11,
+        "layout": "focus",
+        "motion": "fade",
+        "phrases": [
+          {
+            "text": "If the switch is replaceable, the problem stays small.",
+            "role": "body",
+            "lines": [
+              {
+                "text": "If the switch is replaceable,",
+                "role": "body"
+              },
+              {
+                "text": "the problem stays small.",
+                "role": "display",
+                "color": "accent"
+              }
+            ]
+          },
+          {
+            "text": "If the housing is sealed,",
+            "role": "display"
+          },
+          {
+            "text": "one failed part can become a much bigger job.",
+            "role": "body",
+            "color": "accent",
+            "lines": [
+              {
+                "text": "one failed part can become",
+                "role": "body"
+              },
+              {
+                "text": "a much bigger job.",
+                "role": "display",
+                "highlight": "marker"
+              }
+            ],
+            "motion": "fade"
+          }
+        ],
+        "art": {
+          "placement": "bottom",
+          "height": 0.38,
+          "shapes": [
+            {
+              "kind": "ellipse",
+              "size": [
+                0.5,
+                0.33
+              ],
+              "color": "text",
+              "opacity": 0.86,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.25,
+                  "y": 0.04
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.045,
+                0.48
+              ],
+              "color": "text",
+              "opacity": 0.55,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.4775,
+                  "y": 0.28
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.4,
+                0.1
+              ],
+              "color": "text",
+              "opacity": 0.72,
+              "radius": 0.25,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.3,
+                  "y": 0.8
+                }
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "size": [
+                0.085,
+                0.12
+              ],
+              "color": "accent",
+              "radius": 0.18,
+              "poses": [
+                {
+                  "at": 0,
+                  "x": 0.66,
+                  "y": 0.62
+                },
+                {
+                  "at": 1,
+                  "x": 0.4575,
+                  "y": 0.62
+                },
+                {
+                  "at": 2,
+                  "x": 0.4575,
+                  "y": 0.62,
+                  "scale": [
+                    1.8,
+                    1.5
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "align": "left"
+      },
+      {
+        "copy": "That is one reason repairability matters. It is not just a question of how long a product lasts, but what happens when something fails.",
+        "seconds": 12,
+        "layout": "focus",
+        "align": "center",
+        "phrases": [
+          {
+            "text": "That is one reason repairability matters.",
+            "role": "display",
+            "color": "accent",
+            "lines": [
+              {
+                "text": "That is one reason",
+                "role": "body"
+              },
+              {
+                "text": "repairability matters.",
+                "role": "hero",
+                "highlight": "gradient"
+              }
+            ]
+          },
+          {
+            "text": "It is not just a question of how long a product lasts,",
+            "role": "body",
+            "align": "left",
+            "vertical": 0.3
+          },
+          {
+            "text": "but what happens when something fails.",
+            "role": "display",
+            "align": "right",
+            "vertical": 0.68,
+            "motion": "sweep"
+          }
+        ],
+        "gradient": {
+          "end": "#492C3F",
+          "angle": 145
+        }
+      },
+      {
+        "copy": "Sometimes a sealed design is the better choice, especially when safety or waterproofing matters. There is no single answer for every product.",
+        "seconds": 10,
+        "layout": "focus",
+        "phrases": [
+          {
+            "text": "Sometimes a sealed design is the better choice,",
+            "role": "body"
+          },
+          {
+            "text": "especially when safety or waterproofing matters.",
+            "role": "display",
+            "lines": [
+              {
+                "text": "especially when safety",
+                "role": "body"
+              },
+              {
+                "text": "or waterproofing matters.",
+                "role": "body",
+                "color": "accent"
+              }
+            ]
+          },
+          {
+            "text": "There is no single answer for every product.",
+            "role": "body"
+          }
+        ],
+        "gradient": {
+          "end": "#303244",
+          "angle": 80
+        }
+      },
+      {
+        "copy": "Before buying, look for replacement parts, ordinary fasteners and clear repair instructions. Ask whether the likely point of failure can be serviced.",
+        "seconds": 11,
+        "layout": "stack",
+        "phrases": [
+          {
+            "text": "Before buying, look for replacement parts,",
+            "role": "body"
+          },
+          {
+            "text": "ordinary fasteners and clear repair instructions.",
+            "role": "body"
+          },
+          {
+            "text": "Ask whether the likely point of failure can be serviced.",
+            "role": "body",
+            "color": "accent",
+            "lines": [
+              {
+                "text": "Ask whether the likely",
+                "role": "body"
+              },
+              {
+                "text": "point of failure",
+                "role": "display",
+                "highlight": "marker"
+              },
+              {
+                "text": "can be serviced.",
+                "role": "body"
+              }
+            ],
+            "motion": "fade"
+          }
+        ]
+      },
+      {
+        "copy": "A good purchase is not only about the day you bring it home. It is about the day the little switch stops working.",
+        "seconds": 11,
+        "layout": "focus",
+        "align": "center",
+        "phrases": [
+          {
+            "text": "A good purchase is not only about the day you bring it home.",
+            "role": "body"
+          },
+          {
+            "text": "It is about the day the little switch stops working.",
+            "role": "display",
+            "color": "accent",
+            "lines": [
+              {
+                "text": "It is about the day",
+                "role": "body"
+              },
+              {
+                "text": "the little switch",
+                "role": "display",
+                "runs": [
+                  {
+                    "text": "the little"
+                  },
+                  {
+                    "text": "switch",
+                    "highlight": "marker"
+                  }
+                ]
+              },
+              {
+                "text": "stops working.",
+                "role": "hero",
+                "highlight": "gradient"
+              }
+            ],
+            "motion": "fade"
+          }
+        ],
+        "gradient": {
+          "end": "#223B44",
+          "angle": 45
+        }
+      }
+    ],
+    "gradient": {
+      "end": "#203C43",
+      "angle": 130
+    }
+  },
+  "publishing": {
+    "title": "The little switch",
+    "caption": "Before replacing a product, ask whether the failed part can be replaced safely. Repairability is about the next failure, not just today's purchase.",
+    "hashtags": [
+      "#Repairability"
+    ]
+  },
+  "notes": [
+    "Illustrative example; no empirical claim. Native visual acceptance pending."
+  ]
+}

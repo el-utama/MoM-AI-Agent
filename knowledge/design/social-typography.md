@@ -23,4 +23,4 @@ Source: supplied pinned official bundle, reference/movematic.md, Typography & co
 - blur is Gaussian blur radius in points applied to the layer. Use it on background/decorative layers, not a readable text layer.
 - Text layers support fill, padding, cornerRadius, fontName, fontSize, letterSpacing, lineHeight, and textColorGradient; Trim is for single-line text, wrapped copy requires explicit width/height.
 - Use actual enum values, no invented custom radius/offset/color for shadow or glyph-outline fields. Native appearance and bounds of presets still need testing.
-- Current director.py does not implement general shadow/scrim/blur/backing authoring or composited contrast QA. This guide is not a claim of compiler support; implement and test before adding plan fields.
+- V2 now implements measured opaque marker backing, inline emphasis and two-color background/glyph gradients, with conservative contrast bounds across the full endpoint color envelope. General shadow/scrim/blur and arbitrary compositing remain unsupported. Native metrics and appearance still require playback.

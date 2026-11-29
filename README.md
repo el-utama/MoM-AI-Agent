@@ -2,6 +2,8 @@
 
 Unofficial local-first workflow: one creative prompt -> AI-authored plan -> editable MoveMatic project. The AI client is the creative director; Python handles measured layout and generation. No provider API or vision is required for a candidate.
 
+English is the default for the agent and generated narrative, unless the user requests another language. The historical Indonesian example is retained as a regression fixture, not a language default. The AI agent owns creative decisions and review; the user verifies native playback and may express preferences.
+
 ## Setup
 Use Python 3.10+ and the official MoveMatic skill ZIP supplied by the developer. The pinned bundle is installed locally and not redistributed.
 
@@ -21,6 +23,6 @@ python3 director.py build examples/relationship.json relationship.mvm
 Open the new .mvm in MoveMatic, preview, then export MP4. The CLI does not itself call an LLM or render MP4. Use a new output filename. See docs/CREATIVE_PLAN.md for the plan contract.
 
 ## Current scope
-Seven internal beats, 30–45 planned seconds, TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable multi-color text, fade/word reveals and optional animated underline. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and native playback remain unverified. Legacy mom.py is regression-only.
+Seven internal beats, 30–45 planned seconds, TikTok/crosspost 9:16, solid palettes, context-based measured font pairs, editable multi-color text, fade/word reveals and optional animated underline. Bounded numerical checks cover this compiler's subset only. Full animation geometry, automatic continuity verification, target Mac font availability and general native playback remain unverified. Native v0.2 playback and the v0.3 experimental circles' cross-scene continuity were confirmed by the user; typography and artistic quality still need improvement. Legacy mom.py is regression-only.
 
 Read AGENTS.md and PROJECT_MEMORY.md for rules and evidence.

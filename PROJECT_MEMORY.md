@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Complete Hermes operating handbook (2026-11-29)
+User requested a complete rather than partial Hermes guide. Consolidated client-specific setup in docs/HERMES.md, linked from README and both role guides; retained the general production storage rules and research policy in their canonical locations. Added install/version checks, model/provider and credential selection, absolute terminal.cwd configuration for both profiles, memory/skill write approvals, tool configuration, context precedence, production and Developer routines, research and independent benchmark procedure, session/model switching, backup, troubleshooting and acceptance checks. Upstream official docs reviewed; actual Hermes runtime/provider access not available, so no client compatibility or completed benchmark claim. No runtime or avatar changes; next priority unchanged.
+
 ## Saved development continuation (2026-11-29)
 User asked to avoid copying a long prompt when changing AI models or losing temporary chat history. AGENTS.md routes the explicit short command "Resume development" / "Lanjutkan pengembangan" to the canonical saved handoff in DEVELOPMENT.md section 3. README exposes it; the Hermes developer guide uses it. The named workflow authorizes bounded development, testing, documentation, commit/push/PR and merge only after successful verification; role selection alone does not authorize release. No new runtime code, provider integration or avatar changes. Independent editorial benchmark remains next; client compliance and actual tool access vary. Do not treat the chat as the source of truth.
 

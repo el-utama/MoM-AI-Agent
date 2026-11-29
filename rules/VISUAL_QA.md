@@ -1,6 +1,6 @@
 # Visual acceptance rules
 Project defaults, not MoveMatic specifications:
-- Vertical 1080x1920 and seven internal beats are MVP defaults. Runtime follows the writing, reading budget and target platform; 30–45 seconds is a current compiler limitation, not a universal creative target. Durations may vary by beat.
+- Vertical 1080x1920 and seven internal beats are MVP defaults. Runtime follows the writing, reading budget and target platform; prefer 25–45 seconds; extend up to 60 when justified. The current compiler supports 21–60 seconds and 3–15 seconds per beat, not arbitrary runtime. Durations may vary by beat.
 - Preserve approved design; avoid center-origin assumptions or blind layout duplication.
 - Check text wrapping, clipping, effective contrast (including moving/gradient backgrounds), font availability, alignment, safe margins against actual TikTok UI, reading time and consistency. Review any shadow, blur or scrim for a concrete purpose; do not count an unmeasured effect as a contrast pass. See knowledge/design/social-typography.md.
 - Preview each scene at entry, midpoint and exit; review transitions and full runtime.

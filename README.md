@@ -18,4 +18,4 @@ Seven internal beats, preferably 65–75 planned seconds for monetization-orient
 
 
 ## Current artistic experiment
-The standalone semantic exchange study has user-confirmed native playback. It is not integrated into the general compiler. See the developer guide for reproduction and limitations. A separate spatial choreography study now passes structural validation; native 3D playback remains unverified. See the developer guide.
+The standalone semantic exchange study has user-confirmed native playback. It is not integrated into the general compiler. See the developer guide for reproduction and limitations. The separate spatial choreography study also has user-reported native playback. Neither study is integrated into the general compiler; detailed aesthetics and arbitrary 3D behavior remain unverified. See the developer guide.

@@ -100,3 +100,10 @@ Same model, user-reported 20 seconds; more cohesive multiplier metaphor and comp
 - This guide: development handoff, smoke tests, experiments, historical prompts and benchmark evidence.
 
 Record new reproducible commands, important development/test prompts, evidence and user feedback here or in PROJECT_MEMORY.md when they change the workflow. Update GETTING_STARTED.md only when user-facing setup or production changes. Never mix historical tests or development handoff prompts into the user guide. Label historical versus current instructions, reported versus verified results, and experiments versus implemented capabilities. Keep routine prompts compact. Do not commit private logs, scripts, analytics, generated MVMs or upstream archives. This guide is a curated operational record, not a full transcript.
+
+## Study B — Native spatial choreography (experimental)
+```sh
+mkdir -p .local/output
+python3 spatial.py .local/output/spatial_study.mvm
+```
+12s, five editable rectangular planes, native groupIs3D/groupFocalLength and x/y/z/rotationY tracks, easeInOut holds, stationary typography. Depth of field deliberately disabled to isolate projection and movement. CLI lint and read-back field preservation passed; bounded audit checks nominal unprojected coordinates, text safe area and contrast. Intentional plane overlap is part of the composition. Actual projection, depth sorting, occlusion, optical appearance and easing remain unverified; no projection model. Four new tests pass, including rejecting disabled 3D, changed depth and unexpected text motion. Full local suite 24/24 passed with pinned archive and previously reconstructed relevant knowledge entries. Next verify in native MoveMatic, then plan integrated study C only if warranted. This is a fixed experimental scene, not a general spatial compiler or routine usage feature.

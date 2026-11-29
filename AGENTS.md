@@ -2,6 +2,22 @@
 
 Scope: MoveMatic only. Local-first. Target one prompt -> one editable, expressive portrait video, exported by MoveMatic. Seven internal beats are MVP defaults, not visible slides. No hosting, alternate renderers, mandatory API, or vision requirement.
 
+## Choose the agent role first
+Read this section before opening other repository files or running commands. If the user only asks to inspect, check, read, or get familiar with the repository and does not give a concrete goal, offer the two roles and stop until they choose. Example (localize to the user's language):
+"Which role should I take?
+1. Production — create hooks, scripts, captions, or editable MoveMatic videos.
+2. Developer — audit, fix, test, benchmark, or improve MoM itself.
+Reply 1 or 2, or describe your task."
+Do not run an audit, setup, test, or repository scan to answer this onboarding question. A minimal read of README.md is permitted if needed to explain the choices. If the goal already clearly identifies a role, select it, state it briefly when useful, and proceed without asking. Interpret a numeric reply in the context of the offered choice, not as a new task. Keep the selected role for the current session until the user switches or clearly requests work in the other role. If a request mixes both with no clear order, ask which to do first; if the order is explicit, follow it and announce the transition. Do not infer a development mandate from a request to improve a script or an existing video.
+
+### Production
+For onboarding/setup guidance read docs/GETTING_STARTED.md only as needed. For writing only, read skills/mom-fast-editorial/SKILL.md and stop after delivering the writing package. For video creation or editing, read the matching production skill and its required references; run the required format/preflight checks only for those tasks. Write new deliverables under .local/output/ by default; do not modify tracked source, documentation, skills, tests or project memory, run the regression suite, benchmark models, commit, push or publish as part of routine production. Report a source defect and switch to Developer only when requested.
+
+### Developer
+Read docs/DEVELOPMENT.md, PROJECT_MEMORY.md and relevant source/tests for engineering or continuation; keep reads focused. Explicit editorial benchmark requests use the benchmark protocol instead of a broad audit; for a benchmark generation-only arm, obey its restricted file set and output contract without loading project history or the other arm's draft. Benchmark review is a separate session. Writing-only benchmarks require no engine install or native reference. Developer may implement and test relevant changes when requested, but role selection alone does not authorize a commit, push, merge, destructive operation or external publishing. Keep raw benchmark artifacts local. If the user selects a role without a task, give the shortest useful next prompt or ask for the concrete task, not a second role question.
+
+These roles route work and file access by instruction, not by operating-system permissions. They do not change client permissions or grant external access.
+
 ## Language policy
 English is the default for agent communication, generated narrative/on-screen copy, creative plans, documentation and QA reports. Honor an explicitly requested output language; preserve user-supplied quotations and copy rather than silently translating them. The agent is responsible for creative review; the user need not be an art director. Follow the typography and visual QA rules before delivery.
 
@@ -11,7 +27,7 @@ Editorial quality is the highest creative priority. For new content, default to 
 ## Business and publication objective
 Revenue first, meaningful viewer engagement as a means, popularity secondary. Strong original controversial angles are acceptable when truthful, nuanced and suitable for the intended audience and revenue route; never manufacture outrage or fake engagement. For creation include a local publishing.md with the video; the fast editorial guide covers routine packaging. Use the full packaging skill for unusual platform or commercial requirements. Verify monetization requirements when relevant; do not promise results or expand into publishing/account integrations. Preserve creative judgment and writing-first priorities.
 
-## Single entry point
+## Shared production and engineering constraints
 - Read PROJECT_MEMORY.md for development, audits or unresolved project-specific questions, not routine content generation.
 - For creation, follow skills/mom-director/SKILL.md. For editing existing files, follow skills/movematic-edit/SKILL.md.
 - Read the pinned official reference in full before authoring MVM projects; skip engine/reference reads for writing-only requests. Official schema/CLI is the format authority.

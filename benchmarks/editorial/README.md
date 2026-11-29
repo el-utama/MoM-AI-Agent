@@ -8,6 +8,8 @@ Use the same case, target audience, language, output contract, approximate budge
 ## Common output contract
 Save a single JSON file (no markdown fences) with title, hook, thesis, caption (all strings), beats (seven objects with copy and numeric seconds), optional pinned_comment, evidence (list of claim/source/status records), editorial_notes. First beat is hook only and should equal hook; prefer 3 seconds. Total >60 and <=90, prefer 65–75s. Keep copy readable and substantial; no filler, fake research, or padded waits. English. If evidence is unavailable, use qualified observations or explicit hypothetical examples, not invented facts. The first benchmark tests writing only, not native artwork. Do not generate a video yet.
 
+Set `evidence` to an array of objects with `claim`, `source` and `status`. Use nonempty strings for the claim and status. Use a nonempty source string when citing material and `null` when no source is available. Use `[]` when there are no evidence records. The checker also accepts older drafts that omit `evidence`. It checks record structure, and reviewers assess whether the source supports the claim.
+
 ## Run structural checks
 ```
 python3 editorial_check.py draft.json

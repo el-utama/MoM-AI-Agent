@@ -83,3 +83,6 @@ This is a development direction for later work. No skill split or production cha
 
 ## Report unsupported production plan fields (2026-11-29)
 A confirmed build accepted plans containing `backgroundGradient` and `motion`, then produced the same scene data and passed official lint. The compiler now reports unrecognized fields in the plan, palette, beats, lines and text runs before writing the output. The regression test covers all five levels using the public build entry point. The four checked-in production plan fixtures conform to the allowed fields. Python regressions for this follow-up are pending a fresh run with the pinned MoveMatic archive.
+
+## Validate editorial benchmark evidence (2026-11-29)
+The benchmark checker accepted malformed `evidence` values. It now checks the array and each claim, source and status field when evidence is supplied. A null source is allowed for unsourced or hypothetical entries. Older drafts can still omit the field. Coverage exercises valid records and malformed inputs. This is a format check. Reviewers still assess factual support and editorial quality. Python verification is pending on the latest changes.

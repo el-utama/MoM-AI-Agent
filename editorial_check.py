@@ -14,6 +14,21 @@ def check(data):
     for key in ('title', 'hook', 'caption', 'thesis'):
         if not nonempty(data.get(key)):
             errors.append('Missing or empty ' + key)
+    evidence = data.get('evidence', [])
+    if not isinstance(evidence, list):
+        errors.append('Evidence must be a list')
+    else:
+        for i, record in enumerate(evidence, 1):
+            location = f'Evidence item {i}'
+            if not isinstance(record, dict):
+                errors.append(f'{location}: expected an object')
+                continue
+            for key in ('claim', 'status'):
+                if not nonempty(record.get(key)):
+                    errors.append(f'{location}: {key} must be a nonempty string')
+            source = record.get('source')
+            if 'source' not in record or (source is not None and not nonempty(source)):
+                errors.append(f'{location}: source must be a nonempty string or null')
     beats = data.get('beats')
     if not isinstance(beats, list) or len(beats) != 7:
         errors.append('Expected seven beats for current compiler')

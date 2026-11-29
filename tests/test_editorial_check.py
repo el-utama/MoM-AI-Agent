@@ -12,6 +12,36 @@ class EditorialCheckTests(unittest.TestCase):
         self.assertEqual(result['errors'], [])
         self.assertEqual(result['metrics']['planned_seconds'], 69)
 
+    def test_valid_evidence(self):
+        for evidence in (
+            [],
+            [
+                {'claim': 'A documented observation', 'source': 'Supplied report', 'status': 'verified'},
+                {'claim': 'An illustrative scenario', 'source': None, 'status': 'hypothetical'},
+            ],
+        ):
+            with self.subTest(evidence=evidence):
+                self.draft['evidence'] = evidence
+                self.assertEqual(check(self.draft)['errors'], [])
+
+    def test_malformed_evidence(self):
+        for evidence, message in (
+            ('citation', 'Evidence must be a list'),
+            (None, 'Evidence must be a list'),
+            (['citation'], 'Evidence item 1: expected an object'),
+            ([{'claim': ' ', 'source': None, 'status': 'hypothetical'}],
+             'Evidence item 1: claim must be a nonempty string'),
+            ([{'claim': 'Observation', 'status': 'unverified'}],
+             'Evidence item 1: source must be a nonempty string or null'),
+            ([{'claim': 'Observation', 'source': {}, 'status': 'unverified'}],
+             'Evidence item 1: source must be a nonempty string or null'),
+            ([{'claim': 'Observation', 'source': None, 'status': ''}],
+             'Evidence item 1: status must be a nonempty string'),
+        ):
+            with self.subTest(evidence=evidence):
+                self.draft['evidence'] = evidence
+                self.assertEqual(check(self.draft)['errors'], [message])
+
     def test_bad_hook_and_reading(self):
         self.draft['hook'] = 'Different'
         self.draft['beats'][0]['copy'] = 'word ' * 12

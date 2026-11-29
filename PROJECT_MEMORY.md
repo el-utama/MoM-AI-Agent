@@ -1,5 +1,8 @@
 # Project memory — active state (2026-11-29)
 
+## Production audit follow-up (2026-11-29)
+Source audit found common focus font shrink, simultaneous word animation on all rows, missing visibility/scene-property verification, avatar read-back copy gap, and stale editing/reference instructions. Fixed independent focus fitting, per-phrase motion and ordered row entrances, authored field and visibility checks, avatar copy read-back, early approved-copy validation and outdated current guides. Native render, font availability, agent instruction compliance and actual usage remain unverified. The older sections below are chronological history, not current priorities. Arbitrary artwork and cross-scene choreography remain experimental.
+
 ## Expressive production refinement (2026-11-29)
 Production trials showed improved phrase timing but ordinary text layouts, awkward isolated words and no text motion transforms. V2 adds semantic line overrides, hero/display/body hierarchy, automatic break penalties, native word stagger and bounded focus rise with reading-time budgets. Repository-first skill discovery and fresh-job isolation are explicit; no client registry search or old output scans for fresh jobs. Native playback, actual aesthetic quality and token savings remain unverified. Arbitrary artwork and cross-scene choreography remain outside the bounded compiler.
 

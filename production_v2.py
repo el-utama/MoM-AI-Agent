@@ -16,7 +16,6 @@ def break_penalty(words, end):
     after = words[end].lower().strip(',.;:!?')
     weak_end = {'a','an','the','to','of','in','on','for','with','and','or','but','when','if','your','my','its','is','are','was','were','means'}
     return (2 if before in weak_end else 0) + (.4 if after in {'it','them','him','her'} else 0)
-FADE = .35
 
 
 def normalize(text):
@@ -72,11 +71,14 @@ def phrases_for(beat, d):
     d.require(isinstance(raw, list) and 1 <= len(raw) <= 8, 'Use one to eight phrases')
     phrases = []
     for i, item in enumerate(raw):
-        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color', 'lines'})
+        d.require_known_fields(item, f'phrase[{i}]', {'text', 'role', 'color', 'lines', 'motion'})
         role = item.get('role', 'display' if i == 0 else 'body')
         color = item.get('color', 'text')
         d.require(role in FLOORS and color in ('text', 'accent'), 'Unknown phrase role/color')
         phrase=dict(text=normalize(item['text']), role=role, color=color)
+        if 'motion' in item:
+            d.require(item['motion'] in MOTION_SECONDS, 'Unknown phrase motion')
+            phrase['motion']=item['motion']
         if 'lines' in item:
             lines=item['lines']
             d.require(isinstance(lines,list) and 1<=len(lines)<=5,'Use one to five semantic lines')
@@ -98,7 +100,10 @@ def schedule(phrases, requested='auto', motion='cut'):
     if not phrases or motion not in MOTION_SECONDS:
         raise ValueError('Expected phrases and supported motion')
     counts = [len(normalize(p['text']).split()) for p in phrases]
-    fades = [0] + [MOTION_SECONDS[motion]] * (len(counts)-1)
+    modes=[p.get('motion',motion) for p in phrases]
+    if any(m not in MOTION_SECONDS for m in modes):
+        raise ValueError('Unknown phrase motion')
+    fades = [0] + [MOTION_SECONDS[m] for m in modes[1:]]
     preferred = sum(counts)/2.5 + sum(fades)
     seconds = max(3, math.ceil(preferred*4)/4) if requested == 'auto' else requested
     if type(seconds) not in (int, float) or not math.isfinite(seconds) or not 3 <= seconds <= 15:
@@ -158,6 +163,11 @@ def wrap(text, font, size, ink, width, engine, max_lines=4):
 
 
 def fit(phrases, fonts, palette, width, height, layout, engine):
+    if layout == 'focus' and len(phrases)>1:
+        fitted=[fit([p],fonts,palette,width,height,'focus',engine) for p in phrases]
+        rows=[x[0][0] for x in fitted]
+        heights=[x[1][0] for x in fitted]
+        return rows,heights,max(heights)
     for shrink in range(29):
         rows = []
         for phrase in phrases:
@@ -208,23 +218,35 @@ def compile_plan(plan, engine, d):
             motion = beat.get('motion','cut' if layout=='focus' else 'fade')
             vertical = d.number(beat.get('vertical',.42),0,1)
             d.require(layout in ('focus','stack') and align in ('left','center'),'Unsupported layout/alignment')
-            d.require(motion in MOTION_SECONDS and not (layout=='stack' and motion=='rise'),'Rise requires focus layout')
+            d.require(motion in MOTION_SECONDS,'Unknown beat motion')
             handoff = beat.get('handoff','cut')
             d.require(handoff in ('cut','fade') and (i<6 or handoff=='cut'),'Invalid handoff')
             phrases = phrases_for(beat,d)
+            modes=[p.get('motion',motion) for p in phrases]
+            d.require(layout!='stack' or 'rise' not in modes,'Rise requires focus layout')
             seconds,windows = schedule(phrases,beat.get('seconds','auto'),motion)
-            reserve=RISE if motion=='rise' else 0
+            reserve=RISE if 'rise' in modes[1:] else 0
             rows,heights,block = fit(phrases,fonts,palette,width,height-reserve,layout,engine)
             children, manifest, y = [], [], 0
             for j,(group,ph,(start,end,fade),group_height) in enumerate(zip(rows,phrases,windows,heights)):
                 if layout=='focus':
                     y=(block-group_height)/2
                 first=len(children)
+                mode=modes[j]
+                # Animate rows in reading order within the same .65s phrase budget.
+                # Overlap entrances slightly; all rows settle before the stable read window.
+                total_words=sum(len(a['text'].split()) for a in group)
+                preceding=0
                 for layer in group:
+                    row_words=len(layer['text'].split())
+                    offset=fade*.45*preceding/total_words if mode=='word' and fade else 0
+                    row_start=start+offset
+                    row_fade=fade-offset
+                    preceding+=row_words
                     layer['transform']={'x':(width-layer['size'][0])/2 if align=='center' else 0,'y':y}
                     span_end=end if layout=='focus' else seconds
-                    layer['spans']=[{'start':start,'end':span_end,'effects':[{'kind':'fadeIn','duration':fade,'granularity':'word' if motion=='word' else 'whole','stagger':.65}] if fade else []}]
-                    if motion=='rise' and fade:
+                    layer['spans']=[{'start':row_start,'end':span_end,'effects':[{'kind':'fadeIn','duration':row_fade,'granularity':'word' if mode=='word' else 'whole','stagger':.65}] if fade else []}]
+                    if mode=='rise' and fade:
                         layer['keyframes']=[
                             {'property':'y','time':start,'value':{'number':{'_0':y+RISE}},'easing':{'easeOut':{}}},
                             {'property':'y','time':start+fade,'value':{'number':{'_0':y}},'easing':{'easeOut':{}}}
@@ -233,7 +255,7 @@ def compile_plan(plan, engine, d):
                     y+=layer['size'][1]+16
                 manifest.append({'first':first,'count':len(group),'copy':ph['text'],'start':start,'end':end,'fade':fade})
                 y+=14
-            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','transform':{'x':l,'y':t+(height-block-reserve)*vertical},'size':[width,block+reserve],'children':children}
+            narrative={'name':'Narrative','kind':'group','groupLayout':'freeform','groupSizeMode':'fixed','transform':{'x':l,'y':t+(height-block-reserve)*vertical},'size':[width,block+reserve],'children':children}
             scene={'name':f'Beat {i+1}','width':w,'height':h,'fps':60,'duration':seconds,'startPause':0,'endPause':0,'background':palette['background'],'layers':[narrative]}
             if handoff=='fade':
                 scene['transition']={'kind':'fade','duration':.25,'overlap':False}
@@ -243,6 +265,29 @@ def compile_plan(plan, engine, d):
             raise ValueError(f'Beat {i+1}: {exc}') from exc
     runtime_status(sum(s['duration']+s.get('transition',{}).get('duration',0) for s in scenes))
     return scenes,manifests
+
+
+def authored_matches(want, got):
+    """Check all authored fields, ignoring generated IDs and harmless CLI defaults."""
+    if isinstance(want,dict):
+        return isinstance(got,dict) and all(k in got and authored_matches(v,got[k]) for k,v in want.items() if k!='id')
+    if isinstance(want,list):
+        return isinstance(got,list) and len(want)==len(got) and all(authored_matches(a,b) for a,b in zip(want,got))
+    if type(want) in (int,float):
+        return type(got) in (int,float) and math.isfinite(got) and abs(want-got)<=1e-6
+    return want==got
+
+
+def visible_layer(layer, group=False):
+    if layer.get('isHidden',False) or layer.get('opacity',1)!=1:
+        return False
+    if any(layer.get(k) for k in ('motions','behaviors','pulses','groupIs3D','z','rotationX','rotationY','blur')):
+        return False
+    if group:
+        return not any(layer.get(k) for k in ('keyframes','spans','fillGradient','strokeWidth')) and layer.get('fill',{}).get('a',0)==0
+    return (layer['textColor'].get('a')==1 and layer['fill'].get('a')==0
+            and not any(layer.get(k) for k in ('textAllCaps','textColorGradient','fillGradient','textPadX','textPadY','letterSpacing','strokeWidth'))
+            and layer.get('lineHeight',1)==1)
 
 
 def audit(doc, planned, manifests, expected, profile, engine, d):
@@ -258,14 +303,18 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
         seconds=scene['duration']
         d.require((scene['width'],scene['height'])==(w,h) and close(seconds,original['duration']),f'Beat {i}: canvas or duration changed')
         d.require(len(scene['layers'])==1 and scene['layers'][0]['kind']=='group',f'Beat {i}: unexpected group')
+        d.require(scene.get('autoLayout','freeform')=='freeform' and not scene.get('layoutOverrides') and not scene.get('backgroundGradient') and not scene.get('sharedLayerIDs'),f'Beat {i}: unsupported scene layout')
+        d.require(scene.get('transition')==original.get('transition'),f'Beat {i}: transition changed')
         group=scene['layers'][0]
-        d.require(group.get('groupLayout')=='freeform' and set(group['transform'])<={'x','y'},'Unsupported group transform')
+        d.require(group.get('groupLayout')=='freeform' and set(group['transform'])<={'x','y'} and group.get('groupSizeMode')=='fixed','Unsupported group transform')
+        d.require(visible_layer(group,group=True),f'Beat {i}: hidden or altered group')
         layers=group['children']
         prior=original['layers'][0]['children']
         d.require(len(layers)==len(prior),f'Beat {i}: text layer count changed')
         rects=[]
         for layer,src in zip(layers,prior):
             d.require(layer['kind']=='text' and set(layer['transform'])<={'x','y'},'Unsupported text transform')
+            d.require(visible_layer(layer),f'Beat {i}: hidden or altered text')
             d.require(not any(layer.get(k) for k in ('pulses','motions','behaviors','children')),'Unexpected animated geometry')
             d.require(layer['text']==src['text'] and layer['fontName']==src['fontName'] and close(layer['fontSize'],src['fontSize']),f'Beat {i}: text or font changed')
             measured,note=engine.text_box(layer)
@@ -279,21 +328,23 @@ def audit(doc, planned, manifests, expected, profile, engine, d):
             refkeys=src.get('keyframes',[])
             d.require(len(keys)==len(refkeys),'Unexpected keyframes')
             for key,refkey in zip(keys,refkeys):
-                d.require(key['property']=='y' and close(key['time'],refkey['time']) and key['easing']==refkey['easing'] and close(key['value']['number']['_0'],refkey['value']['number']['_0']),'Unexpected rise keyframe')
+                d.require(key['property']=='y' and not key.get('wait',0) and close(key['time'],refkey['time']) and key['easing']==refkey['easing'] and close(key['value']['number']['_0'],refkey['value']['number']['_0']),'Unexpected rise keyframe')
                 ky=group['transform']['y']+key['value']['number']['_0']
                 d.require(t-1e-6<=ky and ky+ah<=h-b+1e-6,'Rise exceeds safe bounds')
             spans=layer.get('spans',[])
             d.require(len(spans)==1,'Expected one text visibility span')
             s,ref=spans[0],src['spans'][0]
+            d.require(not s.get('cursorBlinks'), 'Unexpected cursor animation')
             start,end=s['start'],s['end']
             d.require(0<=start<end<=seconds+1e-6 and close(start,ref['start']) and close(end,ref['end']),f'Beat {i}: changed visibility timing')
             effects=s.get('effects',[])
             wanted=ref.get('effects',[])
-            d.require(len(effects)==len(wanted) and all(e['kind']=='fadeIn' and e.get('granularity')==f.get('granularity') and close(e['duration'],f['duration']) and close(e.get('stagger',0),f.get('stagger',0)) for e,f in zip(effects,wanted)),f'Beat {i}: changed entrance effect')
+            d.require(len(effects)==len(wanted) and all(e['kind']=='fadeIn' and not e.get('reversed') and e.get('granularity')==f.get('granularity') and close(e['duration'],f['duration']) and close(e.get('stagger',0),f.get('stagger',0)) for e,f in zip(effects,wanted)),f'Beat {i}: changed entrance effect')
             for ax,ay,bx,by,ast,aend in rects:
                 overlap=min(end,aend)-max(start,ast)>1e-6
                 d.require(not (overlap and x<bx-1e-6 and x+aw>ax+1e-6 and y<by-1e-6 and y+ah>ay+1e-6),f'Beat {i}: simultaneous text collision')
             rects.append((x,y,x+aw,y+ah,start,end))
+        d.require(authored_matches(original,scene),f'Beat {i}: authored scene fields changed')
         copy=' '.join(a['text'] for a in layers)
         actual.append(copy)
         windows=[]

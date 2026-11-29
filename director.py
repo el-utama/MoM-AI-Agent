@@ -250,7 +250,8 @@ def audit(doc, p, engine):
 
 
 def build(plan, output, approved=None):
-    modern = plan.get('version') == 2
+    require(isinstance(plan,dict), 'Plan must be a JSON object')
+    modern = type(plan.get('version')) is int and plan.get('version') == 2
     if 'version' in plan and not modern:
         raise ValueError('Unsupported plan version')
     if 'avatar' in plan and not modern:
@@ -260,9 +261,11 @@ def build(plan, output, approved=None):
         return build_avatar_video(plan, output)
 
     require(not output.exists() and output.suffix == '.mvm', 'Use a new .mvm output path')
-    engine = upstream()
     if modern:
         require(approved is not None, 'V2 requires --script APPROVED.json (seven frozen beat texts)')
+        v2.check_copy(v2.plan_copy(plan),v2.approved_beats(approved))
+    engine = upstream()
+    if modern:
         scenes, manifests = v2.compile_plan(plan,engine,sys.modules[__name__])
     else:
         scenes = compile_plan(plan,engine)

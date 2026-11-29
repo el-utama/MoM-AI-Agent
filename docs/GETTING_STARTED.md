@@ -49,7 +49,7 @@ Only create files relevant to the task; writing-only work does not need a plan, 
 ## 4. Daily writing only (Fast default)
 No MoveMatic setup needed. Recommended reusable prompt:
 ```text
-Follow skills/mom-fast-editorial/SKILL.md.
+Read skills/mom-fast-editorial/SKILL.md directly from the repository, not your client's skill registry.
 Create an English editorial script about [TOPIC].
 Include a strong hook, substantive storytelling, title, meaningful caption, and optional pinned comment.
 Target 65–75 seconds for monetization-oriented work, with an opening that develops immediately.
@@ -71,14 +71,14 @@ No separate ZIP download or install is required in current clones. Stop on a has
 ## 6. Full content package
 Recommended production prompt:
 ```text
-Follow AGENTS.md and skills/mom-director/SKILL.md.
+Read AGENTS.md and skills/mom-director/SKILL.md directly from the repository.
 Create a complete English vertical video about [TOPIC] for [PLATFORM].
 Use Fast Editorial Mode first. Target 65–75 seconds for monetization-oriented work, with a short hook, meaningful storytelling, variable timing and stable reading positions. Choose elegant minimalism and purposeful motion within verified native capabilities.
 Deliver an editable .mvm, final script, publishing.md (title, meaningful caption, optional cover copy, keywords/hashtags and pinned comment), and concise QA report.
 Save to a fresh folder under .local/output/. Do not modify source code, publish anything, fabricate facts or guarantee monetization.
 Run required native-format validation and distinguish unverified playback and artistic limitations.
 ```
-Current general compiler: measured typography, solid colors, semantic emphasis, fade/word reveals, optional underline. Advanced choreography is still experimental and is not part of the general production compiler. Do not invent unsupported plan fields or claim a polished arbitrary video engine. Open .mvm in MoveMatic, verify playback then export MP4. Native playback and aesthetics are not established by lint.
+Current V2 compiler: independent focus fitting, semantic rows, hero/display/body hierarchy, progressive focus/stack layouts, phrase-level cut/fade/word/rise motion and approved-copy verification. V1 retains legacy underline and avatar support. Advanced choreography is still experimental and is not part of the general production compiler. Do not invent unsupported plan fields or claim a polished arbitrary video engine. Open .mvm in MoveMatic, verify playback then export MP4. Native playback and aesthetics are not established by lint.
 Choose a new output folder for each project. For everyday work, use the production prompts above; never ask the AI to change engine code or run benchmark diagnostics unless you intend to develop MoM.
 
 ## 7. Edit an existing video

@@ -6,6 +6,7 @@ import tempfile
 import avatar as a
 import cast as c
 import director as d
+from production_v2 import check_copy, plan_copy
 
 
 def compose(plan, engine):
@@ -55,6 +56,8 @@ def audit(scenes,plan,engine):
                 d.require(l<=x0 and x1<=w-r and art_top<=y0 and y1<=h-b,'Avatar outside reserved region')
             checks+=1
         base.append(dict(s,layers=[n]))
+    actual=[' '.join(layer['text'] for layer in s['layers'][0]['children'] if layer['kind']=='text') for s in base]
+    check_copy(actual,plan_copy(plan))
     return {'text_qa':d.audit({'scenes':base},p,engine),'sampled_avatar_frames':checks,'native_preview':'required'}
 
 

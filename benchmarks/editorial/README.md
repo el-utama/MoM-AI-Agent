@@ -2,6 +2,7 @@
 No provider integration, API key, vision, or paid model required. Run inside the same local checkout using OpenCode, Origami, Hermes, or any agent capable of reading local files. Their actual skill loading and model compatibility are not verified. Explicitly point the agent to the files instead of relying on auto-discovery.
 
 ## Protocol
+This is an explicit diagnostic workflow, not the normal production path. Preserve the detailed standard arm for comparison; test fast as a separate arm with the same case and output contract. In fast arm load only skills/mom-fast-editorial/SKILL.md after mandatory host instructions; no reviewer subagent inside generation. For fair comparison evaluate completed drafts separately and record generation wall time apart from review time.
 Use the same case, target audience, language, output contract, approximate budget and tool availability in both arms. Start fresh sessions; do not show the other draft. Baseline: give the case and output contract, ask for the strongest draft without repository examples/workflow. If the host automatically loads AGENTS.md, use a neutral folder for baseline. Enhanced: additionally read the editorial writing skill, content packaging skill, and selected reference files; record which were loaded. Use standard mode first. Test intensive mode separately only if useful. Record exact model ID/provider, host, settings, date, elapsed time, token usage if exposed, and errors. Randomize labels A/B; compare blind if possible. Reviewers should quote actual strengths and defects. An AI reviewer is a proxy, not independent ground truth; do not ask a model to grade its own answer as sole evidence. Evaluate repeated runs if budget permits; do not infer broad model rankings from one case.
 
 ## Common output contract
@@ -25,4 +26,4 @@ Use 0 = fails, 1 = adequate but specific weakness, 2 = strong, for each: hook sp
 6. The difference between being busy and making progress: a specific professional observation, no generic productivity speech.
 7. A controversial current news topic supplied at run time: verify facts from reliable sources; if no browsing or source packet is available, mark this case blocked rather than fabricate.
 
-For a quick initial comparison use cases 1 and 4. Full suite is optional. Use separate benchmark sessions for each model and arm. No results have been collected yet.
+For a quick initial comparison use cases 1 and 4. Full suite is optional. Use separate benchmark sessions for each model and arm. One user-reported enhanced standard MiniMax-M3.1-Flash case 1 run passed structural checks and received a proxy review with reservations; no baseline, so no comparative conclusions. Do not treat it as a validated performance benchmark.

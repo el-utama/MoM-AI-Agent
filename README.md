@@ -29,5 +29,8 @@ Seven internal beats, preferably 65–75 planned seconds for monetization-orient
 
 Read AGENTS.md and PROJECT_MEMORY.md for rules and evidence.
 
+## Fast writing (default)
+For a writing-only request, point the agent to `skills/mom-fast-editorial/SKILL.md`. It delivers script and publishing copy in one focused workflow, without engine setup, reviewer subagents or benchmark reports. For a video, the director uses the same fast guide first and still performs native-format checks. Detailed modes and benchmarking are opt-in. No guarantee of a particular generation time.
+
 ## Free-model editorial testing
 See [the editorial benchmark](benchmarks/editorial/README.md) for a local A/B protocol, held-out briefs and `python3 editorial_check.py draft.json`. This checks structure, not creativity. No provider calls are made. Exact free-model compatibility is not yet measured.
